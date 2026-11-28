@@ -52,8 +52,8 @@ const HERO_IMAGE_MOBILE = {
 
 // Served exactly as supplied (no re-encoding, no resizing) and shown whole.
 const HERO_IMAGE_DESKTOP = {
-  src: '/brand/hero-desktop-07.webp',
-  alt: 'Black cropped 07 zip hoodie and joggers, and a pink 07 zip hoodie, against a deep blue backdrop',
+  src: '/brand/hero-desktop-hoodies.webp',
+  alt: 'Two people in matching blue hoodies and joggers, standing in front of a glass entrance',
 };
 
 /** The footer leaves out its community block: this page shows it itself. */

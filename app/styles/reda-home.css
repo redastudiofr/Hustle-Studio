@@ -108,7 +108,7 @@
 @media (min-width: 48em) {
   .rhome.home .hero.hero--top {
     height: auto;
-    aspect-ratio: 2000 / 1117;
+    aspect-ratio: 1536 / 1024;
   }
 }
 
