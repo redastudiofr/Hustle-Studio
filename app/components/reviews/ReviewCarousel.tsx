@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {StarRating} from '~/components/StarRating';
 import {RailArrows} from '~/components/RailArrows';
 import {useT} from '~/lib/i18n';
@@ -28,6 +28,55 @@ export function ReviewCarousel({
       track.current?.querySelectorAll<HTMLElement>('.review-carousel__slide') ??
         [],
     );
+
+  // Moves on by itself; a touch, a drag, a hover or the arrows hold it for a
+  // while, and it is still while the carousel is off screen.
+  const pausedUntil = useRef(0);
+  useEffect(() => {
+    if (reviews.length < 2) return;
+    const hold = () => {
+      pausedUntil.current = performance.now() + 6000;
+    };
+    const node = track.current;
+    node?.addEventListener('pointerdown', hold, {passive: true});
+    node?.addEventListener('wheel', hold, {passive: true});
+    node?.addEventListener('mouseenter', hold);
+    let onScreen = false;
+    const seen = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+    });
+    if (node) seen.observe(node);
+    const timer = window.setInterval(() => {
+      if (
+        !onScreen ||
+        document.hidden ||
+        performance.now() < pausedUntil.current
+      )
+        return;
+      setActive((current) => {
+        const next = (current + 1) % reviews.length;
+        const track_ = track.current;
+        const slide = track_?.querySelectorAll<HTMLElement>(
+          '.review-carousel__slide',
+        )[next];
+        if (track_ && slide) {
+          track_.scrollTo({
+            left:
+              slide.offsetLeft - (track_.clientWidth - slide.offsetWidth) / 2,
+            behavior: 'smooth',
+          });
+        }
+        return next;
+      });
+    }, 4500);
+    return () => {
+      window.clearInterval(timer);
+      seen.disconnect();
+      node?.removeEventListener('pointerdown', hold);
+      node?.removeEventListener('wheel', hold);
+      node?.removeEventListener('mouseenter', hold);
+    };
+  }, [reviews.length]);
 
   useEffect(() => {
     const node = track.current;
@@ -74,6 +123,21 @@ export function ReviewCarousel({
     go((active + delta + count) % count);
   };
 
+  // Average and spread of the shop's real reviews — the same ones shown.
+  const summary = useMemo(() => {
+    const rated = reviews.filter((review) => review.rating > 0);
+    const total = rated.length;
+    const average = total
+      ? Math.round((rated.reduce((sum, r) => sum + r.rating, 0) / total) * 10) /
+        10
+      : 0;
+    const counts = [5, 4, 3, 2, 1].map((star) => ({
+      star,
+      count: rated.filter((r) => Math.round(r.rating) === star).length,
+    }));
+    return {average, total, counts};
+  }, [reviews]);
+
   if (!reviews.length) return null;
 
   return (
@@ -89,6 +153,42 @@ export function ReviewCarousel({
           <p className="review-carousel__subtitle">{subheading}</p>
         )}
       </header>
+
+      <div
+        className="review-carousel__summary"
+        aria-label={t('reviews.summaryLabel')}
+      >
+        <div className="review-carousel__average">
+          <span className="review-carousel__big">
+            {summary.average.toFixed(1)}
+          </span>
+          <span className="review-carousel__of">/5</span>
+          <StarRating
+            rating={summary.average}
+            className="review-carousel__avg-stars"
+          />
+          <span className="review-carousel__count">
+            {t('reviews.scoreCount', {count: summary.total})}
+          </span>
+        </div>
+        <ul className="review-carousel__spread">
+          {summary.counts.map((row) => (
+            <li key={row.star}>
+              <span>{row.star}</span>
+              <span className="review-carousel__bar" aria-hidden="true">
+                <span
+                  style={{
+                    width: summary.total
+                      ? `${(row.count / summary.total) * 100}%`
+                      : '0%',
+                  }}
+                />
+              </span>
+              <span className="review-carousel__n">{row.count}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <div className="review-carousel__viewport">
         <ul className="review-carousel__track" ref={track} aria-label={heading}>
