@@ -69,19 +69,19 @@ export const SETS_BUNDLE = {
  */
 export const MATCH_PHOTOS = [
   {
-    src: '/brand/match-his-pink.webp',
-    width: 1100,
-    height: 1473,
-    label: 'His · Pink',
-    alt: 'Pink 07 zip hoodie and joggers, worn sitting on stone steps',
-    href: '/products/set-07-pink',
+    src: '/brand/match-his-grey.webp',
+    width: 1000,
+    height: 1768,
+    label: 'His · Grey',
+    alt: 'Grey 07 zip hoodie and joggers, worn walking through a car park',
+    href: '/products/set-07-gris',
   },
   {
-    src: '/brand/match-hers-blue.webp',
-    width: 1100,
-    height: 1535,
+    src: '/brand/match-hers-blue-2.webp',
+    width: 941,
+    height: 1672,
     label: 'Hers · Blue',
-    alt: 'Blue 07 zip hoodie and joggers, worn in front of a blue car',
+    alt: 'Blue-grey 07 zip hoodie and joggers, worn in a bedroom mirror selfie',
     href: '/products/set-07-blue',
   },
 ];
