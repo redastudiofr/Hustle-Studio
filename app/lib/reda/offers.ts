@@ -18,7 +18,7 @@
 export const SECOND_ITEM_DISCOUNT_PERCENT = 30;
 
 /** Set to false to switch the offer off across the storefront. */
-export const OFFER_ENABLED = false;
+export const OFFER_ENABLED = true;
 
 /**
  * This offer's code, exactly as spelled in Shopify — uppercase, no spaces.
@@ -35,7 +35,7 @@ export const OFFER_ENABLED = false;
  * and an automatic discount for the same offer at once, or the reductions
  * stack.
  */
-export const OFFER_DISCOUNT_CODE: string = '';
+export const OFFER_DISCOUNT_CODE: string = 'BLACK30';
 
 /**
  * Codes this offer ran on before, still possibly sitting on a basket saved in

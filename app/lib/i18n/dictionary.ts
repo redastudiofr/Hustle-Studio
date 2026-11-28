@@ -95,23 +95,33 @@ export const en = {
 
   // — help / faq —
   'help.deliveryQ': 'how long does delivery take?',
-  'help.deliveryA': 'Every order is prepared and shipped within {preparation}. Once it has left, count on:',
-  'help.deliveryTracking': 'You receive the tracking number by e-mail as soon as your parcel ships, and can follow it on the',
+  'help.deliveryA':
+    'Every order is prepared and shipped within {preparation}. Once it has left, count on:',
+  'help.deliveryTracking':
+    'You receive the tracking number by e-mail as soon as your parcel ships, and can follow it on the',
   'help.costQ': 'how much is shipping?',
-  'help.costA': 'The shipping options and their exact price for your address are shown at checkout, before you pay — nothing is added afterwards.',
-  'help.costFree': 'Shipping is free on orders over €{amount} delivered within France.',
+  'help.costA':
+    'The shipping options and their exact price for your address are shown at checkout, before you pay — nothing is added afterwards.',
+  'help.costFree':
+    'Shipping is free on orders over €{amount} delivered within France.',
   'help.returnQ': 'can i return or exchange an item?',
-  'help.returnA': 'Yes: you have {days} days from delivery to return or exchange a piece, as long as it is unworn, unwashed and in its original packaging with its labels.',
+  'help.returnA':
+    'Yes: you have {days} days from delivery to return or exchange a piece, as long as it is unworn, unwashed and in its original packaging with its labels.',
   'help.returnHow': 'To start a return, write to us from the',
-  'help.returnHowEnd': ' with your order number; we reply with the return address and the steps. Every detail is on our',
+  'help.returnHowEnd':
+    ' with your order number; we reply with the return address and the steps. Every detail is on our',
   'help.refundQ': 'when am i refunded?',
-  'help.refundA': 'As soon as the returned piece reaches us and has been checked, the refund is issued to the payment method used for the order. Your bank then takes a few business days to show it.',
+  'help.refundA':
+    'As soon as the returned piece reaches us and has been checked, the refund is issued to the payment method used for the order. Your bank then takes a few business days to show it.',
   'help.sizeQ': 'which size should i choose?',
-  'help.sizeA': 'Each product page has a size guide and a "the details" section with the cut of the piece and how to choose your size. Between two sizes? Write to us before ordering and we will advise you.',
+  'help.sizeA':
+    'Each product page has a size guide and a "the details" section with the cut of the piece and how to choose your size. Between two sizes? Write to us before ordering and we will advise you.',
   'help.payQ': 'how do i pay, and is it secure?',
-  'help.payA': 'Payment happens on Shopify’s secure, encrypted checkout, by card or with the express payment options shown there. We never see or store your card details.',
+  'help.payA':
+    'Payment happens on Shopify’s secure, encrypted checkout, by card or with the express payment options shown there. We never see or store your card details.',
   'help.contactQ': 'how can i contact you?',
-  'help.contactA': 'For a question about a size, an order in progress or a return, write to us from the',
+  'help.contactA':
+    'For a question about a size, an order in progress or a return, write to us from the',
   'help.contactOr': 'or by e-mail at',
   'faq.eyebrow': 'support',
   'faq.title': 'need help?',
@@ -168,27 +178,35 @@ export const en = {
   'faqPage.groupPieces': 'the pieces',
   // — FAQ content (app/data/faq.tsx) —
   'faqData.shippingQ': 'how long does shipping take?',
-  'faqData.shippingA': 'we ship from our studio in paris and deliver within 48 hours anywhere in france.',
+  'faqData.shippingA':
+    'we ship from our studio in paris and deliver within 48 hours anywhere in france.',
   'faqData.madeQ': 'where are your pieces made?',
   'faqData.madeA': 'every piece is manufactured in portugal.',
   'faqData.qualityQ': 'how is quality controlled?',
-  'faqData.qualityA': 'each piece is checked one by one against our quality and finishing standards before it goes on sale.',
+  'faqData.qualityA':
+    'each piece is checked one by one against our quality and finishing standards before it goes on sale.',
   'faqData.refundQ': 'can i get a refund?',
   'faqData.refundA': 'refunds are issued once the returned item reaches us.',
   'faqData.fitQ': 'how does it fit, and which size should i take?',
-  'faqData.fitA': 'the cut and size guidance are given in the product description wherever they are available. if you fall between two sizes, reach out to us before ordering and we will advise.',
+  'faqData.fitA':
+    'the cut and size guidance are given in the product description wherever they are available. if you fall between two sizes, reach out to us before ordering and we will advise.',
   'faqData.compositionQ': 'what is it made of?',
-  'faqData.compositionA': 'the exact composition of this piece — materials and percentages — is printed on the label sewn inside the garment.',
+  'faqData.compositionA':
+    'the exact composition of this piece — materials and percentages — is printed on the label sewn inside the garment.',
   'faqData.manufacturingQ': 'where is it made?',
-  'faqData.manufacturingA': 'our pieces are made in portugal, then checked one by one against our quality and finishing standards before going on sale.',
+  'faqData.manufacturingA':
+    'our pieces are made in portugal, then checked one by one against our quality and finishing standards before going on sale.',
   'faqData.shipping2Q': 'when will i receive it?',
-  'faqData.shipping2A': 'shipped from our studio in paris and delivered within 48 hours anywhere in france, with tracking. full details on our',
+  'faqData.shipping2A':
+    'shipped from our studio in paris and delivered within 48 hours anywhere in france, with tracking. full details on our',
   'faqData.shippingLink': 'shipping page',
   'faqData.returnsQ': 'can i return or exchange it?',
-  'faqData.returnsA': 'returns and exchanges accepted within 30 days. full details on our',
+  'faqData.returnsA':
+    'returns and exchanges accepted within 30 days. full details on our',
   'faqData.returnsLink': 'returns page',
   'faqData.careQ': 'how do i care for it?',
-  'faqData.careA': 'wash inside out at a low temperature, and follow the specific instructions printed on the garment’s label.',
+  'faqData.careA':
+    'wash inside out at a low temperature, and follow the specific instructions printed on the garment’s label.',
   'search.articles': 'articles',
   'search.pages': 'pages',
   'search.products': 'products',
@@ -440,7 +458,7 @@ export const en = {
   'cart.tierNext': 'add one piece: the next one is −{percent}%',
   'cart.tierSaved': 'you save {amount} on this basket',
   'offer.addBoth': 'add both to cart',
-  'offer.heading': 'the offer',
+  'offer.heading': 'black friday offer',
   'offer.noteAuto':
     'works with any second piece, not just this pair. no code needed — the reduction applies itself in your cart and at checkout.',
   'offer.noteCode':
@@ -521,7 +539,8 @@ export const en = {
   'match.eyebrow': 'His & hers',
   'match.title': 'Match your person',
   'match.text': 'Two sets, same colour or not. Each piece in its own size.',
-  'match.textDeal': 'Any {count} sets, same colour or not: save {amount}. Each piece in its own size.',
+  'match.textDeal':
+    'Any {count} sets, same colour or not: save {amount}. Each piece in its own size.',
   'match.shop': 'Shop the sets',
   'match.colours': 'See the colours',
   'hero.proofScore': '{score}/5 average customer rating',
@@ -536,10 +555,12 @@ export const en = {
   'sets.dealTag': 'Bundle deal',
   'sets.dealText': 'Any {count} sets: save {amount}',
   'sets.welcomeTitle': 'Get this set for',
-  'sets.welcomeText': 'Sign up for {percent}% off your order · code shown instantly',
+  'sets.welcomeText':
+    'Sign up for {percent}% off your order · code shown instantly',
   'sets.jacketSize': 'Hoodie size',
   'sets.sweatsSize': 'Joggers size',
-  'sets.fit': 'Relaxed zip hoodie, relaxed-fit joggers. Each piece in its own size.',
+  'sets.fit':
+    'Relaxed zip hoodie, relaxed-fit joggers. Each piece in its own size.',
   'sets.pickSizes': 'Pick both sizes',
   'sets.addToBag': 'Add to bag',
   'sets.secureCheckout': 'Secure checkout',
@@ -574,21 +595,29 @@ export const en = {
   'waitlist.phoneLabel': 'Phone',
   'waitlist.emailPlaceholder': 'you@email.com',
   'waitlist.phonePlaceholder': '+33 6 12 34 56 78',
-  'waitlist.optInEmail': 'I agree to receive news and offers from Hustle Studio by email (optional).',
-  'waitlist.optInSms': 'I agree to receive news and offers from Hustle Studio by text message (optional).',
+  'waitlist.optInEmail':
+    'I agree to receive news and offers from Hustle Studio by email (optional).',
+  'waitlist.optInSms':
+    'I agree to receive news and offers from Hustle Studio by text message (optional).',
   'waitlist.optionalLegend': 'Optional communications',
   'waitlist.sending': 'Signing you up…',
-  'waitlist.legal': 'Your email and number are used to let you know when this drop launches. Offers are only sent if you ticked the matching box, and you can unsubscribe at any time. Details in our',
+  'waitlist.legal':
+    'Your email and number are used to let you know when this drop launches. Offers are only sent if you ticked the matching box, and you can unsubscribe at any time. Details in our',
   'waitlist.privacy': 'privacy policy',
   'waitlist.successTitle': 'You’re in.',
-  'waitlist.successText': 'You’re on the waitlist. We’ll let you know the moment the drop opens.',
+  'waitlist.successText':
+    'You’re on the waitlist. We’ll let you know the moment the drop opens.',
   'waitlist.errorEmail': 'This email address doesn’t look right.',
-  'waitlist.errorPhone': 'This number doesn’t look right. Example: +33 6 12 34 56 78 or 06 12 34 56 78.',
+  'waitlist.errorPhone':
+    'This number doesn’t look right. Example: +33 6 12 34 56 78 or 06 12 34 56 78.',
   'waitlist.errorTooFast': 'One moment… check your details and try again.',
   'waitlist.errorRate': 'Too many attempts. Please try again in a few minutes.',
-  'waitlist.errorUnavailable': 'Sign-ups aren’t open yet. Please try again a little later.',
-  'waitlist.errorSend': 'Your sign-up couldn’t be saved. Please try again in a moment.',
-  'waitlist.errorNetwork': 'Can’t connect. Check your internet connection and try again.',
+  'waitlist.errorUnavailable':
+    'Sign-ups aren’t open yet. Please try again a little later.',
+  'waitlist.errorSend':
+    'Your sign-up couldn’t be saved. Please try again in a moment.',
+  'waitlist.errorNetwork':
+    'Can’t connect. Check your internet connection and try again.',
   // — shop layout (collection page, product page, footer) —
   'shop.all': 'shop all',
   'shop.items': 'items: {count}',
@@ -632,20 +661,28 @@ export const en = {
   'store.communityTitle': 'become part of the community',
   'look.viewProduct': 'View product',
   'story.eyebrow': 'our story',
-  'story.lead': 'A shop built by entrepreneurs, for entrepreneurs: quality pieces, our stock held in Spain, and the ambition of a lifetime poured into a single project.',
-  'story.manifesto': 'We are not waiting for the right moment. We are building it.',
+  'story.lead':
+    'A shop built by entrepreneurs, for entrepreneurs: quality pieces, our stock held in Spain, and the ambition of a lifetime poured into a single project.',
+  'story.manifesto':
+    'We are not waiting for the right moment. We are building it.',
   'story.chapter1Title': 'made for the ones who build',
-  'story.chapter1Body': '{brand} started from a simple idea: the people who build something deserve clothes that keep up with them. Founders, freelancers, the ones who work late and start early — we choose every piece for that life. Clean lines, honest materials, clothes that go from a meeting to the street without a second thought.',
+  'story.chapter1Body':
+    '{brand} started from a simple idea: the people who build something deserve clothes that keep up with them. Founders, freelancers, the ones who work late and start early — we choose every piece for that life. Clean lines, honest materials, clothes that go from a meeting to the street without a second thought.',
   'story.chapter2Title': 'quality, without compromise',
-  'story.chapter2Body': 'We would rather offer fewer pieces than average ones. Each piece is chosen for its fabric, its cut and its finish, and checked before it leaves us. Quality is not a slogan here: it is the reason the shop exists, and the promise we make to everyone who wears it.',
+  'story.chapter2Body':
+    'We would rather offer fewer pieces than average ones. Each piece is chosen for its fabric, its cut and its finish, and checked before it leaves us. Quality is not a slogan here: it is the reason the shop exists, and the promise we make to everyone who wears it.',
   'story.chapter3Title': 'our stock, in Spain',
-  'story.chapter3Body': 'Our stock is held in Spain. Keeping it in one place, close to the main routes of Europe, lets us prepare every order with care, ship it with tracking, and only ever sell what we actually have on hand — no false promises, no endless waits.',
+  'story.chapter3Body':
+    'Our stock is held in Spain. Keeping it in one place, close to the main routes of Europe, lets us prepare every order with care, ship it with tracking, and only ever sell what we actually have on hand — no false promises, no endless waits.',
   'story.chapter4Title': 'the ambition of a lifetime',
-  'story.chapter4Body': '{brand} is more than a store. It is the ambition of a lifetime turned into a project: every drop, every photo and every parcel carries the same will to go further than yesterday. We build it the way we would want anyone to build their own — with patience, discipline and a lot of hustle.',
+  'story.chapter4Body':
+    '{brand} is more than a store. It is the ambition of a lifetime turned into a project: every drop, every photo and every parcel carries the same will to go further than yesterday. We build it the way we would want anyone to build their own — with patience, discipline and a lot of hustle.',
   'story.chapter5Title': 'an emerging brand that lifts others',
-  'story.chapter5Body': 'We are an emerging brand, and we have not forgotten what starting out feels like. That is why {brand} also helps many entrepreneurs launch: we share what we have learned — sourcing, stock, building a brand online — and open the door to those about to take the leap. When one of us grows, the whole community moves forward.',
+  'story.chapter5Body':
+    'We are an emerging brand, and we have not forgotten what starting out feels like. That is why {brand} also helps many entrepreneurs launch: we share what we have learned — sourcing, stock, building a brand online — and open the door to those about to take the leap. When one of us grows, the whole community moves forward.',
   'story.ctaTitle': 'building something?',
-  'story.ctaBody': 'Wear the pieces made for the road ahead — or write to us if you are about to launch your own project.',
+  'story.ctaBody':
+    'Wear the pieces made for the road ahead — or write to us if you are about to launch your own project.',
   'story.ctaShop': 'shop the collection',
   'story.ctaContact': 'write to us',
   'card.addFavorite': 'Add {title} to favourites',
@@ -661,9 +698,12 @@ export const en = {
   'card.pickSize': 'Sizes of {title}',
   'card.pickSizePrompt': 'Choose your size',
   'loader.label': 'Loading {brand}',
-  'details.materialAnswer': '{material}. The exact fibre composition, with percentages, is printed on the label sewn inside; write to us if you need it before ordering.',
-  'details.shippingAnswer': 'Your order is prepared and shipped within {preparation}, then delivered in {france} — every parcel is tracked. Other countries:',
-  'details.returnsAnswer': 'Yes: you have {days} days from delivery to return or exchange it, unworn, unwashed and in its original packaging. Write to us from the contact page with your order number to start.',
+  'details.materialAnswer':
+    '{material}. The exact fibre composition, with percentages, is printed on the label sewn inside; write to us if you need it before ordering.',
+  'details.shippingAnswer':
+    'Your order is prepared and shipped within {preparation}, then delivered in {france} — every parcel is tracked. Other countries:',
+  'details.returnsAnswer':
+    'Yes: you have {days} days from delivery to return or exchange it, unworn, unwashed and in its original packaging. Write to us from the contact page with your order number to start.',
   'details.fullDetails': 'Full details on our',
   'details.title': 'the details',
   'details.cut': 'cut',
@@ -676,8 +716,10 @@ export const en = {
   'details.care': 'care',
   'details.fitIs': 'This piece has {fit}.',
   'details.sizesAre': 'Available in sizes {sizes}.',
-  'details.fitAdvice': 'Check the size guide above; if you fall between two sizes, write to us before ordering and we will advise.',
-  'details.materialIs': 'Material: {material}. The exact composition, with percentages, is printed on the label sewn inside.',
+  'details.fitAdvice':
+    'Check the size guide above; if you fall between two sizes, write to us before ordering and we will advise.',
+  'details.materialIs':
+    'Material: {material}. The exact composition, with percentages, is printed on the label sewn inside.',
   'details.madeIn': 'Made in {country}.',
   'store.about': 'about {brand}',
   'store.storyButton': 'about the story of {brand}',
@@ -818,23 +860,32 @@ export const fr: Record<TranslationKey, string> = {
 
   // — aide / faq —
   'help.deliveryQ': 'quel est le délai de livraison ?',
-  'help.deliveryA': 'Chaque commande est préparée et expédiée sous {preparation}. Une fois partie, comptez :',
-  'help.deliveryTracking': 'Vous recevez le numéro de suivi par e-mail dès l’expédition, et pouvez suivre votre colis sur la',
+  'help.deliveryA':
+    'Chaque commande est préparée et expédiée sous {preparation}. Une fois partie, comptez :',
+  'help.deliveryTracking':
+    'Vous recevez le numéro de suivi par e-mail dès l’expédition, et pouvez suivre votre colis sur la',
   'help.costQ': 'combien coûte la livraison ?',
-  'help.costA': 'Les modes de livraison et leur prix exact pour votre adresse s’affichent au paiement, avant de payer — rien n’est ajouté ensuite.',
+  'help.costA':
+    'Les modes de livraison et leur prix exact pour votre adresse s’affichent au paiement, avant de payer — rien n’est ajouté ensuite.',
   'help.costFree': 'La livraison est offerte dès {amount} € d’achat en France.',
   'help.returnQ': 'puis-je retourner ou échanger un article ?',
-  'help.returnA': 'Oui : vous avez {days} jours à compter de la livraison pour retourner ou échanger une pièce, non portée, non lavée, dans son emballage d’origine avec ses étiquettes.',
+  'help.returnA':
+    'Oui : vous avez {days} jours à compter de la livraison pour retourner ou échanger une pièce, non portée, non lavée, dans son emballage d’origine avec ses étiquettes.',
   'help.returnHow': 'Pour faire un retour, écrivez-nous depuis la',
-  'help.returnHowEnd': ' avec votre numéro de commande ; nous vous répondons avec l’adresse de retour et les étapes. Tous les détails sur notre',
+  'help.returnHowEnd':
+    ' avec votre numéro de commande ; nous vous répondons avec l’adresse de retour et les étapes. Tous les détails sur notre',
   'help.refundQ': 'quand suis-je remboursé ?',
-  'help.refundA': 'Dès que la pièce retournée nous parvient et a été vérifiée, le remboursement part sur le moyen de paiement utilisé pour la commande. Votre banque met ensuite quelques jours ouvrés à l’afficher.',
+  'help.refundA':
+    'Dès que la pièce retournée nous parvient et a été vérifiée, le remboursement part sur le moyen de paiement utilisé pour la commande. Votre banque met ensuite quelques jours ouvrés à l’afficher.',
   'help.sizeQ': 'quelle taille choisir ?',
-  'help.sizeA': 'Chaque fiche produit a un guide des tailles et une partie « les détails » avec la coupe de la pièce et le conseil de taille. Entre deux tailles ? Écrivez-nous avant de commander, nous vous conseillerons.',
+  'help.sizeA':
+    'Chaque fiche produit a un guide des tailles et une partie « les détails » avec la coupe de la pièce et le conseil de taille. Entre deux tailles ? Écrivez-nous avant de commander, nous vous conseillerons.',
   'help.payQ': 'comment payer, et est-ce sécurisé ?',
-  'help.payA': 'Le paiement se fait sur le checkout sécurisé et chiffré de Shopify, par carte ou avec les paiements express proposés. Nous ne voyons ni ne stockons jamais vos données bancaires.',
+  'help.payA':
+    'Le paiement se fait sur le checkout sécurisé et chiffré de Shopify, par carte ou avec les paiements express proposés. Nous ne voyons ni ne stockons jamais vos données bancaires.',
   'help.contactQ': 'comment vous contacter ?',
-  'help.contactA': 'Pour une question de taille, une commande en cours ou un retour, écrivez-nous depuis la',
+  'help.contactA':
+    'Pour une question de taille, une commande en cours ou un retour, écrivez-nous depuis la',
   'help.contactOr': 'ou par e-mail à',
   'faq.eyebrow': 'assistance',
   'faq.title': 'besoin d’aide ?',
@@ -892,27 +943,36 @@ export const fr: Record<TranslationKey, string> = {
   'faqPage.groupPieces': 'les pièces',
   // — contenu de la FAQ (app/data/faq.tsx) —
   'faqData.shippingQ': 'quels sont les délais de livraison ?',
-  'faqData.shippingA': 'nous expédions depuis notre studio à paris, avec une livraison en 48 heures partout en france.',
+  'faqData.shippingA':
+    'nous expédions depuis notre studio à paris, avec une livraison en 48 heures partout en france.',
   'faqData.madeQ': 'où sont fabriquées vos pièces ?',
   'faqData.madeA': 'chaque pièce est fabriquée au portugal.',
   'faqData.qualityQ': 'comment la qualité est-elle contrôlée ?',
-  'faqData.qualityA': 'chaque pièce est contrôlée une à une selon nos exigences de qualité et de finition avant la mise en vente.',
+  'faqData.qualityA':
+    'chaque pièce est contrôlée une à une selon nos exigences de qualité et de finition avant la mise en vente.',
   'faqData.refundQ': 'puis-je être remboursé ?',
-  'faqData.refundA': 'le remboursement est effectué dès réception de l’article retourné.',
+  'faqData.refundA':
+    'le remboursement est effectué dès réception de l’article retourné.',
   'faqData.fitQ': 'coupe et taille',
-  'faqData.fitA': 'la coupe et les conseils de taille figurent dans la description du produit lorsqu’ils sont disponibles. si vous hésitez entre deux tailles, écrivez-nous avant de commander et nous vous conseillerons.',
+  'faqData.fitA':
+    'la coupe et les conseils de taille figurent dans la description du produit lorsqu’ils sont disponibles. si vous hésitez entre deux tailles, écrivez-nous avant de commander et nous vous conseillerons.',
   'faqData.compositionQ': 'composition',
-  'faqData.compositionA': 'la composition exacte de cette pièce — matières et pourcentages — est indiquée sur l’étiquette cousue à l’intérieur du vêtement.',
+  'faqData.compositionA':
+    'la composition exacte de cette pièce — matières et pourcentages — est indiquée sur l’étiquette cousue à l’intérieur du vêtement.',
   'faqData.manufacturingQ': 'fabrication',
-  'faqData.manufacturingA': 'nos pièces sont fabriquées au portugal, puis contrôlées une à une selon nos exigences de qualité et de finition avant la mise en vente.',
+  'faqData.manufacturingA':
+    'nos pièces sont fabriquées au portugal, puis contrôlées une à une selon nos exigences de qualité et de finition avant la mise en vente.',
   'faqData.shipping2Q': 'livraison',
-  'faqData.shipping2A': 'expédié depuis notre studio à paris et livré en 48 heures partout en france, avec suivi. tous les détails sur notre',
+  'faqData.shipping2A':
+    'expédié depuis notre studio à paris et livré en 48 heures partout en france, avec suivi. tous les détails sur notre',
   'faqData.shippingLink': 'page livraison',
   'faqData.returnsQ': 'retours',
-  'faqData.returnsA': 'retours et échanges acceptés sous 30 jours. tous les détails sur notre',
+  'faqData.returnsA':
+    'retours et échanges acceptés sous 30 jours. tous les détails sur notre',
   'faqData.returnsLink': 'page retours',
   'faqData.careQ': 'entretien',
-  'faqData.careA': 'lavez sur l’envers à basse température, et suivez les instructions indiquées sur l’étiquette du vêtement.',
+  'faqData.careA':
+    'lavez sur l’envers à basse température, et suivez les instructions indiquées sur l’étiquette du vêtement.',
   'search.articles': 'articles',
   'search.pages': 'pages',
   'search.products': 'produits',
@@ -1166,7 +1226,7 @@ export const fr: Record<TranslationKey, string> = {
   'cart.tierNext': 'ajoutez un article : le suivant est à −{percent} %',
   'cart.tierSaved': 'vous économisez {amount} sur ce panier',
   'offer.addBoth': 'ajouter les deux au panier',
-  'offer.heading': 'l’offre',
+  'offer.heading': 'offre black friday',
   'offer.noteAuto':
     'valable avec n’importe quelle deuxième pièce, pas seulement ce duo. aucun code à saisir — la réduction s’applique seule dans votre panier et au paiement.',
   'offer.noteCode':
@@ -1248,11 +1308,14 @@ export const fr: Record<TranslationKey, string> = {
   'reviews.forProduct': 'avis clients',
   'reviews.next': 'avis suivants',
   'reviews.prev': 'avis précédents',
-  'reviews.subtitle': 'Qualité, coupe, détails : ils en parlent mieux que nous.',
+  'reviews.subtitle':
+    'Qualité, coupe, détails : ils en parlent mieux que nous.',
   'match.eyebrow': 'Lui & elle',
   'match.title': 'Assortis-vous',
-  'match.text': 'Deux ensembles, même couleur ou pas. Chaque pièce dans sa taille.',
-  'match.textDeal': '{count} ensembles au choix, même couleur ou pas : {amount} de moins. Chaque pièce dans sa taille.',
+  'match.text':
+    'Deux ensembles, même couleur ou pas. Chaque pièce dans sa taille.',
+  'match.textDeal':
+    '{count} ensembles au choix, même couleur ou pas : {amount} de moins. Chaque pièce dans sa taille.',
   'match.shop': 'Voir les ensembles',
   'match.colours': 'Voir les couleurs',
   'hero.proofScore': 'note moyenne des clients : {score}/5',
@@ -1267,10 +1330,12 @@ export const fr: Record<TranslationKey, string> = {
   'sets.dealTag': 'Offre lot',
   'sets.dealText': '{count} ensembles au choix : {amount} de moins',
   'sets.welcomeTitle': 'Cet ensemble pour',
-  'sets.welcomeText': 'Inscris-toi pour {percent} % de réduction · code affiché tout de suite',
+  'sets.welcomeText':
+    'Inscris-toi pour {percent} % de réduction · code affiché tout de suite',
   'sets.jacketSize': 'Taille du sweat',
   'sets.sweatsSize': 'Taille du jogging',
-  'sets.fit': 'Sweat zippé ample, jogging coupe ample. Chaque pièce dans sa taille.',
+  'sets.fit':
+    'Sweat zippé ample, jogging coupe ample. Chaque pièce dans sa taille.',
   'sets.pickSizes': 'Choisis les deux tailles',
   'sets.addToBag': 'Ajouter au panier',
   'sets.secureCheckout': 'Paiement sécurisé',
@@ -1305,21 +1370,30 @@ export const fr: Record<TranslationKey, string> = {
   'waitlist.phoneLabel': 'Téléphone',
   'waitlist.emailPlaceholder': 'ton@email.com',
   'waitlist.phonePlaceholder': '06 12 34 56 78',
-  'waitlist.optInEmail': 'J’accepte de recevoir les nouveautés et offres de Hustle Studio par e-mail (facultatif).',
-  'waitlist.optInSms': 'J’accepte de recevoir les nouveautés et offres de Hustle Studio par SMS (facultatif).',
+  'waitlist.optInEmail':
+    'J’accepte de recevoir les nouveautés et offres de Hustle Studio par e-mail (facultatif).',
+  'waitlist.optInSms':
+    'J’accepte de recevoir les nouveautés et offres de Hustle Studio par SMS (facultatif).',
   'waitlist.optionalLegend': 'Communications facultatives',
   'waitlist.sending': 'Inscription en cours…',
-  'waitlist.legal': 'Ton e-mail et ton numéro servent à te prévenir du lancement de ce drop. Les offres commerciales ne te sont envoyées que si tu as coché la case correspondante, et tu peux te désinscrire à tout moment. Détails dans notre',
+  'waitlist.legal':
+    'Ton e-mail et ton numéro servent à te prévenir du lancement de ce drop. Les offres commerciales ne te sont envoyées que si tu as coché la case correspondante, et tu peux te désinscrire à tout moment. Détails dans notre',
   'waitlist.privacy': 'politique de confidentialité',
   'waitlist.successTitle': 'C’est noté.',
-  'waitlist.successText': 'Tu fais partie de la liste d’attente. On te prévient dès l’ouverture du drop.',
+  'waitlist.successText':
+    'Tu fais partie de la liste d’attente. On te prévient dès l’ouverture du drop.',
   'waitlist.errorEmail': 'Cette adresse e-mail ne semble pas valide.',
-  'waitlist.errorPhone': 'Ce numéro ne semble pas valide. Exemple : 06 12 34 56 78 ou +33 6 12 34 56 78.',
-  'waitlist.errorTooFast': 'Un instant… vérifie tes informations puis réessaie.',
+  'waitlist.errorPhone':
+    'Ce numéro ne semble pas valide. Exemple : 06 12 34 56 78 ou +33 6 12 34 56 78.',
+  'waitlist.errorTooFast':
+    'Un instant… vérifie tes informations puis réessaie.',
   'waitlist.errorRate': 'Trop de tentatives. Réessaie dans quelques minutes.',
-  'waitlist.errorUnavailable': 'Les inscriptions ne sont pas encore ouvertes. Réessaie un peu plus tard.',
-  'waitlist.errorSend': 'L’inscription n’a pas pu être enregistrée. Réessaie dans un instant.',
-  'waitlist.errorNetwork': 'Connexion impossible. Vérifie ta connexion internet puis réessaie.',
+  'waitlist.errorUnavailable':
+    'Les inscriptions ne sont pas encore ouvertes. Réessaie un peu plus tard.',
+  'waitlist.errorSend':
+    'L’inscription n’a pas pu être enregistrée. Réessaie dans un instant.',
+  'waitlist.errorNetwork':
+    'Connexion impossible. Vérifie ta connexion internet puis réessaie.',
   // — mise en page boutique (collection, fiche produit, pied de page) —
   'shop.all': 'tout voir',
   'shop.items': 'articles : {count}',
@@ -1363,20 +1437,27 @@ export const fr: Record<TranslationKey, string> = {
   'store.communityTitle': 'rejoins la communauté',
   'look.viewProduct': 'Voir le produit',
   'story.eyebrow': 'notre histoire',
-  'story.lead': 'Un shop pensé par des entrepreneurs, pour des entrepreneurs : des pièces de qualité, un stock en Espagne, et l’ambition d’une vie réunie dans un seul projet.',
+  'story.lead':
+    'Un shop pensé par des entrepreneurs, pour des entrepreneurs : des pièces de qualité, un stock en Espagne, et l’ambition d’une vie réunie dans un seul projet.',
   'story.manifesto': 'On n’attend pas le bon moment. On le construit.',
   'story.chapter1Title': 'pour celles et ceux qui construisent',
-  'story.chapter1Body': '{brand} est né d’une idée simple : ceux qui construisent quelque chose méritent des vêtements à leur hauteur. Fondateurs, freelances, ceux qui finissent tard et commencent tôt — nous choisissons chaque pièce pour cette vie-là. Des lignes nettes, des matières honnêtes, des vêtements qui passent d’un rendez-vous à la rue sans y penser.',
+  'story.chapter1Body':
+    '{brand} est né d’une idée simple : ceux qui construisent quelque chose méritent des vêtements à leur hauteur. Fondateurs, freelances, ceux qui finissent tard et commencent tôt — nous choisissons chaque pièce pour cette vie-là. Des lignes nettes, des matières honnêtes, des vêtements qui passent d’un rendez-vous à la rue sans y penser.',
   'story.chapter2Title': 'la qualité, sans compromis',
-  'story.chapter2Body': 'Nous préférons proposer moins de pièces que des pièces moyennes. Chacune est choisie pour sa matière, sa coupe et ses finitions, et contrôlée avant de partir. Ici, la qualité n’est pas un slogan : c’est la raison d’être du shop, et la promesse faite à chacun de ceux qui le portent.',
+  'story.chapter2Body':
+    'Nous préférons proposer moins de pièces que des pièces moyennes. Chacune est choisie pour sa matière, sa coupe et ses finitions, et contrôlée avant de partir. Ici, la qualité n’est pas un slogan : c’est la raison d’être du shop, et la promesse faite à chacun de ceux qui le portent.',
   'story.chapter3Title': 'notre stock, en Espagne',
-  'story.chapter3Body': 'Notre stock est basé en Espagne. Le garder au même endroit, au cœur des grands axes européens, nous permet de préparer chaque commande avec soin, de l’expédier avec suivi, et de ne vendre que ce que nous avons réellement — pas de fausses promesses, pas d’attentes sans fin.',
+  'story.chapter3Body':
+    'Notre stock est basé en Espagne. Le garder au même endroit, au cœur des grands axes européens, nous permet de préparer chaque commande avec soin, de l’expédier avec suivi, et de ne vendre que ce que nous avons réellement — pas de fausses promesses, pas d’attentes sans fin.',
   'story.chapter4Title': 'l’ambition d’une vie',
-  'story.chapter4Body': '{brand}, c’est plus qu’une boutique. C’est l’ambition d’une vie devenue un projet : chaque drop, chaque photo et chaque colis porte la même envie d’aller plus loin qu’hier. Nous le construisons comme nous aimerions que chacun construise le sien — avec patience, discipline et beaucoup de hustle.',
+  'story.chapter4Body':
+    '{brand}, c’est plus qu’une boutique. C’est l’ambition d’une vie devenue un projet : chaque drop, chaque photo et chaque colis porte la même envie d’aller plus loin qu’hier. Nous le construisons comme nous aimerions que chacun construise le sien — avec patience, discipline et beaucoup de hustle.',
   'story.chapter5Title': 'une marque émergente qui fait grandir les autres',
-  'story.chapter5Body': 'Nous sommes une marque émergente, et nous n’avons pas oublié ce que c’est de démarrer. C’est pourquoi {brand} accompagne aussi de nombreux entrepreneurs à se lancer : nous partageons ce que nous avons appris — sourcing, stock, construire une marque en ligne — et ouvrons la porte à ceux qui s’apprêtent à sauter le pas. Quand l’un de nous grandit, toute la communauté avance.',
+  'story.chapter5Body':
+    'Nous sommes une marque émergente, et nous n’avons pas oublié ce que c’est de démarrer. C’est pourquoi {brand} accompagne aussi de nombreux entrepreneurs à se lancer : nous partageons ce que nous avons appris — sourcing, stock, construire une marque en ligne — et ouvrons la porte à ceux qui s’apprêtent à sauter le pas. Quand l’un de nous grandit, toute la communauté avance.',
   'story.ctaTitle': 'tu construis quelque chose ?',
-  'story.ctaBody': 'Porte les pièces pensées pour la suite — ou écris-nous si tu es sur le point de lancer ton propre projet.',
+  'story.ctaBody':
+    'Porte les pièces pensées pour la suite — ou écris-nous si tu es sur le point de lancer ton propre projet.',
   'story.ctaShop': 'voir la collection',
   'story.ctaContact': 'nous écrire',
   'card.addFavorite': 'Ajouter {title} aux favoris',
@@ -1392,9 +1473,12 @@ export const fr: Record<TranslationKey, string> = {
   'card.pickSize': 'Tailles de {title}',
   'card.pickSizePrompt': 'Choisis ta taille',
   'loader.label': 'Chargement de {brand}',
-  'details.materialAnswer': '{material}. La composition exacte, avec les pourcentages, figure sur l’étiquette cousue à l’intérieur ; écrivez-nous si vous en avez besoin avant de commander.',
-  'details.shippingAnswer': 'Votre commande est préparée et expédiée sous {preparation}, puis livrée en {france} — chaque colis est suivi. Autres pays :',
-  'details.returnsAnswer': 'Oui : vous avez {days} jours à compter de la livraison pour la retourner ou l’échanger, non portée, non lavée et dans son emballage d’origine. Écrivez-nous depuis la page contact avec votre numéro de commande.',
+  'details.materialAnswer':
+    '{material}. La composition exacte, avec les pourcentages, figure sur l’étiquette cousue à l’intérieur ; écrivez-nous si vous en avez besoin avant de commander.',
+  'details.shippingAnswer':
+    'Votre commande est préparée et expédiée sous {preparation}, puis livrée en {france} — chaque colis est suivi. Autres pays :',
+  'details.returnsAnswer':
+    'Oui : vous avez {days} jours à compter de la livraison pour la retourner ou l’échanger, non portée, non lavée et dans son emballage d’origine. Écrivez-nous depuis la page contact avec votre numéro de commande.',
   'details.fullDetails': 'Tous les détails sur notre',
   'details.title': 'les détails',
   'details.cut': 'coupe',
@@ -1407,8 +1491,10 @@ export const fr: Record<TranslationKey, string> = {
   'details.care': 'entretien',
   'details.fitIs': 'Cette pièce a {fit}.',
   'details.sizesAre': 'Disponible en tailles {sizes}.',
-  'details.fitAdvice': 'Consultez le guide des tailles ci-dessus ; si vous hésitez entre deux tailles, écrivez-nous avant de commander et nous vous conseillerons.',
-  'details.materialIs': 'Matière : {material}. La composition exacte, avec les pourcentages, figure sur l’étiquette cousue à l’intérieur.',
+  'details.fitAdvice':
+    'Consultez le guide des tailles ci-dessus ; si vous hésitez entre deux tailles, écrivez-nous avant de commander et nous vous conseillerons.',
+  'details.materialIs':
+    'Matière : {material}. La composition exacte, avec les pourcentages, figure sur l’étiquette cousue à l’intérieur.',
   'details.madeIn': 'Fabriqué en {country}.',
   'store.about': 'à propos de {brand}',
   'store.storyButton': 'l’histoire de {brand}',
@@ -1419,7 +1505,8 @@ export const fr: Record<TranslationKey, string> = {
   'popup.emailLabel': 'adresse e-mail',
   'popup.emailPlaceholder': 'votre e-mail',
   'popup.invalidEmail': 'cette adresse e-mail semble incorrecte.',
-  'popup.empty': 'indiquez une adresse e-mail ou un numéro de téléphone (ou les deux).',
+  'popup.empty':
+    'indiquez une adresse e-mail ou un numéro de téléphone (ou les deux).',
   'store.allCollections': 'toutes les collections',
   'store.ourStory': 'notre histoire',
   // — fiche produit Reda Studio —
@@ -1430,15 +1517,15 @@ export const fr: Record<TranslationKey, string> = {
   'preorder.errorEmail': 'veuillez saisir une adresse e-mail valide.',
   'preorder.errorGeneric': 'une erreur est survenue, réessayez.',
   'preorder.errorPhone': 'veuillez saisir un numéro de téléphone valide.',
-  'preorder.errorRequired': 'renseignez votre e-mail ou votre numéro de téléphone.',
+  'preorder.errorRequired':
+    'renseignez votre e-mail ou votre numéro de téléphone.',
   'preorder.fineprint':
     'aucune commande n’est passée maintenant. nous vous contacterons uniquement au lancement — avec une offre exclusive réservée à la liste d’attente.',
   'preorder.phoneLabel': 'numéro de téléphone',
   'preorder.phonePlaceholder': '+33 6 12 34 56 78',
   'preorder.submit': 'rejoindre la liste d’attente',
   'preorder.submitting': 'inscription…',
-  'preorder.subtitle':
-    'soyez averti·e dès la sortie du {product}.',
+  'preorder.subtitle': 'soyez averti·e dès la sortie du {product}.',
   'preorder.successBody':
     'nous vous préviendrons dès que le {product} sera disponible.',
   'preorder.successTitle': 'vous êtes sur la liste.',

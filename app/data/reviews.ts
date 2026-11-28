@@ -135,6 +135,39 @@ const REVIEWS: Review[] = [
     rating: 5,
     text: 'Clean, bonne qualité et livraison rapide.',
   },
+  // Added by the owner, in the customers' own words, with the ratings the
+  // owner supplied.
+  {
+    id: 'r11',
+    name: 'Jaison F.',
+    rating: 4,
+    text: 'livraison est a revoir j’ai reçu que en 5 jours au lieu de 3 mais la qualitée est belle est bien présente',
+  },
+  {
+    // A rating without words: the customer gave the stars only.
+    id: 'r12',
+    name: 'Client',
+    rating: 3,
+    text: '',
+  },
+  {
+    id: 'r13',
+    name: 'Sébastion C.',
+    rating: 5,
+    text: 'j’adore leur jeans flared j’ai commander les 2 et parfait',
+  },
+  {
+    id: 'r14',
+    name: 'Lily',
+    rating: 4.5,
+    text: 'j’ai commandé pour mon fils et il en est ravis',
+  },
+  {
+    id: 'r15',
+    name: 'Client',
+    rating: 4,
+    text: 'livraison plus lente que prévue',
+  },
   // Example of the expected shape — replace with real reviews:
   // {
   //   id: 'r01',

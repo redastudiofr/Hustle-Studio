@@ -131,9 +131,12 @@ export function ReviewCarousel({
       ? Math.round((rated.reduce((sum, r) => sum + r.rating, 0) / total) * 10) /
         10
       : 0;
+    // 4.5 counts with the 4s, 3.5 with the 3s, and so on.
     const counts = [5, 4, 3, 2, 1].map((star) => ({
       star,
-      count: rated.filter((r) => Math.round(r.rating) === star).length,
+      count: rated.filter((r) =>
+        star === 5 ? r.rating >= 5 : r.rating >= star && r.rating < star + 1,
+      ).length,
     }));
     return {average, total, counts};
   }, [reviews]);
@@ -223,7 +226,9 @@ export function ReviewCarousel({
                       {review.title}
                     </h3>
                   )}
-                  <p className="review-carousel__text">{review.text}</p>
+                  {review.text && (
+                    <p className="review-carousel__text">{review.text}</p>
+                  )}
                   {meta && <p className="review-carousel__meta">{meta}</p>}
                 </article>
               </li>

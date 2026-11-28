@@ -8,7 +8,6 @@ import {BuyNowButton} from '~/components/reda/BuyNowButton';
 import {QuantitySelector} from '~/components/QuantitySelector';
 import {ProductSizeGuide, type SizeEntry} from '~/components/reda/ProductSizeGuide';
 import {PreorderForm} from '~/components/reda/PreorderForm';
-import {StarRating} from '~/components/StarRating';
 import {useAside} from '~/components/Aside';
 import type {ProductRating} from '~/lib/reda/rating';
 import {useT} from '~/lib/i18n';
@@ -81,16 +80,6 @@ export function ProductPurchase({
 
   return (
     <div className="buybox">
-      {/* Rating line above the title — only when the shop publishes real
-          review metafields, never a placeholder score. */}
-      {rating && (
-        <div className="rating-summary">
-          <StarRating rating={rating.value} size={18} />
-          <span className="rating-summary__text">
-            {t('product.ratedOutOf', {value: rating.value.toString()})}
-          </span>
-        </div>
-      )}
 
       <h1 className="buybox__title">{title}</h1>
 
