@@ -3219,3 +3219,34 @@ html .rhome .st-community .st-tiktok__video {
     width: 300px;
   }
 }
+
+/* Top banner: above the header, which moves down to make room. */
+.site-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 1rem;
+  background: #111;
+  color: #fff;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.site-banner p {
+  margin: 0;
+}
+
+body:has(.site-banner) .site-header {
+  top: 36px;
+}
+
+body:has(.site-banner) .main--with-header-space {
+  padding-top: 36px;
+}

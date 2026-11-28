@@ -100,6 +100,17 @@ export const PROMOTIONS = {
   },
 
   /**
+   * Top banner — -10% on a first order with the code below, shown above the
+   * header on every page. Set up in Shopify as a discount with this exact
+   * code; it stays hidden until the code is filled in (isLive).
+   */
+  topBanner: {
+    enabled: true,
+    code: 'HUSTLE10',
+    percent: 10,
+  },
+
+  /**
    * Welcome pop-up — -15% on the first order, in exchange for an e-mail
    * and/or a phone number, shown once per visitor. Each sign-up goes to the
    * Google Sheet (GOOGLE_SHEET_WEBHOOK_URL) and is e-mailed to

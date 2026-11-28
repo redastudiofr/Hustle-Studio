@@ -7,6 +7,7 @@ import {NewsletterPopup} from '~/components/NewsletterPopup';
 import {Header, HeaderMenu, type NavCollection} from '~/components/Header';
 import {CartMain} from '~/components/CartMain';
 import {CookieBar} from '~/components/CookieBar';
+import {SiteBanner} from '~/components/SiteBanner';
 import {useT} from '~/lib/i18n';
 import {SearchIcon} from '~/components/Icons';
 import {HeaderToneProvider} from '~/lib/header-tone';
@@ -52,6 +53,7 @@ export function PageLayout({
 
   return (
     <Aside.Provider>
+      <SiteBanner />
       <HeaderToneProvider>
         <CartAside cart={cart} />
         <SearchAside />
