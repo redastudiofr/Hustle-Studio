@@ -3285,3 +3285,53 @@ body:has(.site-banner) .main--with-header-space {
   border-color: #111;
   color: #fff;
 }
+
+/* Our story: text and photo side by side on computers, alternating sides. */
+.about-rd__split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin: 4rem 0;
+}
+
+.about-rd__split-photo {
+  margin: 0;
+}
+
+.about-rd__split-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 48em) {
+  .about-rd__split {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin: 5rem 0;
+  }
+
+  .about-rd__split[data-side='text-left'] .about-rd__block {
+    order: 1;
+  }
+
+  .about-rd__split[data-side='text-left'] .about-rd__split-photo {
+    order: 2;
+  }
+
+  .about-rd__split .about-rd__block {
+    margin: 0;
+  }
+}
+
+/* Our story: its sections are always visible. The reveal-on-scroll rule of
+   app.css (opacity 0 until the observer fires) kept some blocks hidden on
+   this page; the page now shows its content at once. */
+html body .about-rd .reveal,
+html body .about-rd .reveal:not(.reveal--visible),
+html body .about-rd .reveal:not(.reveal--instant) {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}

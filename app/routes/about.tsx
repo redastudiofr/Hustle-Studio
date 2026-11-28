@@ -35,14 +35,29 @@ export default function About() {
       </header>
 
       <Reveal as="figure" className="about-rd__photo">
-        <img src="/brand/about.webp" alt="" loading="lazy" decoding="async" />
+        <img
+          src="/brand/about-story-1.webp"
+          alt="A streetwear look worn in front of a building, a white long-sleeve top and dark wide-leg jeans"
+          loading="lazy"
+          decoding="async"
+        />
       </Reveal>
 
-      <Reveal as="section" className="about-rd__block">
-        <p className="about-rd__eyebrow">{t('story.chapter1Title')}</p>
-        <h2 className="about-rd__heading">{t('story.chapter1Title')}</h2>
-        <p className="about-rd__text">{t('story.chapter1Body')}</p>
-      </Reveal>
+      <div className="about-rd__split" data-side="image-left">
+        <Reveal as="figure" className="about-rd__split-photo">
+          <img
+            src="/brand/about-story-2.webp"
+            alt="A look in a grey denim jacket and jeans, in a Parisian apartment"
+            loading="lazy"
+            decoding="async"
+          />
+        </Reveal>
+        <Reveal as="section" className="about-rd__block">
+          <p className="about-rd__eyebrow">{t('story.chapter1Title')}</p>
+          <h2 className="about-rd__heading">{t('story.chapter1Title')}</h2>
+          <p className="about-rd__text">{t('story.chapter1Body')}</p>
+        </Reveal>
+      </div>
 
       <Reveal as="section" className="about-rd__quote">
         <p>&ldquo;{t('story.manifesto')}&rdquo;</p>
@@ -60,20 +75,21 @@ export default function About() {
         </div>
       </Reveal>
 
-      <Reveal as="figure" className="about-rd__photo">
-        <img
-          src="/brand/about-street.webp"
-          alt=""
-          loading="lazy"
-          decoding="async"
-        />
-      </Reveal>
-
-      <Reveal as="section" className="about-rd__block">
-        <p className="about-rd__eyebrow">{t('story.chapter4Title')}</p>
-        <h2 className="about-rd__heading">{t('story.chapter4Title')}</h2>
-        <p className="about-rd__text">{t('story.chapter4Body')}</p>
-      </Reveal>
+      <div className="about-rd__split" data-side="text-left">
+        <Reveal as="section" className="about-rd__block">
+          <p className="about-rd__eyebrow">{t('story.chapter4Title')}</p>
+          <h2 className="about-rd__heading">{t('story.chapter4Title')}</h2>
+          <p className="about-rd__text">{t('story.chapter4Body')}</p>
+        </Reveal>
+        <Reveal as="figure" className="about-rd__split-photo">
+          <img
+            src="/brand/about-story-3.webp"
+            alt="A look in a black hoodie and grey jeans, seated in a room with wooden door and curtains"
+            loading="lazy"
+            decoding="async"
+          />
+        </Reveal>
+      </div>
 
       <Reveal as="section" className="about-rd__cta">
         <h2>{t('story.ctaTitle')}</h2>
