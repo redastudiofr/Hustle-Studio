@@ -8,7 +8,7 @@ import type {
 import {AnimatedHero} from '~/components/reda/AnimatedHero';
 import {CollectionsSlider} from '~/components/reda/CollectionsSlider';
 import {ProductItem} from '~/components/reda/ProductItem';
-import {ReviewsSection} from '~/components/reda/ReviewsSection';
+import {ReviewCarousel} from '~/components/reviews/ReviewCarousel';
 import {SetsGrid} from '~/components/sets/SetsGrid';
 import {MatchYourPerson} from '~/components/sets/MatchYourPerson';
 import {loadSetProducts, SET_PRODUCT_HANDLE} from '~/lib/sets';
@@ -149,9 +149,9 @@ export default function Homepage() {
           {(reviews) =>
             reviews.length ? (
               <div id="reviews">
-                <ReviewsSection
-                  heading={t('reviews.title')}
-                  subheading={t('reviews.subtitle')}
+                <ReviewCarousel
+                  heading={t('reviews.carouselTitle')}
+                  subheading={t('reviews.carouselSubtitle')}
                   reviews={reviews}
                 />
               </div>

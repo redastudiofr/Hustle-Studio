@@ -2812,3 +2812,309 @@ html .sx-grid .hs-card .hs-card__media,
 html .pdp__related .hs-card .hs-card__media {
   aspect-ratio: 4 / 5;
 }
+
+/* ── Our story (app/routes/about.tsx): Reda Studio's layout ── */
+.about-rd {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 7rem 1.25rem 4rem;
+  color: #111;
+}
+
+.about-rd__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #777;
+}
+
+.about-rd__title {
+  margin: 0.4rem 0 1rem;
+}
+
+.about-rd__title .brand-wordmark {
+  display: block;
+  width: min(420px, 70vw);
+  height: auto;
+  aspect-ratio: 1012 / 114;
+  background-color: #111;
+}
+
+.about-rd__lead {
+  max-width: 34rem;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.about-rd__photo {
+  margin: 3rem 0;
+}
+
+.about-rd__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.about-rd__block {
+  max-width: 40rem;
+  margin: 4rem auto;
+  text-align: left;
+}
+
+.about-rd__heading {
+  margin: 0.6rem 0 1rem;
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+}
+
+.about-rd__text {
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: #222;
+}
+
+.about-rd__quote {
+  margin: 4.5rem 0;
+  padding: 2.5rem 1rem;
+  border-top: 1px solid #e5e5e5;
+  border-bottom: 1px solid #e5e5e5;
+  text-align: center;
+}
+
+.about-rd__quote p {
+  font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem);
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.about-rd__pillars {
+  margin: 4rem 0;
+}
+
+.about-rd__columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  margin-top: 1.5rem;
+}
+
+.about-rd__column h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-transform: lowercase;
+}
+
+.about-rd__column p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+.about-rd__cta {
+  margin-top: 4rem;
+  padding: 3rem 1.5rem;
+  background: #f3f3f1;
+  text-align: center;
+}
+
+.about-rd__cta h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-transform: lowercase;
+}
+
+.about-rd__cta p {
+  max-width: 28rem;
+  margin: 0.6rem auto 1.5rem;
+  color: #444;
+  line-height: 1.6;
+}
+
+.about-rd__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.about-rd__btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border: 1px solid #111;
+  color: #111;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.about-rd__btn--dark {
+  background: #111;
+  color: #fff;
+}
+
+@media (min-width: 48em) {
+  .about-rd {
+    padding-top: 9rem;
+  }
+
+  .about-rd__columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+/* ── Customer reviews on the homepage (components/reviews/ReviewCarousel) ── */
+.review-carousel {
+  padding: 4rem 0 3.5rem;
+  background: #fafaf8;
+  text-align: center;
+}
+
+.review-carousel__head {
+  padding: 0 1.25rem;
+}
+
+.review-carousel__title {
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+}
+
+.review-carousel__subtitle {
+  margin-top: 0.5rem;
+  font-size: 0.92rem;
+  color: #777;
+}
+
+.review-carousel__viewport {
+  position: relative;
+  margin-top: 2.25rem;
+}
+
+.review-carousel__track {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 0.5rem calc(50% - 150px);
+  overscroll-behavior-x: contain;
+}
+
+.review-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.review-carousel__slide {
+  flex: 0 0 300px;
+  scroll-snap-align: center;
+  opacity: 0.45;
+  transform: scale(0.94);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.review-carousel__slide[data-active='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+.review-carousel__card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid #e4e4e0;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.review-carousel__slide[data-active='true'] .review-carousel__card {
+  border-color: #111;
+}
+
+.review-carousel__who {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.review-carousel__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: #111;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.review-carousel__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.review-carousel__rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.review-carousel__stars .stars__tile-fill {
+  fill: #00b67a;
+}
+
+.review-carousel__score {
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.review-carousel__headline {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.review-carousel__text {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #222;
+}
+
+.review-carousel__meta {
+  margin-top: auto;
+  font-size: 0.75rem;
+  color: #888;
+}
+
+.review-carousel .rail-arrow {
+  top: 50%;
+}
+
+@media (min-width: 48em) {
+  .review-carousel__track {
+    padding: 0.5rem calc(50% - 170px);
+  }
+
+  .review-carousel__slide {
+    flex-basis: 340px;
+  }
+}
+
+/* The logo on the homepage banner: black, as on the photo's light top. */
+body:has(.rhome) .site-header.site-header--transparent .site-header__wordmark,
+body:has(.rhome) .site-header.site-header--transparent .site-header__logo {
+  color: #111;
+}

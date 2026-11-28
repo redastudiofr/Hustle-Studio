@@ -1,5 +1,4 @@
-import {Link, NavLink, useMatches} from 'react-router';
-import {CommunitySections} from '~/components/CommunitySections';
+import {Link, NavLink} from 'react-router';
 import {Newsletter} from '~/components/Newsletter';
 import {LanguageSwitcher} from '~/components/LanguageSwitcher';
 import {BRAND} from '~/config/brand';
@@ -28,11 +27,6 @@ const SERVICE_LINKS: NavLinkConfig[] = [
  */
 export function Footer() {
   const t = useT();
-  const communityInPage = useMatches().some(
-    (match) =>
-      (match.handle as {communityInPage?: boolean} | undefined)
-        ?.communityInPage,
-  );
   const year = new Date().getFullYear();
   const socials = [
     {label: 'Instagram', href: BRAND.social.instagram},
@@ -41,9 +35,6 @@ export function Footer() {
 
   return (
     <footer className="sx-footer st-footer">
-      {/* Pages that place it themselves (the homepage, before "need
-          help?") say so through their route handle. */}
-      {!communityInPage && <CommunitySections />}
       <div className="sx-footer__top">
         <div className="sx-footer__news">
           <p>{t('footer.newsletterText')}</p>

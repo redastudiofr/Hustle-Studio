@@ -12,59 +12,81 @@ export const meta: Route.MetaFunction = ({matches}) =>
     origin: originFromMatches(matches),
   });
 
-/** The five chapters of the story, in reading order (dictionary story.*). */
-const CHAPTERS = [1, 2, 3, 4, 5] as const;
-
 /**
- * The story of the brand: a shop built for entrepreneurs, quality first,
- * stock held in Spain, the ambition of a lifetime, and an emerging brand
- * that helps other entrepreneurs launch. Linked from "about the story of
- * Hustle Studio" in the footer. Text in the dictionary (story.*).
+ * Our story, laid out like Reda Studio's (the same sections, in the same
+ * order): a title and an intro, a large photo, "the design", a pull quote,
+ * three pillars, a second photo, "the detail", and a closing panel. The
+ * words are the shop's own (dictionary story.*), nothing added.
  */
 export default function About() {
   const t = useT();
 
   return (
-    <div className="story">
-      <header className="story__hero">
-        <p className="story__eyebrow">{t('story.eyebrow')}</p>
-        <h1 className="story__title">
-          <span className="brand-wordmark" aria-hidden="true" />
-          <span className="sr-only">{BRAND.name}</span>
-        </h1>
-        <p className="story__lead">{t('story.lead')}</p>
+    <div className="about-rd">
+      <header className="about-rd__intro">
+        <Reveal>
+          <p className="about-rd__eyebrow">{t('story.eyebrow')}</p>
+          <h1 className="about-rd__title">
+            <span className="brand-wordmark" aria-hidden="true" />
+            <span className="sr-only">{BRAND.name}</span>
+          </h1>
+          <p className="about-rd__lead">{t('story.lead')}</p>
+        </Reveal>
       </header>
 
-      <Reveal as="section" className="story__manifesto">
+      <Reveal as="figure" className="about-rd__photo">
+        <img src="/brand/about.webp" alt="" loading="lazy" decoding="async" />
+      </Reveal>
+
+      <Reveal as="section" className="about-rd__block">
+        <p className="about-rd__eyebrow">{t('story.chapter1Title')}</p>
+        <h2 className="about-rd__heading">{t('story.chapter1Title')}</h2>
+        <p className="about-rd__text">{t('story.chapter1Body')}</p>
+      </Reveal>
+
+      <Reveal as="section" className="about-rd__quote">
         <p>&ldquo;{t('story.manifesto')}&rdquo;</p>
       </Reveal>
 
-      <ol className="story__chapters">
-        {CHAPTERS.map((n) => (
-          <Reveal as="li" className="story__chapter" key={n}>
-            <span className="story__number" aria-hidden="true">
-              {String(n).padStart(2, '0')}
-            </span>
-            <div>
-              <h2>{t(`story.chapter${n}Title`)}</h2>
+      <Reveal as="section" className="about-rd__pillars">
+        <p className="about-rd__eyebrow">{t('story.chapter2Title')}</p>
+        <div className="about-rd__columns">
+          {([2, 3, 5] as const).map((n) => (
+            <div className="about-rd__column" key={n}>
+              <h3>{t(`story.chapter${n}Title`)}</h3>
               <p>{t(`story.chapter${n}Body`)}</p>
             </div>
-          </Reveal>
-        ))}
-      </ol>
+          ))}
+        </div>
+      </Reveal>
 
-      <Reveal as="section" className="story__cta">
+      <Reveal as="figure" className="about-rd__photo">
+        <img
+          src="/brand/about-street.webp"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
+      </Reveal>
+
+      <Reveal as="section" className="about-rd__block">
+        <p className="about-rd__eyebrow">{t('story.chapter4Title')}</p>
+        <h2 className="about-rd__heading">{t('story.chapter4Title')}</h2>
+        <p className="about-rd__text">{t('story.chapter4Body')}</p>
+      </Reveal>
+
+      <Reveal as="section" className="about-rd__cta">
         <h2>{t('story.ctaTitle')}</h2>
         <p>{t('story.ctaBody')}</p>
-        <div className="story__actions">
+        <div className="about-rd__actions">
           <Link
             to="/collections/all"
             prefetch="intent"
-            className="story__btn story__btn--dark"
+            className="about-rd__btn about-rd__btn--dark"
           >
             {t('story.ctaShop')}
           </Link>
-          <Link to="/contact" prefetch="intent" className="story__btn">
+          <Link to="/contact" prefetch="intent" className="about-rd__btn">
             {t('story.ctaContact')}
           </Link>
         </div>
