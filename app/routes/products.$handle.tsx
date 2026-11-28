@@ -22,7 +22,7 @@ import {CollectionShowcase} from '~/components/reda/CollectionShowcase';
 import {BundleOffer} from '~/components/reda/BundleOffer';
 import type {SizeEntry} from '~/components/reda/ProductSizeGuide';
 import {Accordion} from '~/components/reda/Accordion';
-import {ReviewsSection} from '~/components/reda/ReviewsSection';
+import {ReviewCarousel} from '~/components/reviews/ReviewCarousel';
 import {SETS} from '~/config/sets';
 import {RelatedProductsRail} from '~/components/reda/RelatedProductsRail';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
@@ -428,11 +428,10 @@ export default function Product() {
         <Suspense fallback={null}>
           <Await resolve={reviews}>
             {(items) => (
-              <ReviewsSection
-                heading={t('reviews.title')}
-                subheading={t('reviews.subtitle')}
+              <ReviewCarousel
+                heading={t('reviews.carouselTitle')}
+                subheading={t('reviews.carouselSubtitle')}
                 reviews={items}
-                productTitle={title}
               />
             )}
           </Await>

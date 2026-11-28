@@ -12,7 +12,6 @@ import {useAmbientVideo} from '~/lib/reda/useAmbientVideo';
 import {useNearViewport} from '~/lib/useNearViewport';
 import {getProductVideo} from '~/lib/reda/media';
 import {parseRating} from '~/lib/reda/rating';
-import {StarRating} from '~/components/StarRating';
 import {useT} from '~/lib/i18n';
 import {useInAppBrowser} from '~/lib/inAppBrowser';
 import {HsQuickAdd} from '~/components/hs/HsCardActions';
@@ -155,9 +154,6 @@ export function ProductItem({
             </s>
           )}
         </div>
-        {rating && (
-          <StarRating rating={rating.value} className="product-card__rating" />
-        )}
       </Link>
     </div>
   );

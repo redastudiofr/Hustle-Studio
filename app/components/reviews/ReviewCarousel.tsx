@@ -167,9 +167,6 @@ export function ReviewCarousel({
             rating={summary.average}
             className="review-carousel__avg-stars"
           />
-          <span className="review-carousel__count">
-            {t('reviews.scoreCount', {count: summary.total})}
-          </span>
         </div>
         <ul className="review-carousel__spread">
           {summary.counts.map((row) => (
@@ -184,7 +181,6 @@ export function ReviewCarousel({
                   }}
                 />
               </span>
-              <span className="review-carousel__n">{row.count}</span>
             </li>
           ))}
         </ul>
