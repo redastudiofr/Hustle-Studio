@@ -3335,3 +3335,14 @@ html body .about-rd .reveal:not(.reveal--instant) {
   transform: none !important;
   transition: none !important;
 }
+
+/* Our story: the opening text and its photo side by side on computers. */
+@media (min-width: 48em) {
+  .about-rd__hero {
+    align-items: start;
+  }
+
+  .about-rd__hero .about-rd__intro {
+    padding-top: 2rem;
+  }
+}

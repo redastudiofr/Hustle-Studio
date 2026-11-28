@@ -23,25 +23,27 @@ export default function About() {
 
   return (
     <div className="about-rd">
-      <header className="about-rd__intro">
-        <Reveal>
-          <p className="about-rd__eyebrow">{t('story.eyebrow')}</p>
-          <h1 className="about-rd__title">
-            <span className="brand-wordmark" aria-hidden="true" />
-            <span className="sr-only">{BRAND.name}</span>
-          </h1>
-          <p className="about-rd__lead">{t('story.lead')}</p>
-        </Reveal>
-      </header>
+      <div className="about-rd__split about-rd__hero" data-side="text-left">
+        <header className="about-rd__intro">
+          <Reveal>
+            <p className="about-rd__eyebrow">{t('story.eyebrow')}</p>
+            <h1 className="about-rd__title">
+              <span className="brand-wordmark" aria-hidden="true" />
+              <span className="sr-only">{BRAND.name}</span>
+            </h1>
+            <p className="about-rd__lead">{t('story.lead')}</p>
+          </Reveal>
+        </header>
 
-      <Reveal as="figure" className="about-rd__photo">
-        <img
-          src="/brand/about-story-1.webp"
-          alt="A streetwear look worn in front of a building, a white long-sleeve top and dark wide-leg jeans"
-          loading="lazy"
-          decoding="async"
-        />
-      </Reveal>
+        <Reveal as="figure" className="about-rd__split-photo">
+          <img
+            src="/brand/about-story-1.webp"
+            alt="A streetwear look worn in front of a building, a white long-sleeve top and dark wide-leg jeans"
+            loading="lazy"
+            decoding="async"
+          />
+        </Reveal>
+      </div>
 
       <div className="about-rd__split" data-side="image-left">
         <Reveal as="figure" className="about-rd__split-photo">
