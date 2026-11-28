@@ -12,34 +12,34 @@ import {useHorizontalRail} from '~/lib/useHorizontalRail';
  */
 const LOOKS = [
   {
-    src: '/brand/community-07-pink-car-560.webp',
-    product: 'Set 07 — Pink',
-    href: '/products/set-07-pink',
-  },
-  {
-    src: '/brand/community-07-blue-560.webp',
-    product: 'Zip 07 — Blue',
-    href: '/products/zip-07-bleu',
-  },
-  {
-    src: '/brand/community-07-black-560.webp',
-    product: 'Set 07 — Black',
-    href: '/products/set-07-black',
-  },
-  {
-    src: '/brand/community-gwagon-tee-street-560.webp',
-    product: 'Need Money for G Wagon T-shirt',
+    src: '/brand/community-look-1-560.webp',
+    product: 'Need Money for G Wagon T-shirt — Black',
     href: '/products/need-money-for-g-wagon-t-shirt-black',
   },
   {
-    src: '/brand/community-07-pink-560.webp',
-    product: 'Set 07 — Pink',
-    href: '/products/set-07-pink',
+    src: '/brand/community-look-2-560.webp',
+    product: 'Nebraska Classic Zip — Grey',
+    href: '/products/nebraska-classic-zip-grey',
   },
   {
-    src: '/brand/community-07-grey-560.webp',
-    product: 'Set 07 — Grey',
-    href: '/products/set-07-gris',
+    src: '/brand/community-look-3-560.webp',
+    product: 'Money Knit — Grey',
+    href: '/products/money-knit-grey',
+  },
+  {
+    src: '/brand/community-look-4-560.webp',
+    product: 'I Only Want Baddies Longsleeve — White',
+    href: '/products/i-only-want-baddies-longsleeve-white',
+  },
+  {
+    src: '/brand/community-look-5-560.webp',
+    product: 'Classic bootcut Jeans — Raw Blue',
+    href: '/products/classic-regular-jeans-raw-blue',
+  },
+  {
+    src: '/brand/community-gwagon-tee-street-560.webp',
+    product: 'Need Money for G Wagon T-shirt — Black',
+    href: '/products/need-money-for-g-wagon-t-shirt-black',
   },
 ];
 
