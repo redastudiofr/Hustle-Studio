@@ -3113,8 +3113,18 @@ html .pdp__related .hs-card .hs-card__media {
   }
 }
 
-/* The logo on the homepage banner: black, as on the photo's light top. */
-body:has(.rhome) .site-header.site-header--transparent .site-header__wordmark,
-body:has(.rhome) .site-header.site-header--transparent .site-header__logo {
+/* Homepage: the header is never see-through over the banner — a frosted
+   white bar, so the logo and icons stay readable on the photo. */
+body:has(.rhome) .site-header.site-header--transparent {
+  background: rgba(255, 255, 255, 0.86);
+  color: #111;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+body:has(.rhome) .site-header.site-header--transparent .site-header__logo,
+body:has(.rhome) .site-header.site-header--transparent .site-header__icon-btn,
+body:has(.rhome) .site-header.site-header--transparent .site-header__wordmark {
   color: #111;
 }
