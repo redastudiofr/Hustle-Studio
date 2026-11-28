@@ -11,6 +11,13 @@ import {
 } from '~/lib/reda/offers';
 import {useT} from '~/lib/i18n';
 
+export type PairedVariant = {
+  id: string;
+  size: string;
+  availableForSale: boolean;
+  price: MoneyV2;
+};
+
 export type PairedProduct = {
   id: string;
   title: string;
@@ -22,8 +29,7 @@ export type PairedProduct = {
     width?: number | null;
     height?: number | null;
   } | null;
-  variantId?: string;
-  price?: MoneyV2;
+  variants: PairedVariant[];
 };
 
 /**
@@ -56,20 +62,31 @@ export function BundleOffer({
   const {open: openAside} = useAside();
   const t = useT();
 
-  // Which second piece is currently selected. Starts on the first eligible
-  // one so the box always shows a real, priced pair rather than an empty slot.
+  // Which second piece is currently selected, and its size. Nothing is
+  // chosen for the customer: the second piece's size must be picked.
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [sizeId, setSizeId] = useState<string | null>(null);
 
-  const eligible = choices.filter((choice) => choice.variantId && choice.price);
+  const eligible = choices.filter((choice) =>
+    choice.variants.some((variant) => variant.availableForSale),
+  );
   const selected =
     eligible.find((choice) => choice.id === selectedId) ?? eligible[0];
 
-  if (!selected?.variantId || !productVariantId || !productPrice || !selected.price) {
+  if (!selected || !productVariantId || !productPrice) {
     return null;
   }
 
+  const sizes = selected.variants.filter((variant) => variant.availableForSale);
+  const chosen = sizes.find((variant) => variant.id === sizeId) ?? null;
+  const second = chosen ? {id: chosen.id, price: chosen.price} : null;
+  const pick = (choice: PairedProduct) => {
+    setSelectedId(choice.id);
+    setSizeId(null);
+  };
+
   const mainAmount = Number(productPrice.amount);
-  const secondAmount = Number(selected.price.amount);
+  const secondAmount = second ? Number(second.price.amount) : 0;
   const currency = productPrice.currencyCode;
 
   const saving = pairSaving(mainAmount, secondAmount);
@@ -80,10 +97,12 @@ export function BundleOffer({
   const fullTotal = mainAmount + secondAmount;
   const pairTotal = fullTotal - saving;
 
-  const lines = [
-    {merchandiseId: productVariantId, quantity: 1},
-    {merchandiseId: selected.variantId, quantity: 1},
-  ];
+  const lines = second
+    ? [
+        {merchandiseId: productVariantId, quantity: 1},
+        {merchandiseId: second.id, quantity: 1},
+      ]
+    : [];
 
   const money = (amount: number) => ({
     amount: amount.toFixed(2),
@@ -144,6 +163,7 @@ export function BundleOffer({
           discounted={showsDiscount && discountedIsSecond}
           saving={saving}
           money={money}
+          pending={!second}
         />
 
         {/*
@@ -151,6 +171,27 @@ export function BundleOffer({
           thumbnails are what tell someone what they are choosing, and a native
           select would hide them behind a tap.
         */}
+        {sizes.length > 0 && (
+          <fieldset className="bundle__sizes">
+            <legend className="bundle__choices-label">
+              {t('offer.pickSize')}
+            </legend>
+            <div className="bundle__size-row">
+              {sizes.map((variant) => (
+                <button
+                  key={variant.id}
+                  type="button"
+                  className="bundle__size"
+                  aria-pressed={variant.id === sizeId}
+                  onClick={() => setSizeId(variant.id)}
+                >
+                  {variant.size}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        )}
+
         {eligible.length > 1 && (
           <fieldset className="bundle__choices">
             <legend className="bundle__choices-label">{t('offer.pick')}</legend>
@@ -166,7 +207,7 @@ export function BundleOffer({
                     name="pair-choice"
                     value={choice.id}
                     checked={choice.id === selected.id}
-                    onChange={() => setSelectedId(choice.id)}
+                    onChange={() => pick(choice)}
                   />
                   <span className="bundle__choice-thumb">
                     {choice.featuredImage && (
@@ -190,12 +231,16 @@ export function BundleOffer({
 
         <AddToCartButton
           className="btn btn--full bundle__cta"
-          disabled={!available}
+          disabled={!available || !second}
           onClick={() => openAside('cart')}
           lines={lines}
           bundle={OFFER_ENABLED}
         >
-          {available ? t('offer.addBoth') : t('product.soldOut')}
+          {!available
+            ? t('product.soldOut')
+            : second
+              ? t('offer.addBoth')
+              : t('offer.pickSize')}
         </AddToCartButton>
 
         {showsDiscount && (
@@ -219,6 +264,7 @@ function PairRow({
   discounted,
   saving,
   money,
+  pending = false,
 }: {
   image?: PairedProduct['featuredImage'];
   title: string;
@@ -226,9 +272,10 @@ function PairRow({
   discounted: boolean;
   saving: number;
   money: (amount: number) => MoneyV2;
+  pending?: boolean;
 }) {
   return (
-    <div className="bundle__row">
+    <div className="bundle__row" data-pending={pending ? 'true' : undefined}>
       <span className="bundle__thumb">
         {image && (
           <Image
@@ -241,7 +288,7 @@ function PairRow({
       </span>
       <span className="bundle__item-name">{title}</span>
       <span className="bundle__item-price">
-        {discounted ? (
+        {pending ? null : discounted ? (
           <>
             <span className="bundle__gift-badge">
               <Money data={money(amount - saving)} />

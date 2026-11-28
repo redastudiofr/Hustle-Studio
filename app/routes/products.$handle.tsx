@@ -202,19 +202,18 @@ function loadDeferredData(
             node.availableForSale &&
             node.variants?.nodes?.some((variant) => variant.availableForSale),
         )
-        .map((node) => {
-          const variant = node.variants.nodes.find(
-            (candidate) => candidate.availableForSale,
-          )!;
-          return {
-            id: node.id,
-            title: node.title,
-            handle: node.handle,
-            featuredImage: node.featuredImage,
-            variantId: variant.id,
+        .map((node) => ({
+          id: node.id,
+          title: node.title,
+          handle: node.handle,
+          featuredImage: node.featuredImage,
+          variants: node.variants.nodes.map((variant) => ({
+            id: variant.id,
+            size: sizeLabel(variant),
+            availableForSale: variant.availableForSale,
             price: variant.price,
-          };
-        })
+          })),
+        }))
         .slice(0, MAX_PAIR_CHOICES),
     )
     .catch((error: Error) => {
@@ -231,6 +230,17 @@ function loadDeferredData(
     });
 
   return {recommended, showcaseCollections, pairChoices, reviews};
+}
+
+/** A variant's size, as printed on the piece (S, M, L…); else its title. */
+function sizeLabel(variant: {
+  title?: string;
+  selectedOptions?: Array<{name: string; value: string}>;
+}): string {
+  const size = (variant.selectedOptions ?? []).find((option) =>
+    /^(size|taille|pointure)$/i.test(option.name.trim()),
+  );
+  return size?.value ?? variant.title ?? '';
 }
 
 /** First sentence of the product description, for the short blurb in the buy box. */
@@ -709,7 +719,12 @@ const PAIR_CHOICES_QUERY = `#graphql
         variants(first: 10) {
           nodes {
             id
+            title
             availableForSale
+            selectedOptions {
+              name
+              value
+            }
             price {
               amount
               currencyCode

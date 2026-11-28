@@ -459,6 +459,7 @@ export const en = {
   'cart.tierSaved': 'you save {amount} on this basket',
   'offer.addBoth': 'add both to cart',
   'offer.heading': 'black friday offer',
+  'offer.pickSize': 'choose the size of your second piece',
   'offer.noteAuto':
     'works with any second piece, not just this pair. no code needed — the reduction applies itself in your cart and at checkout.',
   'offer.noteCode':
@@ -1229,6 +1230,7 @@ export const fr: Record<TranslationKey, string> = {
   'cart.tierSaved': 'vous économisez {amount} sur ce panier',
   'offer.addBoth': 'ajouter les deux au panier',
   'offer.heading': 'offre black friday',
+  'offer.pickSize': 'choisissez la taille de votre deuxième pièce',
   'offer.noteAuto':
     'valable avec n’importe quelle deuxième pièce, pas seulement ce duo. aucun code à saisir — la réduction s’applique seule dans votre panier et au paiement.',
   'offer.noteCode':

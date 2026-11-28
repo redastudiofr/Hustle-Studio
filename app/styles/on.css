@@ -3250,3 +3250,38 @@ body:has(.site-banner) .site-header {
 body:has(.site-banner) .main--with-header-space {
   padding-top: 36px;
 }
+
+/* Black Friday offer: the size of the second piece, picked by the customer. */
+.bundle__sizes {
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.bundle__size-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.bundle__size {
+  min-width: 3rem;
+  height: 2.6rem;
+  padding: 0 0.7rem;
+  border: 1px solid #d6d6d6;
+  background: #fff;
+  color: #111;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.bundle__size:hover {
+  border-color: #111;
+}
+
+.bundle__size[aria-pressed='true'] {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
