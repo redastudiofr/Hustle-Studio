@@ -44,18 +44,14 @@ same app on Mini Oxygen through `server.ts`; keep the two entries in step.
   and app/lib/reda/: no synthetic ratings or stock, the bundle offer stays
   off until a Hustle code is set in app/lib/reda/offers.ts.
 - Community block (app/components/CommunitySections.tsx): "become part of
-  the community" (the whole block, "follow us" included, fills black from
-  the logo; a looks carousel, LOOKS + LookRail: centre card full size,
-  neighbours smaller behind it, swipe/drag/arrows, each look named after
-  and linked to its Shopify product — no invented people or verified
-  badges; the story link) and "follow
-  us" (Instagram + TikTok from BRAND.social in bold; the brand's videos from
-  app/config/community.ts, files in public/brand/tiktok/, 480px, no sound,
-  endless both ways, no `autoplay` attribute: a video plays only while the
-  row is on screen (nothing fetched before), the row
-  drifting on its own and pausing while touched; swipe/drag/arrows). On the
-  homepage it sits before "need help?" (route handle `communityInPage`);
-  elsewhere the footer shows it. "Need help?" (HelpFaq) answers real
+  the community", on white (no black fill): the brand's flower
+  (public/brand/community-flower.webp), a looks carousel (LOOKS + LookRail:
+  centre card full size, neighbours smaller behind it, swipe/drag/arrows; a
+  look names and links its Shopify product only when the photo shows one,
+  else links the collection — no invented people or verified badges) and the
+  story link. The "follow us" videos were removed on the owner's request
+  (app/config/community.ts is no longer rendered). On the homepage it sits
+  before "need help?" (route handle `communityInPage`). "Need help?" (HelpFaq) answers real
   questions from app/config/legal.ts and brand.ts.
 - Welcome pop-up (-15%, e-mail and/or phone), switched off for now
   (`welcomePopup.enabled: false` in promotions.ts); sign-ups go to a Google Sheet (GOOGLE_SHEET_WEBHOOK_URL),
