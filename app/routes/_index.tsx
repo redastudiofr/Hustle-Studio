@@ -12,7 +12,6 @@ import {ReviewCarousel} from '~/components/reviews/ReviewCarousel';
 import {SetsGrid} from '~/components/sets/SetsGrid';
 import {MatchYourPerson} from '~/components/sets/MatchYourPerson';
 import {loadSetProducts, SET_PRODUCT_HANDLE} from '~/lib/sets';
-import {StarRating} from '~/components/StarRating';
 import type {Review} from '~/data/reviews';
 import {HelpFaq} from '~/components/HelpFaq';
 import {CommunitySections} from '~/components/CommunitySections';
@@ -122,13 +121,6 @@ export default function Homepage() {
         hideTitle
         ctaButton={{text: t('home.shopNow'), href: '/collections'}}
         secondaryCta={{text: t('home.ourStory'), href: '/about'}}
-        rating={
-          <Suspense fallback={null}>
-            <Await resolve={data.reviews}>
-              {(reviews) => <HeroRating reviews={reviews} />}
-            </Await>
-          </Suspense>
-        }
       />
 
       <CollectionsSlider collections={data.collections} />
@@ -253,31 +245,3 @@ const REDA_ALL_PRODUCTS_QUERY = `#graphql
   }
   ${HOME_PRODUCT_FRAGMENT}
 ` as const;
-
-/**
- * The shop's own score on the banner: the average of the real reviews shown
- * further down, and how many there are. Nothing when there are none — and
- * never another platform's or another brand's rating.
- */
-function HeroRating({reviews}: {reviews: Review[]}) {
-  const t = useT();
-  const rated = reviews.filter((review) => review.rating > 0);
-  if (!rated.length) return null;
-  const average =
-    Math.round(
-      (rated.reduce((sum, review) => sum + review.rating, 0) / rated.length) *
-        10,
-    ) / 10;
-  return (
-    <a href="#reviews" className="hero-proof">
-      <StarRating rating={average} size={26} className="hero-proof__stars" />
-      <span className="hero-proof__score">
-        {t('hero.proofScore', {
-          score: average.toFixed(1),
-          count: rated.length,
-        })}
-      </span>
-      <span className="hero-proof__brand">{t('hero.proofBrand')}</span>
-    </a>
-  );
-}
