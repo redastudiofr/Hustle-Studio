@@ -3117,7 +3117,7 @@ html .pdp__related .hs-card .hs-card__media {
    white bar, so the logo and icons stay readable on the photo. */
 body:has(.rhome) .site-header.site-header--transparent {
   background: transparent;
-  color: #111;
+  color: #fff;
   box-shadow: none;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
@@ -3126,7 +3126,9 @@ body:has(.rhome) .site-header.site-header--transparent {
 body:has(.rhome) .site-header.site-header--transparent .site-header__logo,
 body:has(.rhome) .site-header.site-header--transparent .site-header__icon-btn,
 body:has(.rhome) .site-header.site-header--transparent .site-header__wordmark {
-  color: #111;
+  /* White over the banner; the header turns white with a black logo once
+     the banner has scrolled away (it drops --transparent then). */
+  color: #fff;
 }
 
 /* Average and spread of the reviews, above the carousel. */
