@@ -3995,3 +3995,38 @@ html .rpdp .buybox__sizes .size-guide__toggle::first-letter {
     white-space: nowrap;
   }
 }
+
+/* Community block: no black fill any more — white throughout, the brand's
+   flower on top, black text, outlined story button. */
+html .st-community--plain .st-community__bg {
+  display: none;
+}
+
+html .st-community--plain,
+html .st-community--plain .st-community__title,
+html .st-community--plain .st-tiktok {
+  background: #fff;
+  color: var(--on-ink);
+}
+
+html .st-community--plain .st-tiktok {
+  border-top-color: var(--on-line);
+}
+
+html .st-community--plain .st-community__story {
+  border-color: var(--on-ink);
+  color: var(--on-ink);
+}
+
+html .st-community--plain .st-community__story:hover {
+  background: var(--on-ink);
+  color: #fff;
+}
+
+.st-community__flower {
+  display: block;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto;
+  border-radius: 999px;
+}

@@ -8,85 +8,54 @@ import {useHorizontalRail} from '~/lib/useHorizontalRail';
 
 /**
  * The looks in the "become part of the community" carousel: the brand's own
- * photos (560px wide), each with the product it shows and a link to it.
+ * photos (560px wide). A look links to its Shopify product when the photo
+ * shows one the shop sells; otherwise to the whole collection.
  */
-const LOOKS = [
+const LOOKS: {src: string; alt: string; product?: string; href: string}[] = [
   {
-    src: '/brand/community-look-1-560.webp',
-    product: 'Need Money for G Wagon T-shirt — Black',
-    href: '/products/need-money-for-g-wagon-t-shirt-black',
+    src: '/brand/community-look-v2-1-560.webp',
+    alt: 'Hoodie Reda St — Grey',
+    product: 'Hoodie Reda St — Grey',
+    href: '/products/hoodie-reda-st-grey',
   },
   {
-    src: '/brand/community-look-2-560.webp',
-    product: 'Nebraska Classic Zip — Grey',
-    href: '/products/nebraska-classic-zip-grey',
+    src: '/brand/community-look-v2-2-560.webp',
+    alt: 'Grey knit cardigan and black jeans',
+    href: '/collections/all',
   },
   {
-    src: '/brand/community-look-3-560.webp',
-    product: 'Money Knit — Grey',
-    href: '/products/money-knit-grey',
+    src: '/brand/community-look-v2-3-560.webp',
+    alt: 'Black and white track jacket with black trousers',
+    href: '/collections/all',
   },
   {
-    src: '/brand/community-look-4-560.webp',
-    product: 'I Only Want Baddies Longsleeve — White',
-    href: '/products/i-only-want-baddies-longsleeve-white',
-  },
-  {
-    src: '/brand/community-look-5-560.webp',
-    product: 'Classic bootcut Jeans — Raw Blue',
-    href: '/products/classic-regular-jeans-raw-blue',
-  },
-  {
-    src: '/brand/community-gwagon-tee-street-560.webp',
-    product: 'Need Money for G Wagon T-shirt — Black',
-    href: '/products/need-money-for-g-wagon-t-shirt-black',
+    src: '/brand/community-look-v2-4-560.webp',
+    alt: 'Pieces of the collection laid out on the floor',
+    href: '/collections/all',
   },
 ];
 
 /**
- * "become part of the community": the whole block fills with black from the
- * logo outwards; under the title, a carousel of looks (LookRail).
- *
- * Everything starts visible: without JavaScript, or with reduced motion,
- * nothing is hidden. Once JavaScript runs the block is armed (empty disc,
- * no photos) and plays only when it is really on screen — there is no timer,
- * which used to play it before the visitor had scrolled down to it.
+ * "become part of the community", on white: the brand's flower, the title,
+ * then a carousel of looks (LookRail).
  */
 export function CommunitySections() {
   const t = useT();
-  const ref = useRef<HTMLElement | null>(null);
-  const [state, setState] = useState<'idle' | 'armed' | 'in'>('idle');
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || typeof IntersectionObserver === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setState('armed');
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setState('in');
-          observer.disconnect();
-        }
-      },
-      // Low on purpose: the block is taller than a phone screen.
-      {threshold: 0.15},
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section
-      ref={ref}
-      className={`st-community ${state === 'armed' ? 'st-community--armed' : ''} ${state === 'in' ? 'st-community--in' : ''}`}
+      className="st-community st-community--plain"
       aria-labelledby="st-community-title"
     >
-      {/* The black that spreads from the logo over the whole block. */}
-      <span className="st-community__bg" aria-hidden="true" />
-      <span className="st-community__logo" aria-hidden="true">
-        <span className="brand-wordmark" />
-      </span>
+      <img
+        className="st-community__flower"
+        src="/brand/community-flower.webp"
+        alt=""
+        width={240}
+        height={240}
+        loading="lazy"
+        decoding="async"
+      />
       <h2 className="st-community__title" id="st-community-title">
         {t('store.communityTitle')}
       </h2>
@@ -102,7 +71,7 @@ export function CommunitySections() {
 }
 
 /**
- * "follow us", inside the black block: the two accounts — Instagram and
+ * "follow us", inside the community block: the two accounts — Instagram and
  * TikTok — as bold links that open the profile, then the brand's videos
  * (app/config/community.ts) in a row you can swipe, drag or move with the
  * arrows.
@@ -419,7 +388,7 @@ function LookRail() {
           >
             <img
               src={look.src}
-              alt={look.product}
+              alt={look.alt}
               width={560}
               height={747}
               loading="lazy"
@@ -427,9 +396,12 @@ function LookRail() {
               draggable={false}
             />
             <span className="hs-look__info">
-              <span className="hs-look__name">{look.product}</span>
+              {look.product ? (
+                <span className="hs-look__name">{look.product}</span>
+              ) : null}
               <span className="hs-look__cta">
-                {t('look.viewProduct')} <span aria-hidden="true">→</span>
+                {t(look.product ? 'look.viewProduct' : 'look.shopCollection')}{' '}
+                <span aria-hidden="true">→</span>
               </span>
             </span>
           </Link>

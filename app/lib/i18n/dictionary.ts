@@ -676,6 +676,7 @@ export const en = {
   'store.relatedProducts': 'related products',
   'store.communityTitle': 'become part of the community',
   'look.viewProduct': 'View product',
+  'look.shopCollection': 'Shop the collection',
   'story.eyebrow': 'our story',
   'story.lead':
     'A shop built by entrepreneurs, for entrepreneurs: quality pieces, our stock held in Spain, and the ambition of a lifetime poured into a single project.',
@@ -1468,6 +1469,7 @@ export const fr: Record<TranslationKey, string> = {
   'store.relatedProducts': 'produits similaires',
   'store.communityTitle': 'rejoins la communauté',
   'look.viewProduct': 'Voir le produit',
+  'look.shopCollection': 'Voir la collection',
   'story.eyebrow': 'notre histoire',
   'story.lead':
     'Un shop pensé par des entrepreneurs, pour des entrepreneurs : des pièces de qualité, un stock en Espagne, et l’ambition d’une vie réunie dans un seul projet.',
