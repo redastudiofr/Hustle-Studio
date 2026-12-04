@@ -6,13 +6,17 @@ import {ProductForm} from '~/components/ProductForm';
 import {AddToCartButton} from '~/components/reda/AddToCartButton';
 import {BuyNowButton} from '~/components/reda/BuyNowButton';
 import {QuantitySelector} from '~/components/QuantitySelector';
-import {ProductSizeGuide, type SizeEntry} from '~/components/reda/ProductSizeGuide';
+import {
+  ProductSizeGuide,
+  type SizeEntry,
+} from '~/components/reda/ProductSizeGuide';
 import {PreorderForm} from '~/components/reda/PreorderForm';
 import {useAside} from '~/components/Aside';
 import type {ProductRating} from '~/lib/reda/rating';
 import {useT} from '~/lib/i18n';
 import {stockState} from '~/lib/reda/stock';
 import {TierNote} from '~/components/reda/TierNote';
+import {LEGAL} from '~/config/legal';
 
 /**
  * The buy box: everything the customer needs to pick a variant and add it to
@@ -36,6 +40,7 @@ export function ProductPurchase({
   shortDescription,
   variantId,
   rating,
+  fit,
   preorder = false,
 }: {
   title: string;
@@ -50,6 +55,8 @@ export function ProductPurchase({
   shortDescription: string;
   variantId?: string;
   rating?: ProductRating | null;
+  /** The product's own cut, as written in its data ("relaxed fit"…). */
+  fit?: string | null;
   // Scoped to exactly one product (app/lib/preorder.ts) — every other
   // product renders exactly as before, this prop simply defaults to false.
   preorder?: boolean;
@@ -80,22 +87,21 @@ export function ProductPurchase({
 
   return (
     <div className="buybox">
-
-      <h1 className="buybox__title">{title}</h1>
-
-      <div className="buybox__price">
-        <ProductPrice price={price} compareAtPrice={compareAtPrice} />
-        {discountPct > 0 && <span className="buybox__discount">−{discountPct}%</span>}
+      <div className="buybox__head">
+        <h1 className="buybox__title">{title}</h1>
+        <div className="buybox__head-price">
+          <div className="buybox__price">
+            <ProductPrice price={price} compareAtPrice={compareAtPrice} />
+            {discountPct > 0 && (
+              <span className="buybox__discount">−{discountPct}%</span>
+            )}
+          </div>
+          <p className="buybox__vat">{t('product.inclVat')}</p>
+        </div>
       </div>
 
       {/* L'offre par paliers, dite une fois sous le prix — voir TierNote. */}
       <TierNote />
-
-      <p className="buybox__tax">
-        {t('product.taxIncluded')}{' '}
-        <a href="/legal/shipping">{t('product.shipping')}</a>{' '}
-        {t('product.calculatedAtCheckout')}
-      </p>
 
       {shortDescription && <p className="buybox__blurb">{shortDescription}</p>}
 
@@ -108,14 +114,27 @@ export function ProductPurchase({
         </div>
       ) : (
         <>
-          <div className={`buybox__stock ${stock.className}`}>
-            <span className="buybox__stock-dot" />
-            {stock.label}
+          <div className="buybox__sizes">
+            <ProductForm productOptions={productOptions} />
+            <ProductSizeGuide sizes={sizes} />
           </div>
 
-          <ProductForm productOptions={productOptions} />
+          <FitScale fit={fit} />
 
-          <ProductSizeGuide sizes={sizes} />
+          <ul className="buybox__signals">
+            <li className={`buybox__stock ${stock.className}`}>
+              <span className="buybox__stock-dot" />
+              {stock.label}
+            </li>
+            {available && (
+              <li className="buybox__ship">
+                <span className="buybox__stock-dot" />
+                {t('product.shipsWithin', {
+                  time: LEGAL.shipping.preparation.en,
+                })}
+              </li>
+            )}
+          </ul>
 
           <QuantitySelector
             value={quantity}
@@ -145,6 +164,40 @@ export function ProductPurchase({
         <li>{t('product.perk.returns')}</li>
         <li>{t('product.perk.payment')}</li>
       </ul>
+    </div>
+  );
+}
+
+/**
+ * "How it fits": a small / regular / oversized scale, placed from the cut the
+ * product states about itself. Nothing is shown when its data says nothing
+ * about the cut.
+ */
+function FitScale({fit}: {fit?: string | null}) {
+  const t = useT();
+  if (!fit) return null;
+  const text = fit.toLowerCase();
+  const position = /oversiz|extra-wide|baggy/.test(text)
+    ? 0.88
+    : /relaxed|loose|roomy|wide|ample/.test(text)
+      ? 0.7
+      : /regular|straight|classic/.test(text)
+        ? 0.5
+        : /slim|fitted|skinny|tight/.test(text)
+          ? 0.15
+          : null;
+  if (position === null) return null;
+  return (
+    <div className="fit-scale">
+      <p className="fit-scale__title">{t('fit.title')}</p>
+      <div className="fit-scale__labels">
+        <span>{t('fit.small')}</span>
+        <span>{t('fit.regular')}</span>
+        <span>{t('fit.oversized')}</span>
+      </div>
+      <div className="fit-scale__track" aria-label={fit}>
+        <span className="fit-scale__dot" style={{left: `${position * 100}%`}} />
+      </div>
     </div>
   );
 }

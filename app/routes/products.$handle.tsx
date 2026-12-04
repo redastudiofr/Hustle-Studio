@@ -23,6 +23,7 @@ import {BundleOffer} from '~/components/reda/BundleOffer';
 import type {SizeEntry} from '~/components/reda/ProductSizeGuide';
 import {Accordion} from '~/components/reda/Accordion';
 import {ReviewCarousel} from '~/components/reviews/ReviewCarousel';
+import {Breadcrumbs} from '~/components/Breadcrumbs';
 import {SETS} from '~/config/sets';
 import {RelatedProductsRail} from '~/components/reda/RelatedProductsRail';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
@@ -322,6 +323,8 @@ export default function Product() {
           CONTAINER's box (not to its own grid area), so every section that
           comes after the gallery must stay OUTSIDE this wrapper — otherwise
           the sticky panel can travel down over them. */}
+      <Breadcrumbs current={title} />
+
       <div className="pdp__main">
         <div className="pdp__gallery">
           <ProductGallery images={galleryImages} title={title} />
@@ -339,6 +342,7 @@ export default function Product() {
             productId={product.id}
             shortDescription={shortenDescription(description ?? '')}
             variantId={selectedVariant?.id}
+            fit={details.fit}
             preorder={preorder}
             // Only a real review app's score (Shopify metafields): no
             // review app, no stars.

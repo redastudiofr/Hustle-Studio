@@ -2,6 +2,7 @@ import {useState} from 'react';
 import {Form, NavLink, useRouteLoaderData} from 'react-router';
 import type {RootLoader} from '~/root';
 import {SortSelect} from '~/components/SortSelect';
+import {Breadcrumbs} from '~/components/Breadcrumbs';
 import {useT} from '~/lib/i18n';
 import type {SortOption} from '~/lib/sort';
 import {hasFilters, type ShopFilters} from '~/lib/shopFilters';
@@ -41,6 +42,7 @@ export function CollectionShell({
   return (
     <div className="sx-collection">
       <h1 className="sr-only">{title}</h1>
+      <Breadcrumbs current={title} />
 
       <div className="sx-collection__bar">
         {collections.length > 0 && (

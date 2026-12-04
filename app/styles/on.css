@@ -3575,3 +3575,421 @@ html .st-footer .sx-news button {
   filter: none;
   transform: none;
 }
+
+/* ══ Product and collection pages, laid out like the reference ══ */
+
+/* Breadcrumb: Home / Collections / CURRENT */
+.crumbs {
+  padding: 1rem var(--sx-gutter, 1.25rem) 0.9rem;
+  border-bottom: 1px solid #e6e6e3;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.crumbs li + li::before {
+  content: '/';
+  margin-right: 0.5rem;
+  color: #999;
+}
+
+.crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.crumbs li[aria-current='page'] {
+  color: #111;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.rpdp .crumbs {
+  margin: 0 -1rem 1rem;
+}
+
+@media (min-width: 64em) {
+  .rpdp .crumbs {
+    margin: 0 -1.5rem 1.5rem;
+  }
+}
+
+/* Collection: "filter & sort" in capitals on the left. */
+html .sx-collection__tools .sx-tool {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Product page: title left, price right (old price struck), "incl. VAT". */
+html .rpdp .buybox__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+html .rpdp .buybox__title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+html .rpdp .buybox__head-price {
+  flex: none;
+  text-align: right;
+}
+
+html .rpdp .buybox__head-price .buybox__price {
+  justify-content: flex-end;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+html .rpdp .buybox__vat {
+  margin-top: 0.4rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #444;
+}
+
+/* "Select size" on the left, "Size guide" underlined on the right, round
+   size buttons; a sold-out size struck through. */
+html .rpdp .buybox__sizes {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+html .rpdp .buybox__sizes .pdp__option-label {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+html .rpdp .buybox__sizes .size-guide {
+  position: static;
+}
+
+html .rpdp .buybox__sizes .size-guide__toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #111;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+html .rpdp .buybox__sizes .size-guide__chevron {
+  display: none;
+}
+
+html .rpdp .buybox__sizes .option-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+html .rpdp .buybox__sizes .option-btn {
+  min-width: 3.1rem;
+  height: 3.1rem;
+  padding: 0 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 1rem;
+}
+
+html .rpdp .buybox__sizes .option-btn[data-selected='true'] {
+  border-color: #111;
+  background: transparent;
+  color: #111;
+}
+
+html .rpdp .buybox__sizes .option-btn[data-unavailable='true'] {
+  color: #9a9a9a;
+  text-decoration: line-through;
+}
+
+/* "How it fits" */
+.fit-scale {
+  margin: 0.5rem 0 1.5rem;
+  padding: 1.25rem 1.4rem 1.5rem;
+  background: #efefee;
+}
+
+.fit-scale__title {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fit-scale__labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fit-scale__track {
+  position: relative;
+  height: 2px;
+  background: #cfcfcc;
+}
+
+.fit-scale__dot {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #111;
+  transform: translate(-50%, -50%);
+}
+
+/* Stock and shipping lines, each with a coloured dot. */
+html .rpdp .buybox__signals {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0 0 1.5rem;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid #e6e6e3;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+html .rpdp .buybox__signals li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+html .rpdp .buybox__signals .buybox__stock-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #2f8f3a;
+}
+
+html .rpdp .buybox__stock--low .buybox__stock-dot {
+  background: #f08a24;
+}
+
+html .rpdp .buybox__stock--out .buybox__stock-dot {
+  background: #c0392b;
+}
+
+/* Quantity: one wide bordered row, − on the left, + on the right. */
+html .rpdp .quantity {
+  margin-bottom: 1.25rem;
+}
+
+html .rpdp .quantity__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+html .rpdp .quantity__control {
+  display: grid;
+  grid-template-columns: 3.8rem 1fr 3.8rem;
+  width: 100%;
+  height: 3.6rem;
+  border: 1px solid #d6d6d3;
+  border-radius: 0;
+}
+
+html .rpdp .quantity__btn {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 1.3rem;
+}
+
+html .rpdp .quantity__btn:first-child {
+  border-right: 1px solid #d6d6d3;
+}
+
+html .rpdp .quantity__btn:last-child {
+  border-left: 1px solid #d6d6d3;
+}
+
+html .rpdp .quantity__value {
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+}
+
+/* Add to cart: full black; "buy now" under it. */
+html .rpdp .buybox__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+html .rpdp .buybox__actions .btn,
+html .rpdp .buybox__actions button {
+  min-height: 3.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html .rpdp .buybox__actions .btn--outline {
+  background: #111;
+  border-color: #111;
+  color: #fff;
+}
+
+/* Perks as one centred line: a · b · c */
+html .rpdp .buybox__perks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.5rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.78rem;
+  color: #333;
+}
+
+html .rpdp .buybox__perks li::before {
+  content: none;
+}
+
+html .rpdp .buybox__perks li + li::before {
+  content: '·';
+  margin-right: 0.5rem;
+}
+
+/* Bundle offer: a square box with a black tag, like "complete the fit". */
+html .rpdp .bundle__heading {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+html .rpdp .bundle__box {
+  border: 1px solid #d6d6d3;
+  border-radius: 0;
+  padding: 1.5rem 1.4rem;
+}
+
+html .rpdp .bundle__ribbon {
+  position: static;
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: 0;
+  background: #111;
+  color: #fff;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+html .rpdp .bundle__cta {
+  border-radius: 0;
+  background: #222;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Accordions: big capitals with a +. */
+html .rpdp .accordion__trigger {
+  padding: 1.4rem 0;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Product page retouches: old price left of the current one, no red "−x%";
+   blurb in plain weight; stock and shipping lines the same size; perks on
+   one line; "Size guide" capitalised. */
+html .rpdp .buybox__head-price .product-price-on-sale {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+html .rpdp .buybox__head-price .product-price-on-sale s {
+  color: #8a8a8a;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+html .rpdp .buybox__head .buybox__discount {
+  display: none;
+}
+
+html .rpdp .buybox__blurb {
+  margin-bottom: 1.25rem;
+  font-weight: 400;
+  color: #333;
+}
+
+html .rpdp .buybox__signals li,
+html .rpdp .buybox__signals .buybox__stock {
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-transform: none;
+}
+
+html .rpdp ul.buybox__perks {
+  display: flex !important;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+html .rpdp ul.buybox__perks li {
+  display: inline;
+  padding: 0;
+}
+
+html .rpdp .buybox__sizes .size-guide__toggle::first-letter {
+  text-transform: uppercase;
+}
+
+/* Collection toolbar on a phone: count, "filter & sort" and sort on one
+   line, without wrapping. */
+@media (max-width: 47.99em) {
+  html .sx-collection__count,
+  html .sx-collection__tools .sx-tool {
+    white-space: nowrap;
+  }
+}
