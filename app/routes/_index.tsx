@@ -46,14 +46,14 @@ import {useT} from '~/lib/i18n';
 const SMALLEST_CAP = 10;
 
 const HERO_IMAGE_MOBILE = {
-  src: '/brand/hero-mobile-gwagon.webp',
-  alt: 'Black Need Money for G Wagon T-shirt with yellow lettering, worn on a sofa with a camo cap and cargo shorts',
+  src: '/brand/hero-mobile-hoodie-black.jpg',
+  alt: 'Black hoodie and joggers worn with a crossbody bag and a silver suitcase, in a concrete hall',
 };
 
 // Served exactly as supplied (no re-encoding, no resizing) and shown whole.
 const HERO_IMAGE_DESKTOP = {
-  src: '/brand/hero-desktop-hoodies.webp',
-  alt: 'Two people in matching blue hoodies and joggers, standing in front of a glass entrance',
+  src: '/brand/hero-desktop-hoodie-black.webp',
+  alt: 'Black hoodie and joggers worn with a crossbody bag and a silver suitcase, by concrete steps',
 };
 
 /** The footer leaves out its community block: this page shows it itself. */

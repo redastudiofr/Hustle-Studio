@@ -1,3 +1,4 @@
+import {useId, useState} from 'react';
 import {Link, NavLink} from 'react-router';
 import {Newsletter} from '~/components/Newsletter';
 import {LanguageSwitcher} from '~/components/LanguageSwitcher';
@@ -37,31 +38,24 @@ export function Footer() {
     <footer className="sx-footer st-footer">
       <div className="sx-footer__top">
         <div className="sx-footer__news">
-          <p>{t('footer.newsletterText')}</p>
+          <h3 className="sx-footer__news-title">{t('footer.joinTitle')}</h3>
           <Newsletter compact />
         </div>
 
         {socials.length > 0 && (
-          <nav className="sx-footer__col" aria-label={t('footer.socials')}>
-            <h3>{t('footer.socials')}</h3>
-            <ul>
-              {socials.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {social.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <FooterFold title={t('footer.socials')}>
+            {socials.map((social) => (
+              <li key={social.label}>
+                <a href={social.href} target="_blank" rel="noopener noreferrer">
+                  {social.label}
+                </a>
+              </li>
+            ))}
+          </FooterFold>
         )}
 
         <FooterColumn title={t('footer.legal')} links={LEGAL_LINKS} />
-        <FooterColumn title={t('footer.trackReturn')} links={SERVICE_LINKS} />
+        <FooterColumn title={t('footer.support')} links={SERVICE_LINKS} />
       </div>
 
       <div className="sx-footer__bottom">
@@ -90,17 +84,49 @@ export function Footer() {
 function FooterColumn({title, links}: {title: string; links: NavLinkConfig[]}) {
   const t = useT();
   return (
-    <nav className="sx-footer__col" aria-label={title}>
-      <h3>{title}</h3>
-      <ul>
-        {links.map((link) => (
-          <li key={link.to}>
-            <NavLink to={link.to} prefetch="intent">
-              {t(link.labelKey)}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
+    <FooterFold title={title}>
+      {links.map((link) => (
+        <li key={link.to}>
+          <NavLink to={link.to} prefetch="intent">
+            {t(link.labelKey)}
+          </NavLink>
+        </li>
+      ))}
+    </FooterFold>
+  );
+}
+
+/**
+ * A footer group: on a phone, a row with "+" that opens its links; on a
+ * computer, always open (on.css hides the toggle there).
+ */
+function FooterFold({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  return (
+    <nav
+      className={`sx-footer__col sx-footer__fold${open ? ' is-open' : ''}`}
+      aria-label={title}
+    >
+      <h3>
+        <button
+          type="button"
+          className="sx-footer__fold-btn"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span>{title}</span>
+          <span className="sx-footer__fold-icon" aria-hidden="true" />
+        </button>
+      </h3>
+      <ul id={id}>{children}</ul>
     </nav>
   );
 }

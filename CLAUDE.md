@@ -67,6 +67,9 @@ same app on Mini Oxygen through `server.ts`; keep the two entries in step.
   (one variant: added at once; sizes: the customer picks one on the card,
   never a default), header count bump and toasts — app/components/hs/,
   app/styles/hs-product-card.css. Animate transform/opacity/clip-path only.
+  Card text (ProductItem): name in capitals left, price right (Shopify
+  compare-at struck above), sizes below, sold-out sizes struck; collection
+  grids drawn with thin lines. Footer groups fold with "+" on phones.
 - 07 sets (app/config/sets.ts, app/lib/sets.ts, components/sets/, routes
   /sets and /sets/:slug): a Zip 07 + the matching Jogging 07, two real
   Shopify products added as two lines, priced at the sum of their Shopify

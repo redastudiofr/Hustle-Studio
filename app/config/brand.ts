@@ -25,9 +25,9 @@ export const BRAND = {
 
   logo: {
     /** Wordmark, black on transparent. Painted with currentColor via a CSS mask. */
-    wordmark: '/brand/logo-wordmark-v2.png',
+    wordmark: '/brand/logo-wordmark-v3.png',
     /** width / height of the wordmark file, so the header reserves the right space. */
-    wordmarkRatio: 1012 / 114,
+    wordmarkRatio: 1670 / 217,
     /** Square brand mark (the flower), used for structured data. */
     icon: '/brand/icon-512.png',
   },

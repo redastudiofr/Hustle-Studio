@@ -102,13 +102,13 @@
   height: auto;
   min-height: 0;
   max-height: none;
-  aspect-ratio: 1100 / 1366;
+  aspect-ratio: 1125 / 2000;
 }
 
 @media (min-width: 48em) {
   .rhome.home .hero.hero--top {
     height: auto;
-    aspect-ratio: 1536 / 1024;
+    aspect-ratio: 1672 / 941;
   }
 }
 

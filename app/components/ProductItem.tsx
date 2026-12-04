@@ -65,6 +65,29 @@ export function ProductItem({
       : undefined;
   const colors = colorOption?.optionValues.length ?? 0;
 
+  // The sizes, in the shop's order, each marked sold out when no variant in
+  // that size can be bought (read from Shopify's own stock flags).
+  const sizeOption =
+    'options' in product
+      ? product.options?.find((option) =>
+          /^(size|taille|pointure)$/i.test(option.name.trim()),
+        )
+      : undefined;
+  const variantNodes =
+    'variants' in product ? (product.variants?.nodes ?? []) : [];
+  const sizes = (sizeOption?.optionValues ?? []).map(({name}) => ({
+    name,
+    available: variantNodes.some(
+      (variant) =>
+        variant.availableForSale &&
+        (variant.selectedOptions ?? []).some(
+          (option) =>
+            /^(size|taille|pointure)$/i.test(option.name.trim()) &&
+            option.value === name,
+        ),
+    ),
+  }));
+
   return (
     // Not one big link any more: the heart and "add to cart" are buttons, and
     // a button cannot sit inside a link. The photo and the text each link to
@@ -112,18 +135,37 @@ export function ProductItem({
         <HsQuickAdd product={product} />
       </div>
       <Link className="hs-card__info" prefetch="intent" to={variantUrl}>
-        <h3 className="st-card__title">{product.title}</h3>
-        <p className="st-card__price">
-          {onSale && (
-            <s>
-              <Price data={compareAt} />
-            </s>
-          )}
-          <Price
-            data={price}
-            className={onSale ? 'st-card__price--sale' : undefined}
-          />
-        </p>
+        <div className="st-card__line">
+          <h3 className="st-card__title">{product.title}</h3>
+          <p className="st-card__price">
+            {onSale && (
+              <s>
+                <Price data={compareAt} />
+              </s>
+            )}
+            <Price
+              data={price}
+              className={onSale ? 'st-card__price--sale' : undefined}
+            />
+          </p>
+        </div>
+        {sizes.length > 0 && (
+          <ul className="st-card__sizes" aria-label={t('card.sizes')}>
+            {sizes.map((size) => (
+              <li
+                key={size.name}
+                data-out={size.available ? undefined : 'true'}
+                aria-label={
+                  size.available
+                    ? size.name
+                    : `${size.name} — ${t('product.soldOut')}`
+                }
+              >
+                {size.name}
+              </li>
+            ))}
+          </ul>
+        )}
         {colors > 1 && (
           <p className="st-card__colors">
             {t('store.colors', {count: colors})}
