@@ -73,8 +73,9 @@ same app on Mini Oxygen through `server.ts`; keep the two entries in step.
   showing the Shopify "set-…" products themselves (first Shopify photo,
   title, price; loadSetProducts), which stay out of the product grid and the
   cart suggestions; /sets lists them too. After the slider, "Match your
-  person" (components/sets/MatchYourPerson.tsx, photos in MATCH_PHOTOS):
-  two worn photos + a grey panel, no price or shipping promise. The
+  person" (components/sets/MatchYourPerson.tsx, MATCH_PHOTOS): two videos
+  (public/brand/match-*-video.mp4, H.264, no sound) that always play — muted,
+  looped, autoplay on the owner's request — + a grey panel, no price or shipping promise. The
   "any 2 sets" deal stays hidden until SETS_BUNDLE.code is set.
 - Product page: "the details" and the FAQ answers are written per product
   from its own data (description, options, metafields custom.fit /

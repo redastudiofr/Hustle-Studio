@@ -1,3 +1,4 @@
+import {useEffect, useRef} from 'react';
 import {Link} from 'react-router';
 import {MATCH_PHOTOS, SETS_BUNDLE} from '~/config/sets';
 import {isLive} from '~/config/promotions';
@@ -21,14 +22,24 @@ export function MatchYourPerson() {
             prefetch="intent"
             className="hs-match__photo"
           >
-            <img
-              src={photo.src}
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              loading="lazy"
-              decoding="async"
-            />
+            {photo.video ? (
+              <MatchVideo
+                src={photo.video}
+                poster={photo.src}
+                label={photo.alt}
+                width={photo.width}
+                height={photo.height}
+              />
+            ) : (
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width={photo.width}
+                height={photo.height}
+                loading="lazy"
+                decoding="async"
+              />
+            )}
             <span className="hs-match__label">{photo.label}</span>
           </Link>
         ))}
@@ -56,5 +67,50 @@ export function MatchYourPerson() {
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * A video that plays all the time, on a loop and without sound. React does
+ * not write `muted` into the server HTML, and browsers only autoplay muted
+ * videos, so it is set again and playback started once the page is live.
+ */
+function MatchVideo({
+  src,
+  poster,
+  label,
+  width,
+  height,
+}: {
+  src: string;
+  poster: string;
+  label: string;
+  width: number;
+  height: number;
+}) {
+  const ref = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    video.muted = true;
+    video.play().catch(() => {
+      // Autoplay refused (data saver…): the poster stays.
+    });
+  }, []);
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      width={width}
+      height={height}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      aria-label={label}
+      disablePictureInPicture
+    />
   );
 }

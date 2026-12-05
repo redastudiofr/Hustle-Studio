@@ -67,21 +67,32 @@ export const SETS_BUNDLE = {
  * "Match your person" (homepage, after the sets slider): two photos of the
  * sets worn, each leading to its Shopify set product.
  */
-export const MATCH_PHOTOS = [
+export const MATCH_PHOTOS: {
+  src: string;
+  video?: string;
+  width: number;
+  height: number;
+  label: string;
+  alt: string;
+  href: string;
+}[] = [
   {
-    src: '/brand/match-his-grey.webp',
-    width: 1000,
-    height: 1768,
-    label: 'His · Grey',
-    alt: 'Grey 07 zip hoodie and joggers, worn walking through a car park',
-    href: '/products/set-07-gris',
+    // Shown on the video until it plays (and if it cannot).
+    src: '/brand/match-his-poster.webp',
+    video: '/brand/match-his-video.mp4',
+    width: 720,
+    height: 1280,
+    label: 'His',
+    alt: 'A customer trying on longsleeves from the collection in a mirror',
+    href: '/collections/all',
   },
   {
-    src: '/brand/match-hers-blue-2.webp',
-    width: 941,
-    height: 1672,
-    label: 'Hers · Blue',
-    alt: 'Blue-grey 07 zip hoodie and joggers, worn in a bedroom mirror selfie',
-    href: '/products/set-07-blue',
+    src: '/brand/match-hers-poster.webp',
+    video: '/brand/match-hers-video.mp4',
+    width: 720,
+    height: 1280,
+    label: 'Hers',
+    alt: "Two young women dancing in the brand's pieces",
+    href: '/collections/all',
   },
 ];

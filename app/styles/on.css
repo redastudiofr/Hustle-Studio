@@ -4053,3 +4053,12 @@ html .rpdp .buybox__trust li {
   font: 600 0.74rem/1.25 var(--st-font);
   text-align: center;
 }
+
+/* "Match your person": the two videos fill their frame like the photos did. */
+.hs-match__photo video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
