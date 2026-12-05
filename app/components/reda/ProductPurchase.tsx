@@ -40,7 +40,6 @@ export function ProductPurchase({
   shortDescription,
   variantId,
   rating,
-  fit,
   preorder = false,
 }: {
   title: string;
@@ -55,8 +54,6 @@ export function ProductPurchase({
   shortDescription: string;
   variantId?: string;
   rating?: ProductRating | null;
-  /** The product's own cut, as written in its data ("relaxed fit"…). */
-  fit?: string | null;
   // Scoped to exactly one product (app/lib/preorder.ts) — every other
   // product renders exactly as before, this prop simply defaults to false.
   preorder?: boolean;
@@ -119,7 +116,7 @@ export function ProductPurchase({
             <ProductSizeGuide sizes={sizes} />
           </div>
 
-          <FitScale fit={fit} />
+          <TrustList />
 
           <ul className="buybox__signals">
             <li className={`buybox__stock ${stock.className}`}>
@@ -158,46 +155,53 @@ export function ProductPurchase({
           </div>
         </>
       )}
-
-      <ul className="buybox__perks">
-        <li>{t('product.perk.delivery')}</li>
-        <li>{t('product.perk.returns')}</li>
-        <li>{t('product.perk.payment')}</li>
-      </ul>
     </div>
   );
 }
 
 /**
- * "How it fits": a small / regular / oversized scale, placed from the cut the
- * product states about itself. Nothing is shown when its data says nothing
- * about the cut.
+ * Three reassurances under the sizes: Shopify's secure checkout, the 48-hour
+ * tracked delivery to France and the exchanges the policy allows — the same
+ * commitments as app/config/legal.ts.
  */
-function FitScale({fit}: {fit?: string | null}) {
+function TrustList() {
   const t = useT();
-  if (!fit) return null;
-  const text = fit.toLowerCase();
-  const position = /oversiz|extra-wide|baggy/.test(text)
-    ? 0.88
-    : /relaxed|loose|roomy|wide|ample/.test(text)
-      ? 0.7
-      : /regular|straight|classic/.test(text)
-        ? 0.5
-        : /slim|fitted|skinny|tight/.test(text)
-          ? 0.15
-          : null;
-  if (position === null) return null;
+  const items = [
+    {
+      key: 'payment',
+      icon: <path d="M6 10V7a6 6 0 0 1 12 0v3M5 10h14v11H5zM12 14v3" />,
+    },
+    {
+      key: 'delivery',
+      icon: (
+        <path d="M2 6h12v10H2zM14 9h4l4 4v3h-8M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+      ),
+    },
+    {
+      key: 'exchange',
+      icon: <path d="M4 8h14l-3-3M20 16H6l3 3" />,
+    },
+  ] as const;
   return (
-    <div className="fit-scale">
-      <p className="fit-scale__title">{t('fit.title')}</p>
-      <div className="fit-scale__labels">
-        <span>{t('fit.small')}</span>
-        <span>{t('fit.regular')}</span>
-        <span>{t('fit.oversized')}</span>
-      </div>
-      <div className="fit-scale__track" aria-label={fit}>
-        <span className="fit-scale__dot" style={{left: `${position * 100}%`}} />
-      </div>
-    </div>
+    <ul className="buybox__trust">
+      {items.map((item) => (
+        <li key={item.key}>
+          <svg
+            viewBox="0 0 24 24"
+            width="22"
+            height="22"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            {item.icon}
+          </svg>
+          <span>{t(`product.trust.${item.key}`)}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

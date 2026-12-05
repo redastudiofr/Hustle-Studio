@@ -342,7 +342,6 @@ export default function Product() {
             productId={product.id}
             shortDescription={shortenDescription(description ?? '')}
             variantId={selectedVariant?.id}
-            fit={details.fit}
             preorder={preorder}
             // Only a real review app's score (Shopify metafields): no
             // review app, no stars.

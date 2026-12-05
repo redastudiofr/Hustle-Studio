@@ -4030,3 +4030,26 @@ html .st-community--plain .st-community__story:hover {
   margin: 0 auto;
   border-radius: 999px;
 }
+
+/* Product page: three reassurances under the sizes (replaces "how it fits"). */
+html .rpdp .buybox__trust {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+html .rpdp .buybox__trust li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.9rem 0.4rem;
+  border-radius: 6px;
+  background: #f3f3f3;
+  color: var(--on-ink);
+  font: 600 0.74rem/1.25 var(--st-font);
+  text-align: center;
+}

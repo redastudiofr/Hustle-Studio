@@ -10,9 +10,9 @@ import {useT} from '~/lib/i18n';
 const LOOKS: {src: string; alt: string; product?: string; href: string}[] = [
   {
     src: '/brand/community-look-v2-1-560.webp',
-    alt: 'Hoodie Reda St — Grey',
-    product: 'Hoodie Reda St — Grey',
-    href: '/products/hoodie-reda-st-grey',
+    alt: 'Basic hoodie — Grey',
+    product: 'Basic hoodie — Grey',
+    href: '/products/basic-hoodie-grey',
   },
   {
     src: '/brand/community-look-v2-2-560.webp',
