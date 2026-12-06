@@ -93,9 +93,44 @@ function MatchVideo({
     const video = ref.current;
     if (!video) return;
     video.muted = true;
-    video.play().catch(() => {
-      // Autoplay refused (data saver…): the poster stays.
-    });
+    video.defaultMuted = true;
+    video.setAttribute('muted', '');
+    const play = () => {
+      if (!video.paused) return;
+      video.play().catch(() => {
+        // Refused for now (Low Power Mode, data saver…): tried again at the
+        // next touch, scroll or return to the tab.
+      });
+    };
+    play();
+    // A touch or click anywhere on the page counts as the visitor's go-ahead
+    // for browsers that refuse to start a video on their own.
+    const events = ['touchend', 'click', 'pointerup', 'keydown', 'scroll'];
+    events.forEach((name) =>
+      window.addEventListener(name, play, {passive: true}),
+    );
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') play();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    // Never stays paused: restarted when the browser pauses it or when it
+    // comes back on screen.
+    video.addEventListener('pause', play);
+    video.addEventListener('canplay', play);
+    const observer =
+      typeof IntersectionObserver === 'undefined'
+        ? null
+        : new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) play();
+          });
+    observer?.observe(video);
+    return () => {
+      events.forEach((name) => window.removeEventListener(name, play));
+      document.removeEventListener('visibilitychange', onVisible);
+      video.removeEventListener('pause', play);
+      video.removeEventListener('canplay', play);
+      observer?.disconnect();
+    };
   }, []);
   return (
     <video
@@ -111,6 +146,9 @@ function MatchVideo({
       preload="auto"
       aria-label={label}
       disablePictureInPicture
+      disableRemotePlayback
+      controls={false}
+      tabIndex={-1}
     />
   );
 }

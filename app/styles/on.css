@@ -4062,3 +4062,25 @@ html .rpdp .buybox__trust li {
   object-fit: cover;
   pointer-events: none;
 }
+
+/* "Match your person": no play triangle or control of any kind over the two
+   always-on videos, in any browser. */
+.hs-match__photo video::-webkit-media-controls {
+  display: none !important;
+}
+
+.hs-match__photo video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+.hs-match__photo video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+}
+
+.hs-match__photo video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+}
