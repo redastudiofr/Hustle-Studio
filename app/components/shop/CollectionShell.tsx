@@ -4,7 +4,7 @@ import type {RootLoader} from '~/root';
 import {SortSelect} from '~/components/SortSelect';
 import {Breadcrumbs} from '~/components/Breadcrumbs';
 import {useT} from '~/lib/i18n';
-import type {SortOption} from '~/lib/sort';
+import {DEFAULT_SORT, type SortOption} from '~/lib/sort';
 import {hasFilters, type ShopFilters} from '~/lib/shopFilters';
 
 /**
@@ -101,7 +101,7 @@ function FilterPanel({
   const t = useT();
   return (
     <Form method="get" className="sx-filters" preventScrollReset>
-      {sort !== 'featured' && <input type="hidden" name="sort" value={sort} />}
+      {sort !== DEFAULT_SORT && <input type="hidden" name="sort" value={sort} />}
       <label className="sx-filters__check">
         <input
           type="checkbox"

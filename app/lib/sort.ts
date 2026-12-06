@@ -1,11 +1,15 @@
 /**
  * Sorting for product listings, read from `?sort=` so a sorted page can be
- * shared and survives a reload. Shopify does the sorting.
+ * shared and survives a reload. Shopify does the sorting. Without `?sort=`
+ * the best sellers come first (Shopify's own sales ranking), on every
+ * collection page as on the homepage.
  */
+export const DEFAULT_SORT = 'best-selling';
+
 export const SORT_OPTIONS = [
+  'best-selling',
   'featured',
   'newest',
-  'best-selling',
   'price-asc',
   'price-desc',
 ] as const;
@@ -15,7 +19,7 @@ export function sortFromRequest(request: Request): SortOption {
   const value = new URL(request.url).searchParams.get('sort');
   return (SORT_OPTIONS as readonly string[]).includes(value ?? '')
     ? (value as SortOption)
-    : 'featured';
+    : DEFAULT_SORT;
 }
 
 /** Sort keys for `collection.products` (ProductCollectionSortKeys). */
