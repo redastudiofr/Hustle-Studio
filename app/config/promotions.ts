@@ -120,10 +120,10 @@ export const PROMOTIONS = {
    * same; the pop-up shows once one of those two stores is configured.
    */
   welcomePopup: {
-    // Off: no pop-up, and no "-15%" card on the set pages that opened it.
-    enabled: false,
-    code: 'HUSTLE15',
-    percent: 15,
+    // On: -10% with HUSTLE10, the code also announced in the top banner.
+    enabled: true,
+    code: 'HUSTLE10',
+    percent: 10,
   },
 };
 

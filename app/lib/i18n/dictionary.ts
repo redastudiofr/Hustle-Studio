@@ -510,7 +510,7 @@ export const en = {
   'popup.phoneLabel': 'phone number',
   'popup.phonePlaceholder': 'e.g. 06 12 34 56 78',
   'popup.text':
-    'leave your e-mail and/or phone number and get your -{percent}% code instantly.',
+    'join the {brand} list: new drops and restocks first. leave your e-mail and/or phone number and get your -{percent}% code instantly.',
   'popup.title': '-{percent}% off your first order',
   'product.worn': 'your product worn',
   'rail.nextVideo': 'next video',

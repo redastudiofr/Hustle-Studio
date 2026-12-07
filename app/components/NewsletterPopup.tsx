@@ -337,10 +337,10 @@ export function NewsletterPopup({enabled}: {enabled: boolean}) {
 
         <div className="popup__media">
           <img
-            src="/brand/popup-business-after-hours.webp"
+            src="/brand/popup-hoodie-grey.webp"
             alt=""
-            width="800"
-            height="1421"
+            width="788"
+            height="1200"
             loading="lazy"
             decoding="async"
           />

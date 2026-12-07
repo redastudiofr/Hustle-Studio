@@ -1,6 +1,6 @@
-# Pop-up -15 % — inscriptions dans un Google Sheet
+# Pop-up -10 % — inscriptions (Google Sheet et/ou e-mail)
 
-Le pop-up offre **-15 % sur la première commande** (code `HUSTLE15`, dans
+Le pop-up offre **-10 % sur la première commande** (code `HUSTLE10`, dans
 `app/config/promotions.ts`) contre un **e-mail et/ou un numéro de téléphone**.
 
 Chaque inscription est enregistrée :
@@ -51,10 +51,29 @@ jamais dans le site.
 Crée dans Shopify → **Remises → Créer une remise → Montant de réduction sur
 la commande** :
 
-- Code : `HUSTLE15`
-- Valeur : **Pourcentage, 15**
+- Code : `HUSTLE10`
+- Valeur : **Pourcentage, 10**
 - Éligibilité : clients **n’ayant pas encore passé de commande**
 - Limite : **une utilisation par client**
 
 Pour changer le code ou le pourcentage : `app/config/promotions.ts` →
 `welcomePopup`. Pour couper le pop-up : `enabled: false`.
+
+## Recevoir les inscriptions sur hustlestudio.store@gmail.com (Resend)
+
+Sans domaine vérifié, Resend n'envoie qu'à l'adresse du compte Resend
+lui-même : la clé doit donc venir d'un compte ouvert avec
+hustlestudio.store@gmail.com.
+
+1. resend.com → **Sign up** avec hustlestudio.store@gmail.com, confirmer l'e-mail.
+2. **API Keys → Create API Key** (permission « Sending access ») → copier la clé
+   (`re_…`), elle ne s'affiche qu'une fois.
+3. Vercel → projet **hustle-studio** → Settings → Environment Variables :
+   - `RESEND_API_KEY` → **Edit** → coller la nouvelle clé → Save ;
+   - **Add** `NOTIFICATION_EMAIL` = `hustlestudio.store@gmail.com`
+     (Production) → Save.
+4. Redéployer (ou demander à Claude).
+
+Les deux changements vont ensemble : la nouvelle adresse avec l'ancienne clé
+(ou l'inverse) fait échouer l'envoi, et le pop-up n'affiche alors pas le code
+s'il n'y a pas non plus de Google Sheet.

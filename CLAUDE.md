@@ -53,8 +53,9 @@ same app on Mini Oxygen through `server.ts`; keep the two entries in step.
   (app/config/community.ts is no longer rendered). On the homepage it sits
   before "need help?" (route handle `communityInPage`). "Need help?" (HelpFaq) answers real
   questions from app/config/legal.ts and brand.ts.
-- Welcome pop-up (-15%, e-mail and/or phone), switched off for now
-  (`welcomePopup.enabled: false` in promotions.ts); sign-ups go to a Google Sheet (GOOGLE_SHEET_WEBHOOK_URL),
+- Welcome pop-up (-10%, HUSTLE10, e-mail and/or phone; Reda Studio's layout,
+  photo public/brand/popup-hoodie-grey.webp), on (`welcomePopup` in
+  promotions.ts), shown only when Resend or the Sheet is configured; sign-ups go to a Google Sheet (GOOGLE_SHEET_WEBHOOK_URL),
   by e-mail (Resend) and to Shopify customers — docs/POPUP.md. Header: logo
   centred, every page in the menu panel opened from the button on the right
   (app/config/navigation.ts `mobileLinks`).
