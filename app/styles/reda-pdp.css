@@ -2106,9 +2106,45 @@
   flex: none;
 }
 
-@media (max-width: 1100px) and (min-width: 750px) {
+/* Computers: the pill hugs its content and stays centred in the page. */
+@media (min-width: 750px) {
   .tp-banner {
     flex-wrap: wrap;
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    padding: 0.8rem 1.6rem;
+    font-size: 0.95rem;
+  }
+
+  .tp-banner__rating {
+    gap: 0.85rem;
+  }
+
+  .tp-banner__tile {
+    width: 26px;
+    height: 26px;
+  }
+
+  .tp-banner__score strong {
+    font-size: 1.35rem;
+  }
+
+  .tp-banner__score span {
+    font-size: 0.95rem;
+  }
+
+  .tp-banner__brand {
+    font-size: 1.1rem;
+  }
+
+  .tp-banner__perks li {
+    padding-left: 1rem;
+    margin-left: 1rem;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 750px) {
+  .tp-banner {
     row-gap: 0.75rem;
     border-radius: 24px;
   }
