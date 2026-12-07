@@ -38,8 +38,11 @@ export async function sendNotificationEmail({
       body: JSON.stringify({
         from: `${BRAND.name} <onboarding@resend.dev>`,
         to: [to],
-        subject,
+        // Marked as this shop's in the subject and with a Resend tag, so its
+        // e-mails stand apart from Reda Studio's in the same Resend account.
+        subject: `[${BRAND.name}] ${subject}`,
         text,
+        tags: [{name: 'site', value: 'hustle-studio'}],
       }),
     });
     if (!res.ok) {
