@@ -604,7 +604,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .rpdp .reviews-row__item[data-soft] {
     filter: none;
     opacity: 1;
@@ -1898,7 +1897,6 @@
 }
 
 @media (min-width: 48em) {
-
   .rpdp .legal {
     padding: 4.5rem 1.5rem 6rem;
   }
@@ -2029,7 +2027,7 @@
   padding: 0.9rem 1.75rem;
   border: 1px solid #e2e2e2;
   border-radius: 999px;
-  background: #f5f5f5;
+  background: #fff;
   color: #111;
   font-size: 1rem;
   line-height: 1.25;
@@ -2121,22 +2119,30 @@
     flex-direction: column;
     align-items: stretch;
     width: calc(100% - 2rem);
-    padding: 1rem 0.9rem;
+    padding: 0.9rem 0.75rem;
     border-radius: 18px;
-    background: #fff;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
   }
 
   .tp-banner__rating {
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 0.75rem;
-    padding-bottom: 0.9rem;
+    gap: 0.5rem;
+    padding-bottom: 0.8rem;
     border-bottom: 1px solid #e6e6e6;
   }
 
+  .tp-banner__stars {
+    gap: 2px;
+  }
+
   .tp-banner__tile {
-    width: 22px;
-    height: 22px;
+    width: 17px;
+    height: 17px;
+  }
+
+  .tp-banner__sep {
+    min-height: 2rem;
   }
 
   .tp-banner__sep--mobile {
@@ -2149,37 +2155,39 @@
   }
 
   .tp-banner__score strong {
-    font-size: 1.5rem;
+    font-size: 1.2rem;
     line-height: 1.1;
   }
 
   .tp-banner__score span {
-    font-size: 0.85rem;
+    font-size: 0.72rem;
   }
 
   .tp-banner__brand {
-    font-size: 1.1rem;
+    gap: 0.2rem;
+    font-size: 0.95rem;
   }
 
   .tp-banner__brand svg {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
   }
 
   .tp-banner__perks {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
-    padding-top: 0.9rem;
+    padding-top: 0.8rem;
   }
 
   .tp-banner__perks li {
-    gap: 0.4rem;
+    gap: 0.35rem;
     margin-left: 0;
-    padding: 0 0.4rem;
+    padding: 0 0.35rem;
     border-left: 0;
     white-space: normal;
-    font-size: 0.8rem;
+    font-size: 0.72rem;
+    line-height: 1.2;
   }
 
   .tp-banner__perks li + li {
@@ -2187,13 +2195,14 @@
   }
 
   .tp-banner__perks svg {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
   }
 
   .tp-banner__perk-text {
     display: flex;
     flex-direction: column;
+    min-width: 0;
   }
 
   .tp-banner__perk-text > span:first-child {
