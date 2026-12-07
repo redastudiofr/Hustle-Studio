@@ -23,6 +23,7 @@ import {BundleOffer} from '~/components/reda/BundleOffer';
 import type {SizeEntry} from '~/components/reda/ProductSizeGuide';
 import {Accordion} from '~/components/reda/Accordion';
 import {ReviewCarousel} from '~/components/reviews/ReviewCarousel';
+import {TrustBanner} from '~/components/reviews/TrustBanner';
 import {Breadcrumbs} from '~/components/Breadcrumbs';
 import {SETS} from '~/config/sets';
 import {RelatedProductsRail} from '~/components/reda/RelatedProductsRail';
@@ -445,6 +446,7 @@ export default function Product() {
                 heading={t('reviews.carouselTitle')}
                 subheading={t('reviews.carouselSubtitle')}
                 reviews={items}
+                summarySlot={<TrustBanner />}
               />
             )}
           </Await>

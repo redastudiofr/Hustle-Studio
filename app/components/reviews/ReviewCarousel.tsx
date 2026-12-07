@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {StarRating} from '~/components/StarRating';
 import {RailArrows} from '~/components/RailArrows';
 import {useT} from '~/lib/i18n';
@@ -14,10 +14,13 @@ export function ReviewCarousel({
   reviews,
   heading,
   subheading,
+  summarySlot,
 }: {
   reviews: Review[];
   heading: string;
   subheading?: string;
+  /** Replaces the average and spread above the carousel (product page). */
+  summarySlot?: ReactNode;
 }) {
   const t = useT();
   const track = useRef<HTMLUListElement | null>(null);
@@ -157,37 +160,39 @@ export function ReviewCarousel({
         )}
       </header>
 
-      <div
-        className="review-carousel__summary"
-        aria-label={t('reviews.summaryLabel')}
-      >
-        <div className="review-carousel__average">
-          <span className="review-carousel__big">
-            {summary.average.toFixed(1)}
-          </span>
-          <span className="review-carousel__of">/5</span>
-          <StarRating
-            rating={summary.average}
-            className="review-carousel__avg-stars"
-          />
+      {summarySlot ?? (
+        <div
+          className="review-carousel__summary"
+          aria-label={t('reviews.summaryLabel')}
+        >
+          <div className="review-carousel__average">
+            <span className="review-carousel__big">
+              {summary.average.toFixed(1)}
+            </span>
+            <span className="review-carousel__of">/5</span>
+            <StarRating
+              rating={summary.average}
+              className="review-carousel__avg-stars"
+            />
+          </div>
+          <ul className="review-carousel__spread">
+            {summary.counts.map((row) => (
+              <li key={row.star}>
+                <span>{row.star}</span>
+                <span className="review-carousel__bar" aria-hidden="true">
+                  <span
+                    style={{
+                      width: summary.total
+                        ? `${(row.count / summary.total) * 100}%`
+                        : '0%',
+                    }}
+                  />
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="review-carousel__spread">
-          {summary.counts.map((row) => (
-            <li key={row.star}>
-              <span>{row.star}</span>
-              <span className="review-carousel__bar" aria-hidden="true">
-                <span
-                  style={{
-                    width: summary.total
-                      ? `${(row.count / summary.total) * 100}%`
-                      : '0%',
-                  }}
-                />
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
+      )}
 
       <div className="review-carousel__viewport">
         <ul className="review-carousel__track" ref={track} aria-label={heading}>
