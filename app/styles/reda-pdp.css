@@ -2154,17 +2154,19 @@
   .tp-banner {
     flex-direction: column;
     align-items: stretch;
-    width: calc(100% - 2rem);
-    padding: 0.9rem 0.6rem;
-    border-radius: 18px;
+    width: calc(100% - 3rem);
+    max-width: 330px;
+    margin-top: 1.1rem;
+    padding: 0.5rem 0.4rem;
+    border-radius: 12px;
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
   }
 
   .tp-banner__rating {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.35rem;
-    padding-bottom: 0.8rem;
+    gap: 0.3rem;
+    padding-bottom: 0.45rem;
     border-bottom: 1px solid #e6e6e6;
   }
 
@@ -2173,12 +2175,12 @@
   }
 
   .tp-banner__tile {
-    width: 17px;
-    height: 17px;
+    width: 12px;
+    height: 12px;
   }
 
   .tp-banner__sep {
-    min-height: 2rem;
+    min-height: 1.3rem;
   }
 
   .tp-banner__sep--mobile {
@@ -2191,39 +2193,39 @@
   }
 
   .tp-banner__score strong {
-    font-size: 1.2rem;
-    line-height: 1.1;
+    font-size: 0.9rem;
+    line-height: 1.05;
   }
 
   .tp-banner__score span {
-    font-size: 0.72rem;
+    font-size: 0.58rem;
   }
 
   .tp-banner__brand {
-    gap: 0.2rem;
-    font-size: 0.95rem;
+    gap: 0.15rem;
+    font-size: 0.74rem;
   }
 
   .tp-banner__brand svg {
-    width: 18px;
-    height: 18px;
+    width: 13px;
+    height: 13px;
   }
 
   .tp-banner__perks {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
-    padding-top: 0.8rem;
+    padding-top: 0.45rem;
   }
 
   .tp-banner__perks li {
-    gap: 0.35rem;
+    gap: 0.25rem;
     margin-left: 0;
-    padding: 0 0.35rem;
+    padding: 0 0.25rem;
     border-left: 0;
     white-space: normal;
-    font-size: 0.72rem;
-    line-height: 1.2;
+    font-size: 0.58rem;
+    line-height: 1.15;
   }
 
   .tp-banner__perks li + li {
@@ -2231,8 +2233,8 @@
   }
 
   .tp-banner__perks svg {
-    width: 20px;
-    height: 20px;
+    width: 14px;
+    height: 14px;
   }
 
   .tp-banner__perk-text {
