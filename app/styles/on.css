@@ -4131,3 +4131,63 @@ html .popup__fineprint {
   font-size: 0.7rem;
   color: rgb(255 255 255 / 0.45);
 }
+
+/* Product page, "our collection": one slider at every width, the photos
+   edge to edge with no gap between them; arrows inside the frame. */
+html .showcase__wrap {
+  position: relative;
+}
+
+html .showcase .showcase__rail {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+html .showcase .showcase__tile {
+  flex: 0 0 72%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: 3 / 4;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 48em) {
+  html .showcase .showcase__tile {
+    flex-basis: 40%;
+  }
+}
+
+@media (min-width: 64em) {
+  html .showcase .showcase__rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  html .showcase .showcase__tile {
+    flex: 0 0 25%;
+    aspect-ratio: 3 / 4.4;
+  }
+
+  html .showcase__wrap .rail-arrow--prev {
+    left: 1.25rem;
+  }
+
+  html .showcase__wrap .rail-arrow--next {
+    right: 1.25rem;
+  }
+}
+
+/* The slider sits right on the footer: no space between them. */
+html .pdp.rpdp:has(> .showcase:last-of-type) {
+  padding-bottom: 0;
+}
+
+html body:has(.rpdp .showcase) .sx-footer {
+  margin-top: 0;
+}
