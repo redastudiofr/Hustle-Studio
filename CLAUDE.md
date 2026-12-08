@@ -84,6 +84,11 @@ same app on Mini Oxygen through `server.ts`; keep the two entries in step.
   fabric or a country. Stars by the title: review-app metafields, else the
   average of the real reviews shown on the page. Reviews: three rows
   (right, left, right).
+- Product page Trustpilot banner (components/reviews/TrustBanner.tsx, figures in
+  app/config/trustpilot.ts — real, given by the owner; styles at the end of
+  reda-pdp.css: one centred pill on computers, a small two-row card on
+  phones). It replaces the review average above the product page reviews:
+  keep it, and keep the mobile card small.
 - Secrets only in env vars (`.env.example` lists them). Never commit tokens.
 - Before pushing: `npm run typecheck`, `npm run lint`, `npm run build:vercel`.
 - Vercel build: keep server and client CSS identical (no `build.target` on the
