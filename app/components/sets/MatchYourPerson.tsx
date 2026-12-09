@@ -3,6 +3,7 @@ import {Link} from 'react-router';
 import {MATCH_PHOTOS, SETS_BUNDLE} from '~/config/sets';
 import {isLive} from '~/config/promotions';
 import {useT} from '~/lib/i18n';
+import {useInAppBrowser} from '~/lib/inAppBrowser';
 
 /**
  * "Match your person": two photos of the sets worn side by side, and a panel
@@ -89,22 +90,40 @@ function MatchVideo({
   height: number;
 }) {
   const ref = useRef<HTMLVideoElement | null>(null);
+  // Inside an app's built-in browser (TikTok, Instagram…) a playing video is
+  // forced full screen: the still image is shown there instead. Detected on
+  // the server (root loader), so the right markup arrives first time.
+  const inApp = useInAppBrowser();
+
   useEffect(() => {
     const video = ref.current;
-    if (!video) return;
+    if (inApp || !video) return;
     video.muted = true;
     video.defaultMuted = true;
     video.setAttribute('muted', '');
+    // Once a browser has put it full screen anyway, it is left alone: forcing
+    // it to play again would only reopen the full-screen player.
+    let givenUp = false;
     const play = () => {
-      if (!video.paused) return;
+      if (givenUp || !video.paused) return;
       video.play().catch(() => {
         // Refused for now (Low Power Mode, data saver…): tried again at the
         // next touch, scroll or return to the tab.
       });
     };
+    const giveUp = () => {
+      givenUp = true;
+      video.pause();
+    };
+    video.addEventListener('webkitbeginfullscreen', giveUp);
+    const onFullscreen = () => {
+      if (document.fullscreenElement === video) {
+        void document.exitFullscreen().catch(() => {});
+        giveUp();
+      }
+    };
+    document.addEventListener('fullscreenchange', onFullscreen);
     play();
-    // A touch or click anywhere on the page counts as the visitor's go-ahead
-    // for browsers that refuse to start a video on their own.
     const events = ['touchend', 'click', 'pointerup', 'keydown', 'scroll'];
     events.forEach((name) =>
       window.addEventListener(name, play, {passive: true}),
@@ -113,8 +132,6 @@ function MatchVideo({
       if (document.visibilityState === 'visible') play();
     };
     document.addEventListener('visibilitychange', onVisible);
-    // Never stays paused: restarted when the browser pauses it or when it
-    // comes back on screen.
     video.addEventListener('pause', play);
     video.addEventListener('canplay', play);
     const observer =
@@ -129,9 +146,25 @@ function MatchVideo({
       document.removeEventListener('visibilitychange', onVisible);
       video.removeEventListener('pause', play);
       video.removeEventListener('canplay', play);
+      video.removeEventListener('webkitbeginfullscreen', giveUp);
+      document.removeEventListener('fullscreenchange', onFullscreen);
       observer?.disconnect();
     };
-  }, []);
+  }, [inApp]);
+
+  if (inApp) {
+    return (
+      <img
+        src={poster}
+        alt={label}
+        width={width}
+        height={height}
+        loading="lazy"
+        decoding="async"
+      />
+    );
+  }
+
   return (
     <video
       ref={ref}
@@ -143,6 +176,11 @@ function MatchVideo({
       muted
       loop
       playsInline
+      // Legacy spellings, for embedded browsers that read those only.
+      // eslint-disable-next-line react/no-unknown-property
+      webkit-playsinline="true"
+      // eslint-disable-next-line react/no-unknown-property
+      x5-playsinline="true"
       preload="auto"
       aria-label={label}
       disablePictureInPicture
