@@ -83,14 +83,31 @@ export async function loader({context}: Route.LoaderArgs) {
   const {collections} = await storefront.query(REDA_HOME_COLLECTIONS_QUERY);
   const visible = withoutAutoCollections(collections.nodes);
 
-  const allProducts = storefront
-    .query(REDA_ALL_PRODUCTS_QUERY, {variables: {first: 100}})
+  // Products of these Shopify collections (the watches) stay on their
+  // collection page and out of this grid.
+  const hiddenIds = Promise.all(
+    HOME_HIDDEN_COLLECTIONS.map((handle) =>
+      storefront
+        .query(HIDDEN_COLLECTION_PRODUCTS_QUERY, {variables: {handle}})
+        .then((response) =>
+          (response.collection?.products.nodes ?? []).map(
+            (node: {id: string}) => node.id,
+          ),
+        )
+        .catch(() => [] as string[]),
+    ),
+  ).then((lists) => new Set(lists.flat()));
+
+  const allProducts = Promise.all([
+    storefront.query(REDA_ALL_PRODUCTS_QUERY, {variables: {first: 100}}),
+    hiddenIds,
+  ])
     // The Shopify "set 07" products are sold through the sets slider
     // below, not in this grid.
-    .then((response) =>
+    .then(([response, hidden]) =>
       response.products.nodes.filter(
         (product: HomeProductFragment) =>
-          !SET_PRODUCT_HANDLE.test(product.handle),
+          !SET_PRODUCT_HANDLE.test(product.handle) && !hidden.has(product.id),
       ),
     )
     .catch((error: Error) => {
@@ -229,6 +246,25 @@ const REDA_HOME_COLLECTIONS_QUERY = `#graphql
     }
   }
   ${HOME_COLLECTION_FRAGMENT}
+` as const;
+
+/** Shopify collections whose products are not shown in the homepage grid. */
+const HOME_HIDDEN_COLLECTIONS = ['whatch'];
+
+const HIDDEN_COLLECTION_PRODUCTS_QUERY = `#graphql
+  query HomeHiddenCollectionProducts(
+    $handle: String!
+    $country: CountryCode
+    $language: LanguageCode
+  ) @inContext(country: $country, language: $language) {
+    collection(handle: $handle) {
+      products(first: 250) {
+        nodes {
+          id
+        }
+      }
+    }
+  }
 ` as const;
 
 const REDA_ALL_PRODUCTS_QUERY = `#graphql

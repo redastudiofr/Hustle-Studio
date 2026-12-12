@@ -19,7 +19,7 @@ export const LEGAL = {
 
   company: {
     /** Registered name (raison sociale), e.g. your name for a micro-entreprise. */
-    name: 'Reda Studio',
+    name: 'Hustle Studio',
     /** Legal form: micro-entreprise, SAS, SARL… */
     form: 'Micro-entreprise',
     /** Registered office address. */
