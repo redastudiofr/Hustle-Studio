@@ -9,6 +9,30 @@ import {useT} from '~/lib/i18n';
  */
 const LOOKS: {src: string; alt: string; product?: string; href: string}[] = [
   {
+    src: '/brand/community-look-v3-1-560.webp',
+    alt: 'Basic hoodie — Grey',
+    product: 'Basic hoodie — Grey',
+    href: '/products/basic-hoodie-grey',
+  },
+  {
+    src: '/brand/community-look-v3-2-560.webp',
+    alt: 'CS Longsleeve — White',
+    product: 'CS Longsleeve — White',
+    href: '/products/cs-longsleeve-white',
+  },
+  {
+    src: '/brand/community-look-v3-3-560.webp',
+    alt: 'CS zip — Black',
+    product: 'CS zip — Black',
+    href: '/products/cs-zip-black',
+  },
+  {
+    src: '/brand/community-look-v3-4-560.webp',
+    alt: 'CS Longsleeve — Blue',
+    product: 'CS Longsleeve — Blue',
+    href: '/products/cs-longsleeve-blue',
+  },
+  {
     src: '/brand/community-look-v2-1-560.webp',
     alt: 'Basic hoodie — Grey',
     product: 'Basic hoodie — Grey',
