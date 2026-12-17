@@ -4650,3 +4650,7 @@ html .fq-more__title {
     transition: none;
   }
 }
+
+.fq-hero__intro::first-letter {
+  text-transform: uppercase;
+}

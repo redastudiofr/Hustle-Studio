@@ -189,9 +189,9 @@ export const en = {
   'faqData.qualityQ': 'how is quality controlled?',
   'faqData.qualityA':
     'each piece is checked one by one against our quality and finishing standards before it goes on sale.',
-  'faqData.refundQ': 'can i get a refund?',
+  'faqData.refundQ': 'can I get a refund?',
   'faqData.refundA': 'refunds are issued once the returned item reaches us.',
-  'faqData.fitQ': 'how does it fit, and which size should i take?',
+  'faqData.fitQ': 'how does it fit, and which size should I take?',
   'faqData.fitA':
     'the cut and size guidance are given in the product description wherever they are available. if you fall between two sizes, reach out to us before ordering and we will advise.',
   'faqData.compositionQ': 'what is it made of?',
@@ -204,11 +204,11 @@ export const en = {
   'faqData.shipping2A':
     'shipped from our studio in paris and delivered within 48 hours anywhere in france, with tracking. full details on our',
   'faqData.shippingLink': 'shipping page',
-  'faqData.returnsQ': 'can i return or exchange it?',
+  'faqData.returnsQ': 'can I return or exchange it?',
   'faqData.returnsA':
     'returns and exchanges accepted within 30 days. full details on our',
   'faqData.returnsLink': 'returns page',
-  'faqData.careQ': 'how do i care for it?',
+  'faqData.careQ': 'how do I care for it?',
   'faqData.careA':
     'wash inside out at a low temperature, and follow the specific instructions printed on the garment’s label.',
   'search.articles': 'articles',
