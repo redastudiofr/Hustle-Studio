@@ -4654,3 +4654,91 @@ html .fq-more__title {
 .fq-hero__intro::first-letter {
   text-transform: uppercase;
 }
+
+/* Checkout button: once clicked, a spinner replaces the label while
+   Shopify's checkout loads (no double click, no blank wait). */
+.cart-summary__checkout {
+  position: relative;
+}
+
+.cart-summary__checkout-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: -0.55rem 0 0 -0.55rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.cart-summary__checkout-label {
+  transition: opacity 200ms ease;
+}
+
+.cart-summary__checkout.is-leaving {
+  pointer-events: none;
+}
+
+.cart-summary__checkout.is-leaving .cart-summary__checkout-label {
+  opacity: 0;
+}
+
+.cart-summary__checkout.is-leaving .cart-summary__checkout-spinner {
+  opacity: 1;
+  transform: scale(1);
+  animation: hs-checkout-spin 700ms linear infinite;
+}
+
+@keyframes hs-checkout-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The cart and search drawers open above the announcement bar, so their
+   header and close button are never hidden behind it. */
+html .overlay[data-aside='cart'],
+html .overlay[data-aside='search'] {
+  z-index: 90;
+}
+
+/* A clear close cross in the cart's header, easy to hit on phones. */
+html .overlay[data-aside='cart'] .drawer__close {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: -0.25rem;
+  padding: 0;
+  border: 1px solid #e3e3e3;
+  border-radius: 999px;
+  background: #fff;
+  color: #111;
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+html .overlay[data-aside='cart'] .drawer__close:hover {
+  border-color: #111;
+}
+
+html .overlay[data-aside='cart'] .drawer__close:active {
+  transform: scale(0.92);
+}
+
+html .overlay[data-aside='cart'] .drawer__close svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+html .overlay[data-aside='cart'] .drawer__header {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}

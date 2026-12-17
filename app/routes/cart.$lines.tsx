@@ -1,3 +1,4 @@
+import {checkoutHref} from '~/lib/checkout';
 import {redirect} from 'react-router';
 import type {Route} from './+types/cart.$lines';
 
@@ -59,7 +60,7 @@ export async function loader({request, context, params}: Route.LoaderArgs) {
 
   // redirect to checkout
   if (cartResult.checkoutUrl) {
-    return redirect(cartResult.checkoutUrl, {headers});
+    return redirect(checkoutHref(cartResult.checkoutUrl), {headers});
   } else {
     throw new Error('No checkout URL found');
   }
