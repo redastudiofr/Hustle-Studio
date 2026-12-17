@@ -171,7 +171,11 @@ export const en = {
   'cookies.accepted': 'accepted',
   'cookies.essential': 'essential only',
   'cookies.more': 'privacy policy',
+  'faqPage.eyebrow': 'help',
   'faqPage.title': 'frequently asked questions',
+  'faqPage.moreTitle': 'still a question?',
+  'faqPage.moreBody': 'write to us and we will answer you as soon as we can.',
+  'faqPage.moreCta': 'contact us',
   'faqPage.intro':
     'shipping, returns, sizing, care — the questions we are asked most often about {brand}.',
   'faqPage.groupOrders': 'orders & shipping',
@@ -958,7 +962,11 @@ export const fr: Record<TranslationKey, string> = {
   'cookies.accepted': 'accepté',
   'cookies.essential': 'essentiels uniquement',
   'cookies.more': 'politique de confidentialité',
+  'faqPage.eyebrow': 'aide',
   'faqPage.title': 'questions fréquentes',
+  'faqPage.moreTitle': 'encore une question ?',
+  'faqPage.moreBody': 'écris-nous, on te répond dès que possible.',
+  'faqPage.moreCta': 'nous contacter',
   'faqPage.intro':
     'livraison, retours, tailles, entretien — les questions qu’on nous pose le plus souvent sur {brand}.',
   'faqPage.groupOrders': 'commandes et livraison',
