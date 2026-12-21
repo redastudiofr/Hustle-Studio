@@ -17,6 +17,7 @@ import {useT} from '~/lib/i18n';
 import {stockState} from '~/lib/reda/stock';
 import {TierNote} from '~/components/reda/TierNote';
 import {LEGAL} from '~/config/legal';
+import {StickyAddToCart} from '~/components/reda/StickyAddToCart';
 
 /**
  * The buy box: everything the customer needs to pick a variant and add it to
@@ -39,6 +40,8 @@ export function ProductPurchase({
   productId,
   shortDescription,
   variantId,
+  variantLabel = '',
+  image = null,
   rating,
   preorder = false,
 }: {
@@ -53,6 +56,9 @@ export function ProductPurchase({
   productId: string;
   shortDescription: string;
   variantId?: string;
+  /** The selected options, e.g. "grey / M", shown in the bottom bar. */
+  variantLabel?: string;
+  image?: {url: string; altText?: string | null} | null;
   rating?: ProductRating | null;
   // Scoped to exactly one product (app/lib/preorder.ts) — every other
   // product renders exactly as before, this prop simply defaults to false.
@@ -153,6 +159,17 @@ export function ProductPurchase({
               {t('product.buyNow')}
             </BuyNowButton>
           </div>
+
+          <StickyAddToCart
+            title={title}
+            variantLabel={variantLabel}
+            image={image}
+            price={price}
+            compareAtPrice={compareAtPrice}
+            available={available}
+            lines={lines}
+            onAdded={() => openAside('cart')}
+          />
         </>
       )}
     </div>

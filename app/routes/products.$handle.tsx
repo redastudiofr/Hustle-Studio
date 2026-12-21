@@ -341,6 +341,12 @@ export default function Product() {
             productId={product.id}
             shortDescription={shortenDescription(description ?? '')}
             variantId={selectedVariant?.id}
+            variantLabel={
+              selectedVariant?.selectedOptions
+                ?.map((option) => option.value)
+                .join(' / ') ?? ''
+            }
+            image={selectedVariant?.image ?? product.images.nodes[0] ?? null}
             preorder={preorder}
             // Only a real review app's score (Shopify metafields): no
             // review app, no stars.
