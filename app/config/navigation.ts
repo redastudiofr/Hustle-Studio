@@ -46,7 +46,13 @@ export const NAVIGATION = {
   brandHandlePrefix: 'marque-',
 
   /** Collections never shown in the menu or on /collections (handle or title). */
-  hiddenCollections: ['frontpage', 'home page'],
+  hiddenCollections: ['frontpage', 'home page', 'joggings', 'shorts', 'zip'],
+
+  /**
+   * Collections shown first wherever collections are listed (homepage
+   * slider, menu, /collections), by handle or title. The watches lead.
+   */
+  firstCollections: ['watch', 'watches', 'whatch', 'montres'],
 
   /**
    * The "menu" panel opened from the settings button, top right: every page

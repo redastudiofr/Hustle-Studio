@@ -1,3 +1,4 @@
+import {useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router';
 import type {Review} from '~/data/reviews';
 import {StarRating} from '~/components/StarRating';
@@ -193,6 +194,35 @@ export function ReviewsSection({
   productTitle?: string;
 }) {
   const t = useT();
+  const sectionRef = useRef<HTMLElement>(null);
+  // Star fill animation (homepage, CSS in reda-home.css): "armed" empties the
+  // tiles once JavaScript runs, "filled" fills them when the section comes
+  // into view. Without JavaScript the stars are simply shown filled.
+  const [fill, setFill] = useState<'' | 'armed' | 'filled'>('');
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setFill('armed');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setFill('filled');
+          observer.disconnect();
+        }
+      },
+      {threshold: 0.2},
+    );
+    observer.observe(node);
+    // Safety net: never leave the stars empty.
+    const timer = window.setTimeout(() => setFill('filled'), 8000);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   if (!reviews.length) return null;
 
   // The average of these very reviews — the same ones shown below.
@@ -209,7 +239,10 @@ export function ReviewsSection({
     : '/reviews';
 
   return (
-    <section className="reviews">
+    <section
+      ref={sectionRef}
+      className={`reviews${fill ? ` reviews--stars-${fill}` : ''}`}
+    >
       <div className="reviews__head">
         {average !== null && (
           <div className="reviews__score">
