@@ -1,4 +1,5 @@
-import {useEffect} from 'react';
+import {useEffect, useState} from 'react';
+import {createPortal} from 'react-dom';
 import type {OptimisticCartLineInput} from '@shopify/hydrogen';
 import type {MoneyV2} from '@shopify/hydrogen/storefront-api-types';
 import {AddToCartButton} from '~/components/reda/AddToCartButton';
@@ -10,6 +11,8 @@ import {useT} from '~/lib/i18n';
  * product's photo, name, selected size and price, and "add to cart". It adds
  * exactly what the buy box would (same variant, same quantity). The page
  * gets a class while it is mounted so the footer is not hidden behind it.
+ * Rendered into <body> (a portal): an ancestor with a transform would turn
+ * position: fixed into "fixed to that ancestor" and scroll the bar away.
  */
 export function StickyAddToCart({
   title,
@@ -31,17 +34,21 @@ export function StickyAddToCart({
   onAdded: () => void;
 }) {
   const t = useT();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    setMounted(true);
     document.documentElement.classList.add('has-sticky-atc');
     return () => document.documentElement.classList.remove('has-sticky-atc');
   }, []);
+
+  if (!mounted) return null;
 
   const thumb = image
     ? `${image.url}${image.url.includes('?') ? '&' : '?'}width=120`
     : null;
 
-  return (
+  return createPortal(
     <div className="sticky-atc" role="region" aria-label={t('product.addToCart')}>
       <div className="sticky-atc__inner">
         {thumb && (
@@ -76,6 +83,7 @@ export function StickyAddToCart({
           {available ? t('product.addToCart') : t('product.soldOut')}
         </AddToCartButton>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
