@@ -1633,23 +1633,23 @@
 /* Homepage reviews: the star tiles fill from left to right, one after the
    other, when the section comes into view (ReviewsSection sets the classes).
    Only the animation is new: each tile ends at its real value. */
-.rhome .reviews--stars-armed .stars__tile-fill,
-.rhome .reviews--stars-filled .stars__tile-fill {
+.rhome .review-carousel--stars-armed .stars__tile-fill,
+.rhome .review-carousel--stars-filled .stars__tile-fill {
   transform-box: fill-box;
   transform-origin: left center;
 }
 
-.rhome .reviews--stars-armed .stars__tile-fill {
+.rhome .review-carousel--stars-armed .stars__tile-fill {
   transform: scaleX(0);
 }
 
-.rhome .reviews--stars-filled .stars__tile-fill {
+.rhome .review-carousel--stars-filled .stars__tile-fill {
   transform: scaleX(1);
   transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: calc(var(--star-i, 0) * 140ms + 150ms);
 }
 
-.rhome .reviews--stars-filled .stars__star {
+.rhome .review-carousel--stars-filled .stars__star {
   animation: rhome-star-pop 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--star-i, 0) * 140ms + 300ms);
 }
@@ -1666,13 +1666,25 @@
   }
 }
 
+/* The bars of the 5-to-1 breakdown grow to their real width too. */
+.rhome .review-carousel--stars-armed .review-carousel__bar > span {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.rhome .review-carousel--stars-filled .review-carousel__bar > span {
+  transform-origin: left center;
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 250ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .rhome .reviews--stars-armed .stars__tile-fill {
+  .rhome .review-carousel--stars-armed .review-carousel__bar > span,
+  .rhome .review-carousel--stars-armed .stars__tile-fill {
     transform: none;
   }
 
-  .rhome .reviews--stars-filled .stars__tile-fill,
-  .rhome .reviews--stars-filled .stars__star {
+  .rhome .review-carousel--stars-filled .stars__tile-fill,
+  .rhome .review-carousel--stars-filled .stars__star {
     transition: none;
     animation: none;
   }

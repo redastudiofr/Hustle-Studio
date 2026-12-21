@@ -22,6 +22,34 @@ export function ReviewCarousel({
   const t = useT();
   const track = useRef<HTMLUListElement | null>(null);
   const [active, setActive] = useState(0);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  // Star fill animation (homepage, CSS in reda-home.css): "armed" empties the
+  // tiles once JavaScript runs, "filled" fills them to their real value when
+  // the section comes into view. Without JavaScript they are simply filled.
+  const [fill, setFill] = useState<'' | 'armed' | 'filled'>('');
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setFill('armed');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setFill('filled');
+          observer.disconnect();
+        }
+      },
+      {threshold: 0.25},
+    );
+    observer.observe(node);
+    // Safety net: the stars never stay empty.
+    const timer = window.setTimeout(() => setFill('filled'), 10000);
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(timer);
+    };
+  }, []);
 
   const slides = () =>
     Array.from(
@@ -145,7 +173,10 @@ export function ReviewCarousel({
 
   return (
     <section
-      className="review-carousel"
+      ref={sectionRef}
+      className={`review-carousel${
+        fill ? ` review-carousel--stars-${fill}` : ''
+      }`}
       aria-labelledby="review-carousel-title"
     >
       <header className="review-carousel__head">
