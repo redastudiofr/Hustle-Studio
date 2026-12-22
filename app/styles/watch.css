@@ -1310,3 +1310,76 @@ html
     gap: 0.6rem;
   }
 }
+
+/* ── Product page, laid out like a watch shop: on computers every photo in a
+   two-column grid on the left (the slider stays on phones), the buy box on
+   the right with the name in bold capitals and the price under it. ── */
+.rpdp .pdp__photo-grid {
+  display: none;
+}
+
+@media (min-width: 64em) {
+  html .rpdp .pdp__main {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    max-width: 1560px;
+    margin-inline: auto;
+    padding: 1.5rem 3rem 0;
+  }
+
+  html .rpdp .pdp__gallery .gallery {
+    display: none;
+  }
+
+  html .rpdp .pdp__photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  html .rpdp .pdp__photo-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: #e8e8e8;
+  }
+}
+
+html .rpdp .buybox__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+html .rpdp .buybox__title {
+  font-family: 'Archivo', 'Inter Tight', Arial, sans-serif;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+html .rpdp .buybox__head-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  text-align: left;
+}
+
+html .rpdp .buybox__price {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+html .rpdp .buybox__vat {
+  margin: 0;
+}
+
+/* The story sections under the product, spaced like on the homepage. */
+html .rpdp .pdp__story {
+  margin-top: 2rem;
+}

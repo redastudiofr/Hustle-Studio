@@ -18,8 +18,14 @@ import {
 import {ProductGallery} from '~/components/reda/ProductGallery';
 import {ProductPurchase} from '~/components/reda/ProductPurchase';
 import {ProductDescription} from '~/components/reda/ProductDescription';
-import {VisionSection} from '~/components/reda/VisionSection';
-import {ExploreLines} from '~/components/watch/WatchSections';
+import {
+  Craft,
+  ExploreLines,
+  OwnerReviews,
+  Pillars,
+} from '~/components/watch/WatchSections';
+import {HelpFaq} from '~/components/HelpFaq';
+import {Image} from '@shopify/hydrogen';
 import {
   loadWatchCatalog,
   loadWatchHandles,
@@ -28,8 +34,6 @@ import {
 import {BundleOffer} from '~/components/reda/BundleOffer';
 import type {SizeEntry} from '~/components/reda/ProductSizeGuide';
 import {Accordion} from '~/components/reda/Accordion';
-import {ReviewCarousel} from '~/components/reviews/ReviewCarousel';
-import {Breadcrumbs} from '~/components/Breadcrumbs';
 import {SETS} from '~/config/sets';
 import {RelatedProductsRail} from '~/components/reda/RelatedProductsRail';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
@@ -292,14 +296,8 @@ function shortenDescription(description: string): string {
 }
 
 export default function Product() {
-  const {
-    product,
-    recommended,
-    pairChoices,
-    reviews,
-    reviewRating,
-    watchLines,
-  } = useLoaderData<typeof loader>();
+  const {product, recommended, pairChoices, reviews, reviewRating, watchLines} =
+    useLoaderData<typeof loader>();
 
   const selectedVariant = useOptimisticVariant(
     product.selectedOrFirstAvailableVariant,
@@ -361,11 +359,24 @@ export default function Product() {
           CONTAINER's box (not to its own grid area), so every section that
           comes after the gallery must stay OUTSIDE this wrapper — otherwise
           the sticky panel can travel down over them. */}
-      <Breadcrumbs current={title} />
 
       <div className="pdp__main">
         <div className="pdp__gallery">
           <ProductGallery images={galleryImages} title={title} />
+          {/* Computers: every photo, two a row, as Shopify has them. */}
+          {galleryImages.length > 0 && (
+            <div className="pdp__photo-grid">
+              {galleryImages.map((image, index) => (
+                <Image
+                  key={image.id ?? image.url}
+                  data={image}
+                  alt={image.altText || title}
+                  sizes="(min-width: 64em) 30vw, 100vw"
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
         <aside className="pdp__buy">
@@ -477,20 +488,17 @@ export default function Product() {
         </Await>
       </Suspense>
 
-      <VisionSection />
-
-      <div className="pdp__reviews">
+      {/* Like the homepage: how the watches are made, the three things never
+          skipped, the real reviews, then the questions. */}
+      <div className="wx pdp__story">
+        <Craft />
+        <Pillars />
         <Suspense fallback={null}>
           <Await resolve={reviews}>
-            {(items) => (
-              <ReviewCarousel
-                heading={t('reviews.carouselTitle')}
-                subheading={t('reviews.carouselSubtitle')}
-                reviews={items}
-              />
-            )}
+            {(items) => <OwnerReviews reviews={items} />}
           </Await>
         </Suspense>
+        <HelpFaq />
       </div>
 
       {/* Closing the page (V2): the other watch lines, in tabs. */}
