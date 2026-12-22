@@ -6,6 +6,7 @@ import {RailArrows} from '~/components/RailArrows';
 import {useHorizontalRail} from '~/lib/useHorizontalRail';
 import {useT} from '~/lib/i18n';
 import {LEGAL} from '~/config/legal';
+import {BRAND} from '~/config/brand';
 import {MatchVideo} from '~/components/sets/MatchYourPerson';
 import {type WatchLine} from '~/lib/watchLines';
 import type {Review} from '~/data/reviews';
@@ -511,6 +512,57 @@ export function ShopByCollection({lines}: {lines: WatchLine[]}) {
           nextLabel={t('rail.nextCollection')}
         />
       </div>
+    </section>
+  );
+}
+
+/* ── "Tag us to get featured": watches on wrists, square photos in a grid
+   (four a row on computers, two on phones), linking to the brand's
+   Instagram. Photos in public/brand/featured/. ── */
+const FEATURED_PHOTOS = Array.from(
+  {length: 14},
+  (_, index) => `/brand/featured/featured-${String(index + 1).padStart(2, '0')}.webp`,
+);
+
+function handleFrom(url: string) {
+  return url.replace(/\/+$/, '').split('/').pop()?.replace(/^@/, '') ?? '';
+}
+
+export function TagUs() {
+  const t = useT();
+  const instagram = BRAND.social.instagram;
+  const handle = instagram ? handleFrom(instagram) : '';
+  return (
+    <section className="wx-section wx-tagus" aria-labelledby="wx-tagus-title">
+      <h2 className="wx-title wx-title--center" id="wx-tagus-title">
+        {t('watch.tagTitle')}
+      </h2>
+      {handle && (
+        <p className="wx-tagus__handle">
+          {t('watch.tagLead').replace('{handle}', `@${handle}`)}
+        </p>
+      )}
+      <ul className="wx-tagus__grid">
+        {FEATURED_PHOTOS.map((src, index) => (
+          <li key={src} className="wx-tagus__item">
+            {instagram ? (
+              <a href={instagram} target="_blank" rel="noreferrer">
+                <img
+                  src={src}
+                  alt={t('watch.tagAlt')}
+                  width={800}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="sr-only">{`${index + 1}`}</span>
+              </a>
+            ) : (
+              <img src={src} alt={t('watch.tagAlt')} width={800} height={800} loading="lazy" decoding="async" />
+            )}
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -14,6 +14,7 @@ import {
   Pillars,
   ShopByCollection,
   Steps,
+  TagUs,
 } from '~/components/watch/WatchSections';
 import {loadCatalog} from '~/lib/catalogQuery';
 import {loadWatchCatalog} from '~/lib/watchLines';
@@ -178,6 +179,8 @@ export default function Homepage() {
         </Suspense>
 
         <Steps />
+
+        <TagUs />
 
 
         <HelpFaq />

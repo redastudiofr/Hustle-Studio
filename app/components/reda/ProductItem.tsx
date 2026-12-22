@@ -119,8 +119,7 @@ export function ProductItem({
             image && (
               <Image
                 alt={image.altText || product.title}
-                aspectRatio="1/1"
-                data={image}
+                  data={image}
                 loading={loading}
                 sizes="(min-width: 64em) 25vw, (min-width: 48em) 33vw, 50vw"
                 className="product-card__img product-card__img--main"
@@ -130,7 +129,6 @@ export function ProductItem({
           {altImage && !video && (
             <Image
               alt={altImage.altText || product.title}
-              aspectRatio="1/1"
               data={altImage}
               loading="lazy"
               sizes="(min-width: 64em) 25vw, (min-width: 48em) 33vw, 50vw"

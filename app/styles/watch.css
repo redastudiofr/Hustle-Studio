@@ -764,18 +764,18 @@ html .rpdp .pdp__related .related-rail__item {
 }
 
 html .rpdp .pdp__related .hs-card__media {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 3 / 4;
   border-radius: 12px;
-  background: #e2e2e2;
+  background: none;
 }
 
 html .rpdp .pdp__related .hs-card__media img {
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  padding: 6%;
+  padding: 0;
   aspect-ratio: auto;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 @media (min-width: 40em) {
@@ -1236,14 +1236,77 @@ html
   object-fit: cover;
 }
 
-/* "You might also like": Shopify sends these photos cropped square, so the
-   watch sits smaller inside its square, on the photos' own grey. */
+
+
+/* Every product grid and rail (homepage, collections, search, "you might
+   also like"): the Shopify photo as it is, 3:4 like the photos themselves,
+   edge to edge — no added frame, colour or padding around it. */
+html .hs-card .hs-card__media,
+html .sx-grid .hs-card .hs-card__media,
+html .pdp__related .hs-card .hs-card__media {
+  aspect-ratio: 3 / 4;
+  background: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
 html
-  .rpdp
-  .pdp__related
   .hs-card.hs-card
   .hs-card__media
-  :is(.hs-card__img, .product-card__img--main, .product-card__img--alt) {
-  padding: 9%;
-  object-fit: contain;
+  :is(.hs-card__img, .product-card__img--main, .product-card__img--alt, img) {
+  padding: 0;
+  object-fit: cover;
+}
+
+/* ── "Tag us to get featured": square photos, four a row on computers. ── */
+.wx .wx-tagus {
+  padding-inline: 0.75rem;
+}
+
+.wx .wx-tagus__handle {
+  margin: 0.5rem 0 1.75rem;
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--wx-soft);
+}
+
+.wx .wx-tagus__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.wx .wx-tagus__item {
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: #111;
+}
+
+.wx .wx-tagus__item a {
+  display: block;
+  height: 100%;
+}
+
+.wx .wx-tagus__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--wx-ease), opacity 700ms var(--wx-ease);
+}
+
+.wx .wx-tagus__item a:hover img {
+  transform: scale(1.04);
+  opacity: 0.9;
+}
+
+@media (min-width: 48em) {
+  .wx .wx-tagus__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
 }
