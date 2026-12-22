@@ -20,6 +20,7 @@ export function CollectionShell({
   sort,
   sortExclude,
   filters,
+  breadcrumbs = true,
   children,
 }: {
   title: string;
@@ -32,6 +33,8 @@ export function CollectionShell({
   sort: SortOption;
   sortExclude?: SortOption[];
   filters: ShopFilters;
+  /** false on the homepage, where "home > shop all" would make no sense. */
+  breadcrumbs?: boolean;
   children: React.ReactNode;
 }) {
   const t = useT();
@@ -42,7 +45,7 @@ export function CollectionShell({
   return (
     <div className="sx-collection">
       <h1 className="sr-only">{title}</h1>
-      <Breadcrumbs current={title} />
+      {breadcrumbs && <Breadcrumbs current={title} />}
 
       <div className="sx-collection__bar">
         {collections.length > 0 && (

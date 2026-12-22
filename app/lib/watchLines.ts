@@ -78,22 +78,6 @@ export async function loadWatchHandles(storefront: Storefront) {
   return handles;
 }
 
-/** The lowest price of a line, for "from €…". */
-export function lineFromPrice(line: WatchLine) {
-  let lowest = line.products[0]?.priceRange.minVariantPrice;
-  for (const product of line.products) {
-    const price = product.priceRange.minVariantPrice;
-    if (lowest && Number(price.amount) < Number(lowest.amount)) lowest = price;
-  }
-  return lowest;
-}
-
-/** A product counts as "new in" for 30 days after Shopify created it. */
-export function isNewIn(createdAt?: string | null): boolean {
-  if (!createdAt) return false;
-  return Date.now() - new Date(createdAt).getTime() < 30 * 24 * 3600 * 1000;
-}
-
 const WATCHES_QUERY = `#graphql
   query Watches($country: CountryCode, $language: LanguageCode, $first: Int)
   @inContext(country: $country, language: $language) {

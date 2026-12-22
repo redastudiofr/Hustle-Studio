@@ -1,18 +1,12 @@
 import {useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router';
-import {Image, Money} from '@shopify/hydrogen';
 import {ProductItem} from '~/components/reda/ProductItem';
 import {RailArrows} from '~/components/RailArrows';
 import {useHorizontalRail} from '~/lib/useHorizontalRail';
 import {useT} from '~/lib/i18n';
 import {LEGAL} from '~/config/legal';
 import {MatchVideo} from '~/components/sets/MatchYourPerson';
-import {
-  isNewIn,
-  lineFromPrice,
-  type WatchLine,
-  type WatchProduct,
-} from '~/lib/watchLines';
+import {type WatchLine} from '~/lib/watchLines';
 
 /*
  * The watch shop's homepage sections (V2). Every name, photo, price and count
@@ -48,161 +42,6 @@ function useInView<T extends HTMLElement>() {
     };
   }, []);
   return {ref, inView};
-}
-
-function piecesLabel(t: ReturnType<typeof useT>, count: number) {
-  return count === 1
-    ? t('watch.onePiece')
-    : t('watch.pieces', {count: String(count)});
-}
-
-/* ── Hero: the best seller's photo, big, on the grey of the studio shots ── */
-export function WatchHero({product}: {product?: WatchProduct}) {
-  const t = useT();
-  const image = product?.featuredImage;
-  return (
-    <section className="wx-hero">
-      <div className="wx-hero__text">
-        <p className="wx-eyebrow">{t('watch.heroEyebrow')}</p>
-        <h1 className="wx-hero__title">{t('watch.heroTitle')}</h1>
-        <p className="wx-hero__lead">{t('watch.heroLead')}</p>
-        <div className="wx-hero__actions">
-          <Link to="/collections/all" prefetch="intent" className="wx-btn">
-            {t('watch.shopAll')}
-          </Link>
-          <a href="#bestsellers" className="wx-btn wx-btn--ghost">
-            {t('watch.bestsellers')}
-          </a>
-        </div>
-      </div>
-      {image && product && (
-        <Link
-          to={`/products/${product.handle}`}
-          prefetch="intent"
-          className="wx-hero__media"
-          aria-label={product.title}
-        >
-          <Image
-            data={image}
-            alt={image.altText || product.title}
-            sizes="(min-width: 48em) 45vw, 90vw"
-            loading="eager"
-          />
-          <span className="wx-hero__tag">
-            <span>{product.title}</span>
-            <Money as="span" data={product.priceRange.minVariantPrice} />
-          </span>
-        </Link>
-      )}
-    </section>
-  );
-}
-
-/* ── Shop by collection: one tile per line ── */
-export function ShopByLine({lines}: {lines: WatchLine[]}) {
-  const t = useT();
-  const {ref, scrollByCard, atStart, atEnd} =
-    useHorizontalRail<HTMLDivElement>();
-  if (!lines.length) return null;
-  return (
-    <section className="wx-section" aria-labelledby="wx-lines-title">
-      <h2 className="wx-title wx-title--center" id="wx-lines-title">
-        {t('watch.shopByCollection')}
-      </h2>
-      <div className="rail-wrap wx-rail-wrap">
-        <div className="wx-rail" ref={ref}>
-          {lines.map((line, index) => {
-            const cover = line.products[0];
-            const image =
-              line.image ?? cover?.images?.nodes?.[1] ?? cover?.featuredImage;
-            const from = lineFromPrice(line);
-            return (
-              <Link
-                key={line.slug}
-                to={line.href}
-                prefetch="intent"
-                className="wx-line"
-                style={{'--i': index} as React.CSSProperties}
-              >
-                <div className="wx-line__media">
-                  {image && (
-                    <Image
-                      data={image}
-                      alt={line.name}
-                      sizes="(min-width: 48em) 30vw, 78vw"
-                      loading={index < 2 ? 'eager' : 'lazy'}
-                    />
-                  )}
-                </div>
-                <h3 className="wx-line__name">{line.name}</h3>
-                <p className="wx-line__meta">
-                  {piecesLabel(t, line.products.length)}
-                  {from && (
-                    <>
-                      {' · '}
-                      {t('watch.from')} <Money as="span" data={from} />
-                    </>
-                  )}
-                </p>
-              </Link>
-            );
-          })}
-        </div>
-        <RailArrows
-          onPrev={() => scrollByCard(-1)}
-          onNext={() => scrollByCard(1)}
-          disablePrev={atStart}
-          disableNext={atEnd}
-          prevLabel={t('rail.prevCollection')}
-          nextLabel={t('rail.nextCollection')}
-        />
-      </div>
-    </section>
-  );
-}
-
-/* ── A rail of product cards (bestsellers, a line's watches) ── */
-export function ProductRail({
-  products,
-  id,
-  title,
-}: {
-  products: WatchProduct[];
-  id?: string;
-  title?: string;
-}) {
-  const t = useT();
-  const {ref, scrollByCard, atStart, atEnd} =
-    useHorizontalRail<HTMLDivElement>();
-  if (!products.length) return null;
-  return (
-    <section className="wx-section" id={id} aria-label={title}>
-      {title && <h2 className="wx-title wx-title--center">{title}</h2>}
-      <div className="rail-wrap wx-rail-wrap">
-        <div className="wx-rail wx-rail--products" ref={ref}>
-          {products.map((product, index) => (
-            <div className="wx-card" key={product.id}>
-              {isNewIn(product.createdAt) && (
-                <span className="wx-badge">{t('watch.newIn')}</span>
-              )}
-              <ProductItem
-                product={product}
-                loading={index < 3 ? 'eager' : 'lazy'}
-              />
-            </div>
-          ))}
-        </div>
-        <RailArrows
-          onPrev={() => scrollByCard(-1)}
-          onNext={() => scrollByCard(1)}
-          disablePrev={atStart}
-          disableNext={atEnd}
-          prevLabel={t('rail.prevProduct')}
-          nextLabel={t('rail.nextProduct')}
-        />
-      </div>
-    </section>
-  );
 }
 
 /* ── Manifesto: four lines on black, written for Hustle ── */
