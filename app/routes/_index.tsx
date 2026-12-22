@@ -1,12 +1,12 @@
-import {Await, useLoaderData} from 'react-router';
-import {Suspense} from 'react';
+import {Await, Link, useLoaderData} from 'react-router';
+import {Suspense, useState} from 'react';
 import type {Route} from './+types/_index';
 import type {CollectionItemFragment} from 'storefrontapi.generated';
 import {AnimatedHero} from '~/components/reda/AnimatedHero';
+import {CollectionsSlider} from '~/components/reda/CollectionsSlider';
 import {ReviewCarousel} from '~/components/reviews/ReviewCarousel';
 import type {Review} from '~/data/reviews';
 import {HelpFaq} from '~/components/HelpFaq';
-import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {ProductItem} from '~/components/ProductItem';
 import {CollectionShell} from '~/components/shop/CollectionShell';
 import {
@@ -16,7 +16,7 @@ import {
   Steps,
 } from '~/components/watch/WatchSections';
 import {loadCatalog} from '~/lib/catalogQuery';
-import {loadWatchHandles} from '~/lib/watchLines';
+import {loadWatchCatalog} from '~/lib/watchLines';
 import {Newsletter} from '~/components/Newsletter';
 import {Reveal} from '~/components/Reveal';
 import {loadReviews} from '~/lib/reviews';
@@ -26,12 +26,16 @@ import {useT} from '~/lib/i18n';
 
 /**
  * Homepage (the watch shop): the banner (a portrait photo on phones, a
- * landscape one on computers, served as supplied), every watch as the same
- * grid as /collections/all (collection tabs, count, filter & sort), a
+ * landscape one on computers, served as supplied), the collections slider,
+ * the watches as the same grid as /collections/all (collection tabs, count,
+ * filter & sort; four a row on computers, five rows then "view all"), a
  * manifesto on black, made by hand in France (video), three pillars on
  * black, the three steps, real reviews of the watches, help, newsletter.
  * Components: components/watch/WatchSections.tsx; styles: watch.css (.wx).
  */
+
+/** Five rows of four on computers before the "view all" button. */
+const HOME_GRID_LIMIT = 20;
 
 const HERO_IMAGE_MOBILE = {
   src: '/brand/hero-mobile-watch.webp',
@@ -65,10 +69,17 @@ export function links() {
 
 export async function loader({context, request}: Route.LoaderArgs) {
   const {storefront} = context;
-  const [catalog, handles] = await Promise.all([
+  const [catalog, {lines, handles}] = await Promise.all([
     loadCatalog(request, storefront),
-    loadWatchHandles(storefront),
+    loadWatchCatalog(storefront),
   ]);
+  // The collections slider: the shop's Shopify collections that hold watches.
+  const collections = lines.map((line) => ({
+    id: line.slug,
+    handle: line.slug,
+    title: line.name,
+    image: line.image,
+  }));
   // Only reviews tied to one of these watches: the shop's older reviews are
   // about clothes it no longer sells here.
   const reviews = loadReviews(storefront)
@@ -79,12 +90,19 @@ export async function loader({context, request}: Route.LoaderArgs) {
     )
     .catch(() => []);
 
-  return {...catalog, reviews};
+  return {...catalog, collections, reviews};
 }
 
 export default function Homepage() {
-  const {products, sort, filters, reviews} = useLoaderData<typeof loader>();
+  const {products, sort, filters, collections, reviews} =
+    useLoaderData<typeof loader>();
   const t = useT();
+  // Five rows of four on computers, then a button shows the rest.
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll
+    ? products.nodes
+    : products.nodes.slice(0, HOME_GRID_LIMIT);
+  const hidden = products.nodes.length - visible.length;
 
   return (
     <div className="home">
@@ -99,6 +117,8 @@ export default function Homepage() {
           ctaButton={{text: t('watch.shopAll'), href: '#shop'}}
           secondaryCta={{text: t('home.ourStory'), href: '/about'}}
         />
+
+        <CollectionsSlider collections={collections} />
       </div>
 
       <section id="shop" className="home-shop">
@@ -115,18 +135,34 @@ export default function Homepage() {
           {!products.nodes.length && (
             <p className="sx-empty">{t('collection.empty')}</p>
           )}
-          <PaginatedResourceSection<CollectionItemFragment>
-            connection={products}
-            resourcesClassName="sx-grid"
-          >
-            {({node: product, index}) => (
+          <div className="sx-grid">
+            {visible.map((product: CollectionItemFragment, index) => (
               <ProductItem
                 key={product.id}
                 product={product}
-                loading={index < 6 ? 'eager' : undefined}
+                loading={index < 8 ? 'eager' : undefined}
               />
-            )}
-          </PaginatedResourceSection>
+            ))}
+          </div>
+          {hidden > 0 ? (
+            <div className="home-shop__more">
+              <button
+                type="button"
+                className="home-shop__more-btn"
+                onClick={() => setShowAll(true)}
+              >
+                {t('home.showAll')}
+              </button>
+            </div>
+          ) : (
+            products.pageInfo.hasNextPage && (
+              <div className="home-shop__more">
+                <Link to="/collections/all" className="home-shop__more-btn">
+                  {t('home.showAll')}
+                </Link>
+              </div>
+            )
+          )}
         </CollectionShell>
       </section>
 

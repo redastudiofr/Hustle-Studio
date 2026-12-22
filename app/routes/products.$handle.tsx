@@ -204,7 +204,7 @@ function loadDeferredData(
    * catalogue, and the customer picks.
    */
   const pairChoices = context.storefront
-    .query(PAIR_CHOICES_QUERY, {variables: {first: 12}})
+    .query(PAIR_CHOICES_QUERY, {variables: {first: 60}})
     .then((data) =>
       (data?.products?.nodes ?? [])
         .filter(
@@ -215,6 +215,8 @@ function loadDeferredData(
             // pair-add goes through the same cart action a direct add-to-cart
             // would, so it's the same purchase, just one page removed.
             node.handle !== handle &&
+            // Only the watches in the shop's collections (no clothes).
+            watchHandles.has(node.handle) &&
             !isPreorderHandle(node.handle) &&
             node.availableForSale &&
             node.variants?.nodes?.some((variant) => variant.availableForSale),
