@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import {Link} from 'react-router';
+import {Image} from '@shopify/hydrogen';
 import {ProductItem} from '~/components/reda/ProductItem';
 import {RailArrows} from '~/components/RailArrows';
 import {useHorizontalRail} from '~/lib/useHorizontalRail';
@@ -456,6 +457,60 @@ export function OwnerReviews({reviews}: {reviews: Review[]}) {
           ))}
         </div>
       )}
+    </section>
+  );
+}
+
+/* ── Shop by collection: five portrait tiles a row on computers, the
+   collection's name and its Shopify description under each. ── */
+export function ShopByCollection({lines}: {lines: WatchLine[]}) {
+  const t = useT();
+  const {ref, scrollByCard, atStart, atEnd} =
+    useHorizontalRail<HTMLDivElement>();
+  if (!lines.length) return null;
+  return (
+    <section className="wx-section wx-shopby" aria-labelledby="wx-shopby-title">
+      <h2 className="wx-title wx-title--center" id="wx-shopby-title">
+        {t('watch.shopByCollection')}
+      </h2>
+      <div className="rail-wrap wx-rail-wrap">
+        <div className="wx-shopby__rail" ref={ref}>
+          {lines.map((line, index) => {
+            const image = line.image ?? line.products[0]?.featuredImage;
+            return (
+              <Link
+                key={line.slug}
+                to={line.href}
+                prefetch="intent"
+                className="wx-shopby__tile"
+              >
+                <div className="wx-shopby__media">
+                  {image && (
+                    <Image
+                      data={image}
+                      alt={line.name}
+                      sizes="(min-width: 64em) 19vw, (min-width: 40em) 30vw, 62vw"
+                      loading={index < 5 ? 'eager' : 'lazy'}
+                    />
+                  )}
+                </div>
+                <h3 className="wx-shopby__name">{line.name}</h3>
+                {line.description && (
+                  <p className="wx-shopby__desc">{line.description}</p>
+                )}
+              </Link>
+            );
+          })}
+        </div>
+        <RailArrows
+          onPrev={() => scrollByCard(-1)}
+          onNext={() => scrollByCard(1)}
+          disablePrev={atStart}
+          disableNext={atEnd}
+          prevLabel={t('rail.prevCollection')}
+          nextLabel={t('rail.nextCollection')}
+        />
+      </div>
     </section>
   );
 }

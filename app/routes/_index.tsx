@@ -3,7 +3,6 @@ import {Suspense, useState} from 'react';
 import type {Route} from './+types/_index';
 import type {CollectionItemFragment} from 'storefrontapi.generated';
 import {AnimatedHero} from '~/components/reda/AnimatedHero';
-import {CollectionsSlider} from '~/components/reda/CollectionsSlider';
 import type {Review} from '~/data/reviews';
 import {HelpFaq} from '~/components/HelpFaq';
 import {ProductItem} from '~/components/ProductItem';
@@ -13,6 +12,7 @@ import {
   Manifesto,
   OwnerReviews,
   Pillars,
+  ShopByCollection,
   Steps,
 } from '~/components/watch/WatchSections';
 import {loadCatalog} from '~/lib/catalogQuery';
@@ -28,14 +28,14 @@ import {useT} from '~/lib/i18n';
  * Homepage (the watch shop): the banner (a portrait photo on phones, a
  * landscape one on computers, served as supplied), the collections slider,
  * the watches as the same grid as /collections/all (collection tabs, count,
- * filter & sort; four a row on computers, five rows then "view all"), a
+ * filter & sort; six a row on computers, five rows then "view all"), a
  * manifesto on black, made by hand in France (video), three pillars on
  * black, the three steps, real reviews of the watches, help, newsletter.
  * Components: components/watch/WatchSections.tsx; styles: watch.css (.wx).
  */
 
-/** Five rows of four on computers before the "view all" button. */
-const HOME_GRID_LIMIT = 20;
+/** Five rows of six on computers before the "view all" button. */
+const HOME_GRID_LIMIT = 30;
 
 const HERO_IMAGE_MOBILE = {
   src: '/brand/hero-mobile-watch.webp',
@@ -73,13 +73,7 @@ export async function loader({context, request}: Route.LoaderArgs) {
     loadCatalog(request, storefront),
     loadWatchCatalog(storefront),
   ]);
-  // The collections slider: the shop's Shopify collections that hold watches.
-  const collections = lines.map((line) => ({
-    id: line.slug,
-    handle: line.slug,
-    title: line.name,
-    image: line.image,
-  }));
+  // "Shop by collection": the shop's Shopify collections that hold watches.
   // Only reviews tied to one of these watches: the shop's older reviews are
   // about clothes it no longer sells here.
   const reviews = loadReviews(storefront)
@@ -90,14 +84,14 @@ export async function loader({context, request}: Route.LoaderArgs) {
     )
     .catch(() => []);
 
-  return {...catalog, collections, reviews};
+  return {...catalog, lines, reviews};
 }
 
 export default function Homepage() {
-  const {products, sort, filters, collections, reviews} =
+  const {products, sort, filters, lines, reviews} =
     useLoaderData<typeof loader>();
   const t = useT();
-  // Five rows of four on computers, then a button shows the rest.
+  // Five rows of six on computers, then a button shows the rest.
   const [showAll, setShowAll] = useState(false);
   const visible = showAll
     ? products.nodes
@@ -118,7 +112,10 @@ export default function Homepage() {
           secondaryCta={{text: t('home.ourStory'), href: '/about'}}
         />
 
-        <CollectionsSlider collections={collections} />
+      </div>
+
+      <div className="wx">
+        <ShopByCollection lines={lines} />
       </div>
 
       <section id="shop" className="home-shop">

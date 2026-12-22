@@ -812,13 +812,6 @@ html .rpdp .bundle__thumb img {
   object-fit: contain;
 }
 
-/* ── Homepage grid: four watches a row on computers, then "view all" ── */
-@media (min-width: 64em) {
-  html .home-shop .sx-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 .home-shop__more {
   display: flex;
   justify-content: center;
@@ -1068,5 +1061,164 @@ html .rpdp .bundle__thumb img {
     font-size: 0.6rem;
     letter-spacing: 0.1em;
     white-space: nowrap;
+  }
+}
+
+/* ── Homepage, "shop by collection": portrait tiles, rounded, name in bold
+   capitals and the collection's description under it. Five a row on
+   computers, the rest by swipe or arrows. ── */
+.wx .wx-shopby {
+  padding-top: 3.5rem;
+}
+
+.wx .wx-shopby__rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 62%;
+  gap: 1rem;
+  padding: 0 1rem 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 1rem;
+  scrollbar-width: none;
+}
+
+.wx .wx-shopby__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.wx .wx-shopby__tile {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.wx .wx-shopby__media {
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  background: #ececec;
+}
+
+.wx .wx-shopby__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--wx-ease);
+}
+
+.wx .wx-shopby__tile:hover .wx-shopby__media img {
+  transform: scale(1.04);
+}
+
+html .wx .wx-shopby__name {
+  margin: 0.9rem 0 0.25rem;
+  font-family: var(--wx-head);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.wx .wx-shopby__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--wx-soft);
+}
+
+@media (min-width: 40em) {
+  .wx .wx-shopby__rail {
+    grid-auto-columns: calc((100% - 2rem - 2rem) / 3);
+  }
+}
+
+@media (min-width: 64em) {
+  .wx .wx-shopby__rail {
+    grid-auto-columns: calc((100% - 6rem - 4 * 1.5rem) / 5);
+    gap: 1.5rem;
+    padding: 0 3rem 0.5rem;
+    scroll-padding: 0 3rem;
+  }
+}
+
+/* ── Homepage product grid: rounded grey tiles, no grid lines, name in
+   bold capitals with the price under it. Two a row on phones, three on
+   tablets, six on computers. ── */
+html .home-shop .sx-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 0.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+}
+
+html .home-shop .sx-grid > .hs-card {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+
+html .home-shop .sx-grid .hs-card__media {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e4e4e4;
+}
+
+html .home-shop .sx-grid .hs-card__media img {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+}
+
+html .home-shop .sx-grid .hs-card__info {
+  margin: 0;
+  padding: 0;
+}
+
+html .home-shop .sx-grid .st-card__line {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.75rem 0 0;
+}
+
+html .home-shop .sx-grid .st-card__title {
+  font-family: 'Archivo', 'Inter Tight', Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+html .home-shop .sx-grid .st-card__price {
+  justify-content: flex-start;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+@media (min-width: 40em) {
+  html .home-shop .sx-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 64em) {
+  html .home-shop .sx-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+    padding: 0 3rem;
+  }
+
+  html .home-shop .sx-grid .st-card__title {
+    font-size: 1rem;
   }
 }

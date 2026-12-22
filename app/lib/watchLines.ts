@@ -16,6 +16,8 @@ export type WatchProduct = HomeProductFragment & {createdAt?: string};
 export type WatchLine = {
   slug: string;
   name: string;
+  /** The collection's description in Shopify, as written there. */
+  description?: string;
   href: string;
   image?: {
     url: string;
@@ -49,6 +51,7 @@ export async function loadWatchCatalog(
     .map((collection) => ({
       slug: collection.handle,
       name: collection.title,
+      description: collection.description,
       href: `/collections/${collection.handle}`,
       image: collection.image,
       products: onlyWatches(collection.products.nodes as WatchProduct[]),
@@ -98,6 +101,7 @@ const WATCH_COLLECTIONS_QUERY = `#graphql
       nodes {
         handle
         title
+        description
         image {
           url
           altText
