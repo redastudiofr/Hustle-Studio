@@ -23,6 +23,7 @@ import redaPdpStyles from '~/styles/reda-pdp.css?url';
 import onStyles from '~/styles/on.css?url';
 import redaHomeStyles from '~/styles/reda-home.css?url';
 import hsProductCardStyles from '~/styles/hs-product-card.css?url';
+import watchStyles from '~/styles/watch.css?url';
 import {HsToastViewport} from '~/components/hs/HsToast';
 import tailwindCss from './styles/tailwind.css?url';
 import {PageLayout} from './components/PageLayout';
@@ -192,7 +193,7 @@ function loadDeferredData({context}: Route.LoaderArgs) {
   const cartSuggestions = storefront
     .query(CART_SUGGESTIONS_QUERY, {
       cache: storefront.CacheShort(),
-      variables: {first: 8},
+      variables: {first: 30},
     })
     .catch((error: Error) => {
       console.error(error);
@@ -252,6 +253,7 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <link rel="stylesheet" href={redaPdpStyles}></link>
         <link rel="stylesheet" href={redaHomeStyles}></link>
         <link rel="stylesheet" href={hsProductCardStyles}></link>
+        <link rel="stylesheet" href={watchStyles}></link>
         {/* The two latin font files every page uses (app/config/theme.css). */}
         <link
           rel="preload"
@@ -348,6 +350,9 @@ const CART_SUGGESTIONS_QUERY = `#graphql
         amount
         currencyCode
       }
+    }
+    options(first: 3) {
+      name
     }
     variants(first: 12) {
       nodes {

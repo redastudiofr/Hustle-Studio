@@ -1,0 +1,645 @@
+/*
+ * The watch shop (V2): homepage sections, line pages and the "explore other
+ * collections" tabs (components/watch/WatchSections.tsx). Everything is
+ * scoped under .wx. Loaded last (root.tsx).
+ *
+ * Look: heavy uppercase titles (Archivo 800), rounded photo tiles, grey
+ * product tiles, a manifesto and the lines on black, thin rules elsewhere.
+ * Animations move transform/opacity only.
+ */
+.wx {
+  --wx-ink: #0d0d0d;
+  --wx-grey: #ececec;
+  --wx-soft: #6b6b6b;
+  --wx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wx-radius: 18px;
+  --wx-head: 'Archivo', 'Inter Tight', Arial, sans-serif;
+  color: var(--wx-ink);
+  background: #fff;
+  font-weight: 400;
+}
+
+.wx .wx-eyebrow {
+  display: inline-block;
+  margin: 0 0 0.9rem;
+  font-family: var(--wx-head);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #7a7a7a;
+  text-decoration: none;
+}
+
+.wx .wx-eyebrow--dark {
+  color: #9a9a9a;
+}
+
+html .wx .wx-title {
+  margin: 0 0 1.75rem;
+  font-family: var(--wx-head);
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+html .wx .wx-title--center {
+  text-align: center;
+}
+
+html .wx .wx-title--big {
+  font-size: clamp(2.2rem, 8vw, 4rem);
+}
+
+.wx .wx-section {
+  padding: 3.5rem 0 1rem;
+}
+
+/* ── Buttons ── */
+.wx .wx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: 0 1.6rem;
+  border: 1.5px solid var(--wx-ink);
+  border-radius: 8px;
+  background: var(--wx-ink);
+  color: #fff;
+  font-family: var(--wx-head);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    transform 240ms var(--wx-ease),
+    background-color 240ms var(--wx-ease),
+    color 240ms var(--wx-ease);
+}
+
+.wx .wx-btn:hover {
+  transform: translateY(-2px);
+}
+
+.wx .wx-btn--ghost {
+  background: transparent;
+  color: var(--wx-ink);
+}
+
+.wx .wx-btn--line {
+  border-color: #fff;
+  background: transparent;
+  color: #fff;
+  min-width: min(100%, 22rem);
+}
+
+.wx .wx-btn--line:hover {
+  background: #fff;
+  color: var(--wx-ink);
+}
+
+/* ── Hero ── */
+.wx .wx-hero {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2.5rem 1rem 1rem;
+  background: linear-gradient(180deg, #f4f4f4 0%, #fff 100%);
+}
+
+.wx .wx-hero__text {
+  animation: wx-rise 800ms var(--wx-ease) both;
+}
+
+html .wx .wx-hero__title {
+  margin: 0;
+  font-family: var(--wx-head);
+  font-size: clamp(2.6rem, 11vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.wx .wx-hero__lead {
+  max-width: 28rem;
+  margin: 1.1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--wx-soft);
+}
+
+.wx .wx-hero__lead::first-letter {
+  text-transform: uppercase;
+}
+
+.wx .wx-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.wx .wx-hero__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--wx-radius);
+  background: var(--wx-grey);
+  animation: wx-rise 900ms var(--wx-ease) 150ms both;
+}
+
+.wx .wx-hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 1200ms var(--wx-ease);
+}
+
+.wx .wx-hero__media:hover img {
+  transform: scale(1.04);
+}
+
+.wx .wx-hero__tag {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--wx-ink);
+}
+
+/* ── Rails ── */
+.wx .wx-rail-wrap {
+  position: relative;
+}
+
+.wx .wx-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 78%;
+  gap: 1rem;
+  padding: 0 1rem 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 1rem;
+  scrollbar-width: none;
+}
+
+.wx .wx-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.wx .wx-rail > * {
+  scroll-snap-align: start;
+}
+
+.wx .wx-rail--products {
+  grid-auto-columns: 62%;
+}
+
+/* ── Shop by collection ── */
+.wx .wx-line {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.wx .wx-line__media {
+  overflow: hidden;
+  border-radius: var(--wx-radius);
+  background: var(--wx-grey);
+  aspect-ratio: 3 / 4;
+}
+
+.wx .wx-line__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--wx-ease);
+}
+
+.wx .wx-line:hover .wx-line__media img {
+  transform: scale(1.05);
+}
+
+html .wx .wx-line__name {
+  margin: 1.1rem 0 0.35rem;
+  font-family: var(--wx-head);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.wx .wx-line__meta {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--wx-soft);
+}
+
+/* ── Product cards in rails ── */
+.wx .wx-card {
+  position: relative;
+}
+
+.wx .wx-card .product-item,
+.wx .wx-card > * {
+  margin: 0;
+}
+
+.wx .wx-card img {
+  border-radius: 14px;
+}
+
+.wx .wx-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 3;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  background: #fff;
+  font-family: var(--wx-head);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* ── Manifesto ── */
+.wx .wx-manifesto {
+  display: grid;
+  justify-items: center;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+  padding: 4.5rem 1.5rem;
+  background: var(--wx-ink);
+  color: #fff;
+  text-align: center;
+}
+
+.wx .wx-manifesto__lines {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  font-family: var(--wx-head);
+  font-size: clamp(1.7rem, 6.5vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.wx .wx-manifesto__lines span {
+  display: block;
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.wx .wx-manifesto.is-in .wx-manifesto__lines span {
+  animation: wx-rise 800ms var(--wx-ease) both;
+}
+
+.wx .wx-manifesto.is-in .wx-manifesto__lines span:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.wx .wx-manifesto.is-in .wx-manifesto__lines span:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+.wx .wx-manifesto.is-in .wx-manifesto__lines span:nth-child(4) {
+  animation-delay: 420ms;
+}
+
+.wx .wx-manifesto__strong {
+  font-weight: 800;
+}
+
+.wx .wx-manifesto__soft {
+  font-weight: 300;
+  color: #a8a8a8;
+}
+
+/* ── Steps ── */
+.wx .wx-steps {
+  padding: 4rem 1.25rem 3rem;
+}
+
+.wx .wx-steps__list {
+  display: grid;
+  gap: 2.2rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wx .wx-step {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.wx .wx-steps.is-in .wx-step {
+  animation: wx-rise 700ms var(--wx-ease) both;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+
+.wx .wx-step__icon {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: #f1f1f1;
+}
+
+.wx .wx-step__icon svg {
+  fill: none;
+  stroke: var(--wx-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html .wx .wx-step__title {
+  margin: 0.3rem 0 0.3rem;
+  font-family: var(--wx-head);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.wx .wx-step__title::first-letter,
+.wx .wx-step__text::first-letter {
+  text-transform: uppercase;
+}
+
+.wx .wx-step__text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--wx-soft);
+}
+
+/* ── The lines on black ── */
+.wx .wx-dark {
+  padding: 4rem 0 3.5rem;
+  background: #111;
+  color: #fff;
+}
+
+.wx .wx-dark > .wx-eyebrow,
+.wx .wx-dark > .wx-title,
+.wx .wx-dark > .wx-dark__lead {
+  margin-left: 1.25rem;
+  margin-right: 1.25rem;
+}
+
+.wx .wx-dark__lead {
+  max-width: 34rem;
+  margin-top: 0;
+  margin-bottom: 2.25rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #9a9a9a;
+}
+
+.wx .wx-dark__lead::first-letter {
+  text-transform: uppercase;
+}
+
+.wx .wx-pillar {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+}
+
+.wx .wx-pillar__media {
+  overflow: hidden;
+  aspect-ratio: 1 / 0.85;
+  background: #1c1c1c;
+}
+
+.wx .wx-pillar__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--wx-ease);
+}
+
+.wx .wx-pillar:hover .wx-pillar__media img {
+  transform: scale(1.05);
+}
+
+.wx .wx-pillar__num {
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  margin-top: 1.5rem;
+  border-radius: 50%;
+  background: #262626;
+  font-family: var(--wx-head);
+  font-size: 1rem;
+  font-weight: 800;
+  transition: background-color 300ms var(--wx-ease), color 300ms var(--wx-ease);
+}
+
+.wx .wx-pillar:hover .wx-pillar__num {
+  background: #fff;
+  color: var(--wx-ink);
+}
+
+html .wx .wx-pillar__name {
+  margin: 1.1rem 0 0.4rem;
+  font-family: var(--wx-head);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.wx .wx-pillar__meta {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #9a9a9a;
+}
+
+/* ── Explore other collections: tabs ── */
+.wx .wx-tabs {
+  display: flex;
+  gap: 1.75rem;
+  margin: -0.75rem 1rem 1.5rem;
+  padding: 0 0.25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid #e6e6e6;
+  scrollbar-width: none;
+}
+
+.wx .wx-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.wx .wx-tab {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0.6rem 0 0.8rem;
+  border: 0;
+  background: none;
+  font-family: var(--wx-head);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+  cursor: pointer;
+  transition: color 240ms var(--wx-ease);
+}
+
+.wx .wx-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--wx-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--wx-ease);
+}
+
+.wx .wx-tab[aria-selected='true'] {
+  color: var(--wx-ink);
+}
+
+.wx .wx-tab[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+
+.wx .wx-rail--fade {
+  animation: wx-fade 420ms var(--wx-ease) both;
+}
+
+/* ── A line's own page ── */
+.wx.wx-linepage {
+  padding-bottom: 2rem;
+}
+
+.wx .wx-linepage__head {
+  padding: 2.5rem 1rem 1.5rem;
+}
+
+.wx .wx-linepage__head .wx-title {
+  margin-bottom: 0.5rem;
+}
+
+.wx.wx-linepage .wx-explore {
+  margin-top: 2rem;
+  border-top: 1px solid #ececec;
+}
+
+@keyframes wx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wx-fade {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Computers ── */
+@media (min-width: 48em) {
+  .wx .wx-hero {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 4rem 3rem 2rem;
+  }
+
+  .wx .wx-hero__media img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .wx .wx-rail {
+    grid-auto-columns: calc((100% - 2rem - 2rem) / 3);
+    padding: 0 2rem 0.5rem;
+    scroll-padding: 0 2rem;
+  }
+
+  .wx .wx-rail--products {
+    grid-auto-columns: calc((100% - 4rem - 3rem) / 4);
+  }
+
+  .wx .wx-steps {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5.5rem 2rem 4rem;
+  }
+
+  .wx .wx-steps__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .wx .wx-dark > .wx-eyebrow,
+  .wx .wx-dark > .wx-title,
+  .wx .wx-dark > .wx-dark__lead {
+    margin-left: 2rem;
+    margin-right: 2rem;
+  }
+
+  .wx .wx-tabs {
+    justify-content: center;
+    margin-left: 2rem;
+    margin-right: 2rem;
+  }
+
+  .wx .wx-linepage__head {
+    padding: 3.5rem 2rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx *,
+  .wx *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .wx .wx-manifesto__lines span,
+  .wx .wx-step {
+    opacity: 1;
+    transform: none;
+  }
+}

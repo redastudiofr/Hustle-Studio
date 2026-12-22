@@ -1,4 +1,5 @@
 import type {Route} from './+types/collections.all';
+import {watchesConnection} from '~/lib/catalog';
 import {useLoaderData} from 'react-router';
 import {getPaginationVariables} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
@@ -39,7 +40,8 @@ async function loadCriticalData({context, request}: Route.LoaderArgs) {
       },
     }),
   ]);
-  return {products, sort, filters};
+  // V2: watches only (app/lib/catalog.ts).
+  return {products: watchesConnection(products), sort, filters};
 }
 
 export default function Catalog() {

@@ -3,7 +3,8 @@
  * with Hustle Studio data: only real ratings and reviews, no offer without a
  * Hustle code, no pre-order. Components in app/components/reda/.
  */
-import {Await, Link, useLoaderData} from 'react-router';
+import {Await, Link, redirect, useLoaderData} from 'react-router';
+import {isClothing} from '~/lib/catalog';
 import {Suspense} from 'react';
 import type {Route} from './+types/products.$handle';
 import {
@@ -18,7 +19,8 @@ import {ProductGallery} from '~/components/reda/ProductGallery';
 import {ProductPurchase} from '~/components/reda/ProductPurchase';
 import {ProductDescription} from '~/components/reda/ProductDescription';
 import {VisionSection} from '~/components/reda/VisionSection';
-import {CollectionShowcase} from '~/components/reda/CollectionShowcase';
+import {ExploreLines} from '~/components/watch/WatchSections';
+import {groupByLine, loadWatches, type WatchLine} from '~/lib/watchLines';
 import {BundleOffer} from '~/components/reda/BundleOffer';
 import type {SizeEntry} from '~/components/reda/ProductSizeGuide';
 import {Accordion} from '~/components/reda/Accordion';
@@ -103,6 +105,11 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
     throw new Response(null, {status: 404});
   }
 
+  // V2 sells watches only: a clothing page sends to the watches.
+  if (isClothing(product)) {
+    throw redirect('/collections/all', 302);
+  }
+
   redirectIfHandleIsLocalized(request, {handle, data: product});
 
   return {product};
@@ -148,7 +155,8 @@ function loadDeferredData(
         !item ||
         seen.has(item.id) ||
         item.handle === handle ||
-        !item.availableForSale
+        !item.availableForSale ||
+        isClothing(item)
       ) {
         continue;
       }
@@ -221,15 +229,28 @@ function loadDeferredData(
       return [];
     });
 
-  // Real reviews only: this product's, then the shop's (app/lib/reviews.ts).
+  // Real reviews only, and (V2, watches) only this watch's own: the shop's
+  // general reviews are about the clothes it sold.
   const reviews = loadReviews(context.storefront)
-    .then((all) => reviewsForProduct(all, handle))
+    .then((all) =>
+      reviewsForProduct(all, handle).filter(
+        (review) => review.productHandle === handle,
+      ),
+    )
     .catch((error: Error) => {
       console.error(error);
       return [];
     });
 
-  return {recommended, showcaseCollections, pairChoices, reviews};
+  // V2: "explore other collections", the watch lines in tabs.
+  const watchLines = loadWatches(context.storefront)
+    .then(groupByLine)
+    .catch((error: Error) => {
+      console.error(error);
+      return [] as WatchLine[];
+    });
+
+  return {recommended, showcaseCollections, pairChoices, reviews, watchLines};
 }
 
 /** A variant's size, as printed on the piece (S, M, L…); else its title. */
@@ -256,10 +277,10 @@ export default function Product() {
   const {
     product,
     recommended,
-    showcaseCollections,
     pairChoices,
     reviews,
     reviewRating,
+    watchLines,
   } = useLoaderData<typeof loader>();
 
   const selectedVariant = useOptimisticVariant(
@@ -454,14 +475,13 @@ export default function Product() {
         </Suspense>
       </div>
 
-      {/* Closing the page: full-bleed collection tiles. */}
+      {/* Closing the page (V2): the other watch lines, in tabs. */}
       <Suspense fallback={null}>
-        <Await resolve={showcaseCollections}>
-          {(collections) => (
-            <CollectionShowcase
-              collections={collections}
-              heading={t('product.collectionsTitle')}
-            />
+        <Await resolve={watchLines}>
+          {(lines) => (
+            <div className="wx">
+              <ExploreLines lines={lines} excludeHandle={product.handle} />
+            </div>
           )}
         </Await>
       </Suspense>
