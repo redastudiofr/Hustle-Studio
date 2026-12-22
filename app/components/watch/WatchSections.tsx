@@ -6,6 +6,7 @@ import {RailArrows} from '~/components/RailArrows';
 import {useHorizontalRail} from '~/lib/useHorizontalRail';
 import {useT} from '~/lib/i18n';
 import {LEGAL} from '~/config/legal';
+import {MatchVideo} from '~/components/sets/MatchYourPerson';
 import {
   isNewIn,
   lineFromPrice,
@@ -112,7 +113,8 @@ export function ShopByLine({lines}: {lines: WatchLine[]}) {
         <div className="wx-rail" ref={ref}>
           {lines.map((line, index) => {
             const cover = line.products[0];
-            const image = cover?.images?.nodes?.[1] ?? cover?.featuredImage;
+            const image =
+              line.image ?? cover?.images?.nodes?.[1] ?? cover?.featuredImage;
             const from = lineFromPrice(line);
             return (
               <Link
@@ -282,66 +284,122 @@ export function Steps() {
   );
 }
 
-/* ── The lines on black, numbered, one card each ── */
-export function LinesShowcase({lines}: {lines: WatchLine[]}) {
+/* ── Made by hand in France: the build video + three steps ── */
+const CRAFT_ICONS = {
+  open: <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />,
+  dial: (
+    <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-14v5l3 2" />
+  ),
+  hand: (
+    <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" />
+  ),
+};
+
+export function Craft() {
+  const t = useT();
+  const {ref, inView} = useInView<HTMLElement>();
+  const steps = [
+    {icon: CRAFT_ICONS.open, title: t('watch.craftStep1'), text: t('watch.craftStep1Text')},
+    {icon: CRAFT_ICONS.dial, title: t('watch.craftStep2'), text: t('watch.craftStep2Text')},
+    {icon: CRAFT_ICONS.hand, title: t('watch.craftStep3'), text: t('watch.craftStep3Text')},
+  ];
+  return (
+    <section
+      ref={ref}
+      className={`wx-craft${inView ? ' is-in' : ''}`}
+      aria-labelledby="wx-craft-title"
+    >
+      <div className="wx-craft__media">
+        <MatchVideo
+          src="/brand/craft-build-video.mp4"
+          poster="/brand/craft-build-poster.webp"
+          label={t('watch.craftVideo')}
+          width={720}
+          height={1280}
+        />
+      </div>
+      <div className="wx-craft__text">
+        <p className="wx-eyebrow">{t('watch.craftEyebrow')}</p>
+        <h2 className="wx-title wx-title--big" id="wx-craft-title">
+          {t('watch.craftTitle1')}
+          <br />
+          {t('watch.craftTitle2')}
+        </h2>
+        <p className="wx-craft__lead">{t('watch.craftLead')}</p>
+        <ol className="wx-steps__list wx-steps__list--stack">
+          {steps.map((step, index) => (
+            <li
+              key={step.title}
+              className="wx-step"
+              style={{'--i': index} as React.CSSProperties}
+            >
+              <span className="wx-step__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22">
+                  {step.icon}
+                </svg>
+              </span>
+              <div>
+                <h3 className="wx-step__title">{step.title}</h3>
+                <p className="wx-step__text">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/* ── Three pillars on black, the shop's own photos ── */
+const PILLARS = [
+  {key: '1', image: '/brand/craft-workbench.webp', width: 800, height: 1066},
+  {key: '2', image: '/brand/craft-steel-macro.webp', width: 1000, height: 666},
+  {key: '3', image: '/brand/craft-wrist-lume.webp', width: 800, height: 1422},
+] as const;
+
+export function Pillars() {
   const t = useT();
   const {ref, scrollByCard, atStart, atEnd} =
     useHorizontalRail<HTMLDivElement>();
-  if (lines.length < 2) return null;
   return (
     <section className="wx-dark" aria-labelledby="wx-dark-title">
-      <p className="wx-eyebrow wx-eyebrow--dark">{t('watch.linesEyebrow')}</p>
       <h2 className="wx-title wx-title--big" id="wx-dark-title">
-        {t('watch.linesTitle', {count: String(lines.length)})}
+        {t('watch.pillarsTitle')}
       </h2>
-      <p className="wx-dark__lead">{t('watch.linesLead')}</p>
+      <p className="wx-dark__lead">{t('watch.pillarsLead')}</p>
       <div className="rail-wrap wx-rail-wrap">
         <div className="wx-rail wx-rail--dark" ref={ref}>
-          {lines.map((line, index) => {
-            const cover = line.products[line.products.length > 1 ? 1 : 0];
-            const image = cover?.featuredImage;
-            const from = lineFromPrice(line);
-            return (
-              <Link
-                key={line.slug}
-                to={line.href}
-                prefetch="intent"
-                className="wx-pillar"
-              >
-                <div className="wx-pillar__media">
-                  {image && (
-                    <Image
-                      data={image}
-                      alt={line.name}
-                      sizes="(min-width: 48em) 34vw, 80vw"
-                      loading="lazy"
-                    />
-                  )}
-                </div>
-                <span className="wx-pillar__num">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3 className="wx-pillar__name">{line.name}</h3>
-                <p className="wx-pillar__meta">
-                  {piecesLabel(t, line.products.length)}
-                  {from && (
-                    <>
-                      {' · '}
-                      {t('watch.from')} <Money as="span" data={from} />
-                    </>
-                  )}
-                </p>
-              </Link>
-            );
-          })}
+          {PILLARS.map((pillar, index) => (
+            <article key={pillar.key} className="wx-pillar">
+              <div className="wx-pillar__media">
+                <img
+                  src={pillar.image}
+                  alt=""
+                  width={pillar.width}
+                  height={pillar.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <span className="wx-pillar__num">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 className="wx-pillar__name">
+                {t(`watch.pillar${pillar.key}` as 'watch.pillar1')}
+              </h3>
+              <p className="wx-pillar__meta">
+                {t(`watch.pillar${pillar.key}Text` as 'watch.pillar1Text')}
+              </p>
+            </article>
+          ))}
         </div>
         <RailArrows
           onPrev={() => scrollByCard(-1)}
           onNext={() => scrollByCard(1)}
           disablePrev={atStart}
           disableNext={atEnd}
-          prevLabel={t('rail.prevCollection')}
-          nextLabel={t('rail.nextCollection')}
+          prevLabel={t('rail.prevProduct')}
+          nextLabel={t('rail.nextProduct')}
         />
       </div>
     </section>

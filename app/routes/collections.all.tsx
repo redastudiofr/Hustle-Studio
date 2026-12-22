@@ -1,5 +1,6 @@
 import type {Route} from './+types/collections.all';
 import {watchesConnection} from '~/lib/catalog';
+import {loadWatchHandles} from '~/lib/watchLines';
 import {useLoaderData} from 'react-router';
 import {getPaginationVariables} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
@@ -41,7 +42,17 @@ async function loadCriticalData({context, request}: Route.LoaderArgs) {
     }),
   ]);
   // V2: watches only (app/lib/catalog.ts).
-  return {products: watchesConnection(products), sort, filters};
+  // V2: only the watches that sit in one of the shop's collections.
+  const handles = await loadWatchHandles(storefront);
+  const watches = watchesConnection(products);
+  return {
+    products: {
+      ...watches,
+      nodes: watches.nodes.filter((product) => handles.has(product.handle)),
+    },
+    sort,
+    filters,
+  };
 }
 
 export default function Catalog() {

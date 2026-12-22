@@ -20,7 +20,11 @@ import {ProductPurchase} from '~/components/reda/ProductPurchase';
 import {ProductDescription} from '~/components/reda/ProductDescription';
 import {VisionSection} from '~/components/reda/VisionSection';
 import {ExploreLines} from '~/components/watch/WatchSections';
-import {groupByLine, loadWatches, type WatchLine} from '~/lib/watchLines';
+import {
+  loadWatchCatalog,
+  loadWatchHandles,
+  type WatchLine,
+} from '~/lib/watchLines';
 import {BundleOffer} from '~/components/reda/BundleOffer';
 import type {SizeEntry} from '~/components/reda/ProductSizeGuide';
 import {Accordion} from '~/components/reda/Accordion';
@@ -62,11 +66,12 @@ export async function loader(args: Route.LoaderArgs) {
       return [];
     },
   );
-  const criticalData = await loadCriticalData(args);
+  const {watchHandles, ...criticalData} = await loadCriticalData(args);
   const deferredData = loadDeferredData(
     args,
     criticalData.product.id,
     criticalData.product.handle,
+    new Set(watchHandles),
   );
   const reviewRating = ratingFromReviews(
     reviewsForProduct(await allReviews, criticalData.product.handle),
@@ -95,24 +100,26 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
     throw new Error('Expected product handle to be defined');
   }
 
-  const [{product}] = await Promise.all([
+  const [{product}, watchHandles] = await Promise.all([
     storefront.query(PRODUCT_QUERY, {
       variables: {handle, selectedOptions: getSelectedProductOptions(request)},
     }),
+    loadWatchHandles(storefront),
   ]);
 
   if (!product?.id) {
     throw new Response(null, {status: 404});
   }
 
-  // V2 sells watches only: a clothing page sends to the watches.
-  if (isClothing(product)) {
+  // V2 sells only the watches in the shop's collections: anything else
+  // (clothes, a watch in no collection) sends to the watches.
+  if (isClothing(product) || !watchHandles.has(product.handle)) {
     throw redirect('/collections/all', 302);
   }
 
   redirectIfHandleIsLocalized(request, {handle, data: product});
 
-  return {product};
+  return {product, watchHandles: [...watchHandles]};
 }
 
 const MAX_RECOMMENDATIONS = 16;
@@ -127,6 +134,7 @@ function loadDeferredData(
   {context, request}: Route.LoaderArgs,
   productId: string,
   handle: string,
+  watchHandles: Set<string>,
 ) {
   const recommended = Promise.all([
     context.storefront
@@ -156,7 +164,8 @@ function loadDeferredData(
         seen.has(item.id) ||
         item.handle === handle ||
         !item.availableForSale ||
-        isClothing(item)
+        isClothing(item) ||
+        !watchHandles.has(item.handle)
       ) {
         continue;
       }
@@ -243,8 +252,8 @@ function loadDeferredData(
     });
 
   // V2: "explore other collections", the watch lines in tabs.
-  const watchLines = loadWatches(context.storefront)
-    .then(groupByLine)
+  const watchLines = loadWatchCatalog(context.storefront)
+    .then((catalog) => catalog.lines)
     .catch((error: Error) => {
       console.error(error);
       return [] as WatchLine[];

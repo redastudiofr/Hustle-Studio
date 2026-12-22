@@ -2,68 +2,80 @@ import type {Storefront} from '@shopify/hydrogen';
 import type {HomeProductFragment} from 'storefrontapi.generated';
 import {HOME_PRODUCT_FRAGMENT} from '~/lib/homeSections';
 import {onlyWatches} from '~/lib/catalog';
+import {withoutAutoCollections} from '~/lib/collections';
 
 /**
- * The watch lines, read from the product titles in Shopify ("Apex Edition —
- * Ice Blue" belongs to Apex Edition). The first line whose pattern matches a
- * title takes the product; a watch no line matches goes to "more pieces".
- * A line that is also a real Shopify collection links to it.
+ * The watch shop (V2) is built from the shop's own Shopify collections:
+ * every collection that holds at least one watch is a "line", in the order
+ * Shopify lists them (NAVIGATION.firstCollections first). A watch that sits
+ * in none of them is not shown anywhere on the site — putting it in a
+ * collection in Shopify brings it back.
  */
-export const WATCH_LINES: {
-  slug: string;
-  name: string;
-  match: RegExp;
-  collection?: string;
-}[] = [
-  {slug: 'one-of-one', name: 'One of One', match: /^1 of 1/i, collection: 'one-of-one'},
-  {slug: 'late-edition', name: 'Late Edition', match: /^late edition/i},
-  {slug: 'apex-edition', name: 'Apex Edition', match: /apex/i},
-  {slug: 'who-cares', name: 'Who Cares', match: /^who cares/i},
-  {slug: 'automatic', name: 'Automatic', match: /^automatic/i},
-  {slug: 'too-late', name: 'Too Late', match: /^(royal already late|too late)/i},
-  {slug: 'f-9-5', name: 'F*** 9-5', match: /9-5/},
-];
-
-const OTHER = {slug: 'more', name: 'More pieces'};
-
 export type WatchProduct = HomeProductFragment & {createdAt?: string};
 
 export type WatchLine = {
   slug: string;
   name: string;
   href: string;
+  image?: {
+    url: string;
+    altText?: string | null;
+    width?: number | null;
+    height?: number | null;
+  } | null;
   products: WatchProduct[];
 };
 
-/** Every watch in Shopify, best sellers first (cached briefly). */
-export async function loadWatches(
+export type WatchCatalog = {
+  /** The watches shown on the site, best sellers first. */
+  watches: WatchProduct[];
+  lines: WatchLine[];
+  /** Handles of the watches shown, for filtering other product lists. */
+  handles: Set<string>;
+};
+
+export async function loadWatchCatalog(
   storefront: Storefront,
-): Promise<WatchProduct[]> {
-  const {products} = await storefront.query(WATCHES_QUERY, {
-    variables: {first: 250},
-    cache: storefront.CacheShort(),
-  });
-  return onlyWatches(products.nodes as WatchProduct[]);
+): Promise<WatchCatalog> {
+  const [{collections}, {products}] = await Promise.all([
+    storefront.query(WATCH_COLLECTIONS_QUERY, {cache: storefront.CacheShort()}),
+    storefront.query(WATCHES_QUERY, {
+      variables: {first: 250},
+      cache: storefront.CacheShort(),
+    }),
+  ]);
+
+  const lines: WatchLine[] = withoutAutoCollections(collections.nodes)
+    .map((collection) => ({
+      slug: collection.handle,
+      name: collection.title,
+      href: `/collections/${collection.handle}`,
+      image: collection.image,
+      products: onlyWatches(collection.products.nodes as WatchProduct[]),
+    }))
+    .filter((line) => line.products.length > 0);
+
+  const handles = new Set(
+    lines.flatMap((line) => line.products.map((product) => product.handle)),
+  );
+  const watches = onlyWatches(products.nodes as WatchProduct[]).filter(
+    (product) => handles.has(product.handle),
+  );
+  return {watches, lines, handles};
 }
 
-/** The watches grouped by line, in WATCH_LINES order; empty lines left out. */
-export function groupByLine(watches: WatchProduct[]): WatchLine[] {
-  const lines = new Map<string, WatchLine>();
-  const all = [...WATCH_LINES, OTHER];
-  for (const line of all) {
-    const collection = 'collection' in line ? line.collection : undefined;
-    lines.set(line.slug, {
-      slug: line.slug,
-      name: line.name,
-      href: collection ? `/collections/${collection}` : `/watches/${line.slug}`,
-      products: [],
-    });
+/** Only the handles, for routes that just need to filter or redirect. */
+export async function loadWatchHandles(storefront: Storefront) {
+  const {collections} = await storefront.query(WATCH_HANDLES_QUERY, {
+    cache: storefront.CacheShort(),
+  });
+  const handles = new Set<string>();
+  for (const collection of withoutAutoCollections(collections.nodes)) {
+    for (const product of onlyWatches(collection.products.nodes)) {
+      handles.add(product.handle);
+    }
   }
-  for (const watch of watches) {
-    const line = WATCH_LINES.find((entry) => entry.match.test(watch.title));
-    lines.get(line?.slug ?? OTHER.slug)!.products.push(watch);
-  }
-  return [...lines.values()].filter((line) => line.products.length > 0);
+  return handles;
 }
 
 /** The lowest price of a line, for "from €…". */
@@ -93,4 +105,49 @@ const WATCHES_QUERY = `#graphql
     }
   }
   ${HOME_PRODUCT_FRAGMENT}
+` as const;
+
+const WATCH_COLLECTIONS_QUERY = `#graphql
+  query WatchCollections($country: CountryCode, $language: LanguageCode)
+  @inContext(country: $country, language: $language) {
+    collections(first: 50) {
+      nodes {
+        handle
+        title
+        image {
+          url
+          altText
+          width
+          height
+        }
+        products(first: 100, sortKey: BEST_SELLING) {
+          nodes {
+            ...HomeProduct
+            createdAt
+          }
+        }
+      }
+    }
+  }
+  ${HOME_PRODUCT_FRAGMENT}
+` as const;
+
+const WATCH_HANDLES_QUERY = `#graphql
+  query WatchHandles($country: CountryCode, $language: LanguageCode)
+  @inContext(country: $country, language: $language) {
+    collections(first: 50) {
+      nodes {
+        handle
+        title
+        products(first: 100) {
+          nodes {
+            handle
+            options(first: 3) {
+              name
+            }
+          }
+        }
+      }
+    }
+  }
 ` as const;

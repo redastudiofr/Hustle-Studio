@@ -5,14 +5,19 @@ import {ReviewCarousel} from '~/components/reviews/ReviewCarousel';
 import type {Review} from '~/data/reviews';
 import {HelpFaq} from '~/components/HelpFaq';
 import {
-  LinesShowcase,
+  Craft,
   Manifesto,
+  Pillars,
   ProductRail,
   ShopByLine,
   Steps,
   WatchHero,
 } from '~/components/watch/WatchSections';
-import {groupByLine, loadWatches, type WatchProduct} from '~/lib/watchLines';
+import {
+  loadWatchCatalog,
+  type WatchLine,
+  type WatchProduct,
+} from '~/lib/watchLines';
 import {Newsletter} from '~/components/Newsletter';
 import {Reveal} from '~/components/Reveal';
 import {loadReviews} from '~/lib/reviews';
@@ -21,7 +26,8 @@ import {useT} from '~/lib/i18n';
 
 /**
  * Homepage (V2, the watch shop): hero, shop by collection, bestsellers, a
- * manifesto on black, the three steps, the lines numbered on black, real
+ * manifesto on black, made by hand in France (video), three pillars on
+ * black, the three steps, real
  * reviews of the watches, the rest of the watches, help, newsletter.
  * Components: components/watch/WatchSections.tsx; styles: watch.css (.wx).
  */
@@ -32,12 +38,17 @@ export const meta: Route.MetaFunction = ({matches}) =>
 export async function loader({context}: Route.LoaderArgs) {
   const {storefront} = context;
   // V2: a watch shop. Every watch in Shopify, best sellers first, grouped
-  // into lines by title (app/lib/watchLines.ts); the clothes stay out.
-  const watches = await loadWatches(storefront).catch((error: Error) => {
-    console.error(error);
-    return [] as WatchProduct[];
-  });
-  const handles = new Set(watches.map((watch) => watch.handle));
+  // by the shop's own Shopify collections (app/lib/watchLines.ts).
+  const {watches, lines, handles} = await loadWatchCatalog(storefront).catch(
+    (error: Error) => {
+      console.error(error);
+      return {
+        watches: [] as WatchProduct[],
+        lines: [] as WatchLine[],
+        handles: new Set<string>(),
+      };
+    },
+  );
   // Only reviews tied to one of these watches: the shop's older reviews are
   // about clothes it no longer sells here.
   const reviews = loadReviews(storefront)
@@ -48,7 +59,7 @@ export async function loader({context}: Route.LoaderArgs) {
     )
     .catch(() => []);
 
-  return {watches, lines: groupByLine(watches), reviews};
+  return {watches, lines, reviews};
 }
 
 export default function Homepage() {
@@ -69,9 +80,11 @@ export default function Homepage() {
 
       <Manifesto />
 
-      <Steps />
+      <Craft />
 
-      <LinesShowcase lines={data.lines} />
+      <Pillars />
+
+      <Steps />
 
       <Suspense fallback={null}>
         <Await resolve={data.reviews}>
