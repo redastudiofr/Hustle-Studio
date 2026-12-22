@@ -89,7 +89,7 @@ export function WatchHero({product}: {product?: WatchProduct}) {
           />
           <span className="wx-hero__tag">
             <span>{product.title}</span>
-            <Money data={product.priceRange.minVariantPrice} />
+            <Money as="span" data={product.priceRange.minVariantPrice} />
           </span>
         </Link>
       )}
@@ -138,7 +138,7 @@ export function ShopByLine({lines}: {lines: WatchLine[]}) {
                   {from && (
                     <>
                       {' · '}
-                      {t('watch.from')} <Money data={from} />
+                      {t('watch.from')} <Money as="span" data={from} />
                     </>
                   )}
                 </p>
@@ -327,7 +327,7 @@ export function LinesShowcase({lines}: {lines: WatchLine[]}) {
                   {from && (
                     <>
                       {' · '}
-                      {t('watch.from')} <Money data={from} />
+                      {t('watch.from')} <Money as="span" data={from} />
                     </>
                   )}
                 </p>
