@@ -129,6 +129,7 @@ export default function Homepage() {
           sortExclude={['featured']}
           filters={filters}
           breadcrumbs={false}
+          toolbar={false}
         >
           {!products.nodes.length && (
             <p className="sx-empty">{t('collection.empty')}</p>

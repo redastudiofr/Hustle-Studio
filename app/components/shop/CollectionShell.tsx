@@ -21,6 +21,7 @@ export function CollectionShell({
   sortExclude,
   filters,
   breadcrumbs = true,
+  toolbar = true,
   children,
 }: {
   title: string;
@@ -35,6 +36,8 @@ export function CollectionShell({
   filters: ShopFilters;
   /** false on the homepage, where "home > shop all" would make no sense. */
   breadcrumbs?: boolean;
+  /** false on the homepage: no collection links, count, filter or sort. */
+  toolbar?: boolean;
   children: React.ReactNode;
 }) {
   const t = useT();
@@ -47,46 +50,50 @@ export function CollectionShell({
       <h1 className="sr-only">{title}</h1>
       {breadcrumbs && <Breadcrumbs current={title} />}
 
-      <div className="sx-collection__bar">
-        {collections.length > 0 && (
-          <nav className="sx-tabs" aria-label={t('nav.collections')}>
-            {collections.map((collection) => (
-              <NavLink
-                key={collection.id}
-                to={`/collections/${collection.handle}`}
-                prefetch="intent"
-                className="sx-tabs__link"
-                aria-current={
-                  collection.handle === activeHandle ? 'page' : undefined
-                }
+      {toolbar && (
+        <>
+          <div className="sx-collection__bar">
+            {collections.length > 0 && (
+              <nav className="sx-tabs" aria-label={t('nav.collections')}>
+                {collections.map((collection) => (
+                  <NavLink
+                    key={collection.id}
+                    to={`/collections/${collection.handle}`}
+                    prefetch="intent"
+                    className="sx-tabs__link"
+                    aria-current={
+                      collection.handle === activeHandle ? 'page' : undefined
+                    }
+                  >
+                    {collection.title}
+                  </NavLink>
+                ))}
+              </nav>
+            )}
+          </div>
+
+          <div className="sx-collection__tools">
+            <p className="sx-collection__count">
+              {t('shop.items', {count: more ? `${count}+` : count})}
+            </p>
+            <div className="sx-collection__actions">
+              <button
+                type="button"
+                className="sx-tool"
+                aria-expanded={filterOpen}
+                onClick={() => setFilterOpen((open) => !open)}
               >
-                {collection.title}
-              </NavLink>
-            ))}
-          </nav>
-        )}
-      </div>
+                <FilterIcon />
+                {t('shop.filter')}
+                {hasFilters(filters) && <span className="sx-tool__dot" />}
+              </button>
+              <SortSelect value={sort} exclude={sortExclude} />
+            </div>
+          </div>
 
-      <div className="sx-collection__tools">
-        <p className="sx-collection__count">
-          {t('shop.items', {count: more ? `${count}+` : count})}
-        </p>
-        <div className="sx-collection__actions">
-          <button
-            type="button"
-            className="sx-tool"
-            aria-expanded={filterOpen}
-            onClick={() => setFilterOpen((open) => !open)}
-          >
-            <FilterIcon />
-            {t('shop.filter')}
-            {hasFilters(filters) && <span className="sx-tool__dot" />}
-          </button>
-          <SortSelect value={sort} exclude={sortExclude} />
-        </div>
-      </div>
-
-      {filterOpen && <FilterPanel filters={filters} sort={sort} />}
+          {filterOpen && <FilterPanel filters={filters} sort={sort} />}
+        </>
+      )}
 
       {children}
     </div>
@@ -104,7 +111,9 @@ function FilterPanel({
   const t = useT();
   return (
     <Form method="get" className="sx-filters" preventScrollReset>
-      {sort !== DEFAULT_SORT && <input type="hidden" name="sort" value={sort} />}
+      {sort !== DEFAULT_SORT && (
+        <input type="hidden" name="sort" value={sort} />
+      )}
       <label className="sx-filters__check">
         <input
           type="checkbox"
