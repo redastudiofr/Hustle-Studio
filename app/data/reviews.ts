@@ -62,6 +62,12 @@ export interface Review {
    * review about the shop in general: it then shows on every product page.
    */
   productHandle?: string;
+  /**
+   * The customer's own photo of the piece on their wrist (e.g.
+   * '/brand/reviews/prenom.webp'), only one they sent and agreed to have
+   * shown — never a photo from another shop or a stock image.
+   */
+  photo?: string;
 }
 
 const REVIEWS: Review[] = [
@@ -176,7 +182,9 @@ const REVIEWS: Review[] = [
   //   date: '1 Oct 2026',
   //   rating: 5,
   //   text: 'Le texte exact de l’avis.',
-  //   productHandle: 'hustle-zip-black',
+  //   productHandle: 'apex-edition-ice-blue',
+  //   photo: '/brand/reviews/prenom.webp', // their own photo, optional
+  //   verified: true, // only when tied to a real order
   // },
 ];
 

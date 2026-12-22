@@ -7,6 +7,7 @@ import {useT} from '~/lib/i18n';
 import {LEGAL} from '~/config/legal';
 import {MatchVideo} from '~/components/sets/MatchYourPerson';
 import {type WatchLine} from '~/lib/watchLines';
+import type {Review} from '~/data/reviews';
 
 /*
  * The watch shop's homepage sections (V2). Every name, photo, price and count
@@ -310,6 +311,151 @@ export function ExploreLines({
           nextLabel={t('rail.nextProduct')}
         />
       </div>
+    </section>
+  );
+}
+
+/* ── Real owners, real wrists: the shop's own reviews of its watches ──
+   Only real reviews (app/data/reviews.ts or Shopify), tied to a watch.
+   The average and the count are worked out from them; "verified buyer"
+   shows only on a review tied to a real order. Hidden when there are none. */
+function initials(name?: string) {
+  return (name ?? '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('');
+}
+
+function Stars({rating, size = 18}: {rating: number; size?: number}) {
+  return (
+    <span className="wx-stars" aria-hidden="true">
+      {[0, 1, 2, 3, 4].map((index) => (
+        <svg
+          key={index}
+          viewBox="0 0 24 24"
+          width={size}
+          height={size}
+          className={rating >= index + 0.75 ? 'is-on' : 'is-off'}
+        >
+          <path d="M12 2.5l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17.4l-6.1 3.5 1.5-6.8L2.2 9.5l6.9-.7z" />
+        </svg>
+      ))}
+    </span>
+  );
+}
+
+export function OwnerReviews({reviews}: {reviews: Review[]}) {
+  const t = useT();
+  const {ref, scrollByCard, atStart, atEnd} =
+    useHorizontalRail<HTMLDivElement>();
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const rail = ref.current;
+    if (!rail) return;
+    const onScroll = () => {
+      const card = rail.firstElementChild as HTMLElement | null;
+      if (!card) return;
+      const step = card.offsetWidth + 16;
+      setActive(Math.round(rail.scrollLeft / step));
+    };
+    rail.addEventListener('scroll', onScroll, {passive: true});
+    return () => rail.removeEventListener('scroll', onScroll);
+  }, [ref]);
+
+  if (!reviews.length) return null;
+  const average =
+    reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length;
+
+  return (
+    <section className="wx-owners" aria-labelledby="wx-owners-title">
+      <p className="wx-eyebrow">{t('watch.ownersEyebrow')}</p>
+      <h2 className="wx-title wx-title--big" id="wx-owners-title">
+        {t('watch.ownersTitle')}
+      </h2>
+      <p className="wx-owners__score">
+        <Stars rating={average} size={16} />
+        <span>
+          {average.toFixed(1)} ·{' '}
+          {reviews.length === 1
+            ? t('watch.ownersOne')
+            : t('watch.ownersCount', {count: String(reviews.length)})}
+        </span>
+      </p>
+
+      <div className="rail-wrap wx-rail-wrap">
+        <div className="wx-owners__rail" ref={ref}>
+          {reviews.map((review) => {
+            const photo = review.photo ?? review.product?.image?.url;
+            return (
+              <article key={review.id} className="wx-review">
+                <header className="wx-review__head">
+                  <span className="wx-review__avatar" aria-hidden="true">
+                    {initials(review.name) || '★'}
+                  </span>
+                  <div className="wx-review__who">
+                    {review.name && (
+                      <p className="wx-review__name">{review.name}</p>
+                    )}
+                    {review.verified && (
+                      <p className="wx-review__verified">
+                        {t('watch.ownersVerified')}
+                        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                          <circle cx="12" cy="12" r="11" />
+                          <path d="M7 12.5l3.2 3L17 9" />
+                        </svg>
+                      </p>
+                    )}
+                  </div>
+                  {photo && (
+                    <img
+                      className="wx-review__photo"
+                      src={photo.includes('cdn.shopify.com') ? `${photo}${photo.includes('?') ? '&' : '?'}width=200` : photo}
+                      alt={review.product?.title ?? ''}
+                      width={96}
+                      height={96}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </header>
+                <Stars rating={review.rating} />
+                <span className="sr-only">
+                  {t('watch.ownersRating', {rating: String(review.rating)})}
+                </span>
+                <p className="wx-review__text">{review.text}</p>
+                {(review.date || review.product) && (
+                  <p className="wx-review__meta">
+                    {[review.product?.title, review.date]
+                      .filter(Boolean)
+                      .join(' · ')}
+                  </p>
+                )}
+              </article>
+            );
+          })}
+        </div>
+        <RailArrows
+          onPrev={() => scrollByCard(-1)}
+          onNext={() => scrollByCard(1)}
+          disablePrev={atStart}
+          disableNext={atEnd}
+          prevLabel={t('rail.prevProduct')}
+          nextLabel={t('rail.nextProduct')}
+        />
+      </div>
+      {reviews.length > 1 && (
+        <div className="wx-owners__dots" aria-hidden="true">
+          {reviews.map((review, index) => (
+            <span
+              key={review.id}
+              className={index === Math.min(active, reviews.length - 1) ? 'is-on' : ''}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

@@ -4,7 +4,6 @@ import type {Route} from './+types/_index';
 import type {CollectionItemFragment} from 'storefrontapi.generated';
 import {AnimatedHero} from '~/components/reda/AnimatedHero';
 import {CollectionsSlider} from '~/components/reda/CollectionsSlider';
-import {ReviewCarousel} from '~/components/reviews/ReviewCarousel';
 import type {Review} from '~/data/reviews';
 import {HelpFaq} from '~/components/HelpFaq';
 import {ProductItem} from '~/components/ProductItem';
@@ -12,6 +11,7 @@ import {CollectionShell} from '~/components/shop/CollectionShell';
 import {
   Craft,
   Manifesto,
+  OwnerReviews,
   Pillars,
   Steps,
 } from '~/components/watch/WatchSections';
@@ -173,23 +173,15 @@ export default function Homepage() {
 
         <Pillars />
 
-        <Steps />
-
+        {/* Real reviews of the watches only; hidden while there are none. */}
         <Suspense fallback={null}>
           <Await resolve={reviews}>
-            {(items: Review[]) =>
-              items.length ? (
-                <div id="reviews">
-                  <ReviewCarousel
-                    heading={t('reviews.carouselTitle')}
-                    subheading={t('reviews.carouselSubtitle')}
-                    reviews={items}
-                  />
-                </div>
-              ) : null
-            }
+            {(items: Review[]) => <OwnerReviews reviews={items} />}
           </Await>
         </Suspense>
+
+        <Steps />
+
 
         <HelpFaq />
 
