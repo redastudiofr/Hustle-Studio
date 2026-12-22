@@ -764,9 +764,9 @@ html .rpdp .pdp__related .related-rail__item {
 }
 
 html .rpdp .pdp__related .hs-card__media {
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 1 / 1;
   border-radius: 12px;
-  background: #e4e4e4;
+  background: #e2e2e2;
 }
 
 html .rpdp .pdp__related .hs-card__media img {
@@ -1221,4 +1221,29 @@ html .home-shop .sx-grid .st-card__price {
   html .home-shop .sx-grid .st-card__title {
     font-size: 1rem;
   }
+}
+
+/* The watch photos are 3:4 with their own grey studio background: shown
+   edge to edge in a 3:4 tile (no inner frame), on the homepage grid and in
+   "you might also like". Beats on.css's padded "contain" rule. */
+html
+  .home-shop
+  .sx-grid
+  .hs-card.hs-card
+  .hs-card__media
+  :is(.hs-card__img, .product-card__img--main, .product-card__img--alt) {
+  padding: 0;
+  object-fit: cover;
+}
+
+/* "You might also like": Shopify sends these photos cropped square, so the
+   watch sits smaller inside its square, on the photos' own grey. */
+html
+  .rpdp
+  .pdp__related
+  .hs-card.hs-card
+  .hs-card__media
+  :is(.hs-card__img, .product-card__img--main, .product-card__img--alt) {
+  padding: 9%;
+  object-fit: contain;
 }
