@@ -462,7 +462,7 @@ export function OwnerReviews({reviews}: {reviews: Review[]}) {
   );
 }
 
-/* ── Shop by collection: five portrait tiles a row on computers, the
+/* ── Shop by collection: four portrait tiles a row on computers, the
    collection's name and its Shopify description under each. ── */
 export function ShopByCollection({lines}: {lines: WatchLine[]}) {
   const t = useT();
@@ -490,7 +490,7 @@ export function ShopByCollection({lines}: {lines: WatchLine[]}) {
                     <Image
                       data={image}
                       alt={line.name}
-                      sizes="(min-width: 64em) 19vw, (min-width: 40em) 30vw, 62vw"
+                      sizes="(min-width: 64em) 24vw, (min-width: 40em) 42vw, 74vw"
                       loading={index < 5 ? 'eager' : 'lazy'}
                     />
                   )}
