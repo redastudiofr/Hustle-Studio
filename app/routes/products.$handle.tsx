@@ -73,8 +73,12 @@ export async function loader(args: Route.LoaderArgs) {
     criticalData.product.handle,
     new Set(watchHandles),
   );
+  // Stars by the title: this watch's own reviews only. Reviews of the shop
+  // in general (shown further down) say nothing about this particular watch.
   const reviewRating = ratingFromReviews(
-    reviewsForProduct(await allReviews, criticalData.product.handle),
+    (await allReviews).filter(
+      (review) => review.productHandle === criticalData.product.handle,
+    ),
   );
   return {...deferredData, ...criticalData, reviewRating};
 }
@@ -240,12 +244,15 @@ function loadDeferredData(
       return [];
     });
 
-  // Real reviews only, and (V2, watches) only this watch's own: the shop's
-  // general reviews are about the clothes it sold.
+  // Real reviews only: this watch's own first, then the reviews of Hustle
+  // watches in general (`watch: true`). The shop's older general reviews
+  // are about the clothes it sold and stay off.
   const reviews = loadReviews(context.storefront)
     .then((all) =>
       reviewsForProduct(all, handle).filter(
-        (review) => review.productHandle === handle,
+        (review) =>
+          review.productHandle === handle ||
+          (!review.productHandle && review.watch),
       ),
     )
     .catch((error: Error) => {
