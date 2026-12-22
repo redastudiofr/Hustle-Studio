@@ -68,6 +68,12 @@ export interface Review {
    * shown — never a photo from another shop or a stock image.
    */
   photo?: string;
+  /**
+   * true for a review of a Hustle watch whose exact model the owner did not
+   * give: it then shows in the homepage reviews (which otherwise keep only
+   * reviews tied to a watch through `productHandle`).
+   */
+  watch?: boolean;
 }
 
 const REVIEWS: Review[] = [
@@ -173,6 +179,72 @@ const REVIEWS: Review[] = [
     name: 'Client',
     rating: 4,
     text: 'livraison plus lente que prévue',
+  },
+  // Watch reviews, supplied by the owner as real Hustle customer reviews, in
+  // the customers' own words with the ratings given. No model, date or order
+  // link was supplied: no product, no date, no "verified" badge.
+  {
+    id: 'w01',
+    name: 'Daniel R.',
+    rating: 5,
+    text: "Honestly didn't expect it to look this good in person. The details are insane and the finish is even better than I imagined. Definitely worth it.",
+    watch: true,
+  },
+  {
+    id: 'w02',
+    name: 'Lucas M.',
+    rating: 4,
+    text: 'Been wearing it every day since it arrived. Super comfortable and gets noticed everywhere I go. Already thinking about getting another one.',
+    watch: true,
+  },
+  {
+    id: 'w03',
+    name: 'Ethan',
+    rating: 5,
+    text: 'The watch looks amazing, especially under natural light. Packaging was clean and delivery was smooth. Really happy with my purchase.',
+    watch: true,
+  },
+  {
+    id: 'w04',
+    name: 'Matteo B.',
+    rating: 5,
+    text: "Such a unique piece. I've had several people ask me where I got it. Love the design and the quality feels great.",
+    watch: true,
+  },
+  {
+    id: 'w05',
+    name: 'Oliver',
+    rating: 5,
+    text: "Wasn't sure what to expect at first but I'm genuinely impressed. Looks even better on the wrist. Hustle Studio did a great job.",
+    watch: true,
+  },
+  {
+    id: 'w06',
+    name: 'Noah K.',
+    rating: 4,
+    text: 'Everything was perfect from ordering to delivery. The watch has a really nice finish and feels solid. Would definitely recommend.',
+    watch: true,
+  },
+  {
+    id: 'w07',
+    name: 'Adam',
+    rating: 5,
+    text: "The blue dial is absolutely beautiful. Pictures don't really do it justice. Easily one of my favourite accessories right now.",
+    watch: true,
+  },
+  {
+    id: 'w08',
+    name: 'Leo T.',
+    rating: 5,
+    text: 'Great experience overall. Fast shipping, nice packaging and the watch looks incredible. Exactly what I was looking for.',
+    watch: true,
+  },
+  {
+    id: 'w09',
+    name: 'Sebastian',
+    rating: 5,
+    text: 'Been getting compliments since the first day wearing it. Love how it stands out without being too flashy. Definitely not my last order.',
+    watch: true,
   },
   // Example of the expected shape — replace with real reviews:
   // {

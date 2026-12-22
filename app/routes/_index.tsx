@@ -80,7 +80,9 @@ export async function loader({context, request}: Route.LoaderArgs) {
   const reviews = loadReviews(storefront)
     .then((all) =>
       all.filter(
-        (review) => review.productHandle && handles.has(review.productHandle),
+        (review) =>
+          review.watch ||
+          (review.productHandle && handles.has(review.productHandle)),
       ),
     )
     .catch(() => []);
@@ -112,7 +114,6 @@ export default function Homepage() {
           ctaButton={{text: t('watch.shopAll'), href: '#shop'}}
           secondaryCta={{text: t('home.ourStory'), href: '/about'}}
         />
-
       </div>
 
       <div className="wx">
@@ -182,7 +183,6 @@ export default function Homepage() {
         <Steps />
 
         <TagUs />
-
 
         <HelpFaq />
 
