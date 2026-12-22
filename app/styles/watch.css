@@ -658,7 +658,7 @@ html .wx .wx-pillar__name {
   }
 
   .wx .wx-rail {
-    grid-auto-columns: calc((100% - 2rem - 1rem) / 2.4);
+    grid-auto-columns: calc((100% - 2rem) / 2.4);
     padding: 0 2rem 0.5rem;
     scroll-padding: 0 2rem;
   }
@@ -1137,7 +1137,7 @@ html .wx .wx-shopby__name {
 
 @media (min-width: 64em) {
   .wx .wx-shopby__rail {
-    grid-auto-columns: calc((100% - 6rem - 3 * 1.5rem) / 4);
+    grid-auto-columns: calc((100% - 3 * 1.5rem) / 4);
     gap: 1.5rem;
     padding: 0 3rem 0.5rem;
     scroll-padding: 0 3rem;
