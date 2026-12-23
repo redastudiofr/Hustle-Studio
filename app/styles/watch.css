@@ -1389,3 +1389,59 @@ html .rpdp .pdp__story {
 html .popup__media img {
   object-position: 50% 16%;
 }
+
+/* Welcome pop-up on phones: the photo fills the whole card and the black
+   panel is gone — the form sits on the photo, over a soft dark fade at the
+   bottom only, so the text stays readable. */
+@media (max-width: 39.99em) {
+  html .popup:not(.popup--compact) {
+    background: transparent;
+    overflow: hidden;
+  }
+
+  html .popup:not(.popup--compact) .popup__media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    background: #111;
+  }
+
+  html .popup:not(.popup--compact) .popup__media img {
+    object-position: 50% 20%;
+  }
+
+  html .popup:not(.popup--compact) .popup__body {
+    position: relative;
+    z-index: 1;
+    min-height: 0;
+    justify-content: flex-end;
+    padding: 15rem 1.25rem 1.5rem;
+    background: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0) 0%,
+      rgb(0 0 0 / 0) 30%,
+      rgb(0 0 0 / 0.45) 55%,
+      rgb(0 0 0 / 0.72) 100%
+    );
+  }
+
+  html .popup:not(.popup--compact) .popup__body h2,
+  html .popup:not(.popup--compact) .popup__text {
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.55);
+  }
+
+  html .popup:not(.popup--compact) .popup__text {
+    color: rgb(255 255 255 / 0.88);
+  }
+
+  html .popup:not(.popup--compact) .popup__form input {
+    background: rgb(0 0 0 / 0.35);
+    border-color: rgb(255 255 255 / 0.35);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  html .popup:not(.popup--compact) .popup__fineprint {
+    color: rgb(255 255 255 / 0.7);
+  }
+}
