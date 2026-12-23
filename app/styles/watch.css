@@ -1383,3 +1383,9 @@ html .rpdp .buybox__vat {
 html .rpdp .pdp__story {
   margin-top: 2rem;
 }
+
+/* Welcome pop-up photo (public/brand/popup-watch.webp): on phones, where it
+   is cropped wide, keep the face and the watch on the wrist in frame. */
+html .popup__media img {
+  object-position: 50% 16%;
+}
