@@ -96,10 +96,21 @@ export default function Homepage() {
   const t = useT();
   // Five rows of six on computers, then a button shows the rest.
   const [showAll, setShowAll] = useState(false);
+  // Five rows at every width: 10 on phones (2 a row), 15 on tablets (3 a
+  // row), 30 on computers (6 a row). The extra cards are hidden in CSS
+  // (.sx-grid--limited) and the button only shows where some are hidden.
   const visible = showAll
     ? products.nodes
     : products.nodes.slice(0, HOME_GRID_LIMIT);
-  const hidden = products.nodes.length - visible.length;
+  const total = products.nodes.length;
+  const moreClass = [
+    'home-shop__more home-shop__more--toggle',
+    total > 10 && 'home-shop__more--phone',
+    total > 15 && 'home-shop__more--tablet',
+    total > HOME_GRID_LIMIT && 'home-shop__more--desktop',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className="home">
@@ -135,7 +146,7 @@ export default function Homepage() {
           {!products.nodes.length && (
             <p className="sx-empty">{t('collection.empty')}</p>
           )}
-          <div className="sx-grid">
+          <div className={showAll ? 'sx-grid' : 'sx-grid sx-grid--limited'}>
             {visible.map((product: CollectionItemFragment, index) => (
               <ProductItem
                 key={product.id}
@@ -144,8 +155,8 @@ export default function Homepage() {
               />
             ))}
           </div>
-          {hidden > 0 ? (
-            <div className="home-shop__more">
+          {!showAll && total > 10 ? (
+            <div className={moreClass}>
               <button
                 type="button"
                 className="home-shop__more-btn"

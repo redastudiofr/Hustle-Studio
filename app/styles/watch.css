@@ -1445,3 +1445,45 @@ html .popup__media img {
     color: rgb(255 255 255 / 0.7);
   }
 }
+
+/* Homepage grid: five rows at every width before "view all" — 10 watches
+   on phones, 15 on tablets, 30 on computers (see _index.tsx). */
+html .home-shop .sx-grid--limited > :nth-child(n + 11) {
+  display: none;
+}
+
+html .home-shop .home-shop__more--toggle:not(.home-shop__more--phone) {
+  display: none;
+}
+
+@media (min-width: 40em) {
+  html .home-shop .sx-grid--limited > :nth-child(n + 11) {
+    display: flex;
+  }
+
+  html .home-shop .sx-grid--limited > :nth-child(n + 16) {
+    display: none;
+  }
+
+  html .home-shop .home-shop__more--toggle.home-shop__more--phone {
+    display: none;
+  }
+
+  html .home-shop .home-shop__more--toggle.home-shop__more--tablet {
+    display: flex;
+  }
+}
+
+@media (min-width: 64em) {
+  html .home-shop .sx-grid--limited > :nth-child(n + 16) {
+    display: flex;
+  }
+
+  html .home-shop .home-shop__more--toggle.home-shop__more--tablet {
+    display: none;
+  }
+
+  html .home-shop .home-shop__more--toggle.home-shop__more--desktop {
+    display: flex;
+  }
+}
