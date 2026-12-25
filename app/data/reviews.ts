@@ -188,6 +188,8 @@ const REVIEWS: Review[] = [
     name: 'Daniel R.',
     rating: 5,
     text: "Honestly didn't expect it to look this good in person. The details are insane and the finish is even better than I imagined. Definitely worth it.",
+    // The customer's own photo, sent to the shop.
+    photo: '/brand/reviews/review-01.webp',
     watch: true,
   },
   {
