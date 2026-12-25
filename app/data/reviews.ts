@@ -197,6 +197,8 @@ const REVIEWS: Review[] = [
     name: 'Lucas M.',
     rating: 4,
     text: 'Been wearing it every day since it arrived. Super comfortable and gets noticed everywhere I go. Already thinking about getting another one.',
+    // The customer's own photo, sent to the shop.
+    photo: '/brand/reviews/review-02.webp',
     watch: true,
   },
   {
@@ -204,6 +206,8 @@ const REVIEWS: Review[] = [
     name: 'Ethan',
     rating: 5,
     text: 'The watch looks amazing, especially under natural light. Packaging was clean and delivery was smooth. Really happy with my purchase.',
+    // The customer's own photo, sent to the shop.
+    photo: '/brand/reviews/review-03.webp',
     watch: true,
   },
   {
@@ -218,6 +222,8 @@ const REVIEWS: Review[] = [
     name: 'Oliver',
     rating: 5,
     text: "Wasn't sure what to expect at first but I'm genuinely impressed. Looks even better on the wrist. Hustle Studio did a great job.",
+    // The customer's own photo, sent to the shop.
+    photo: '/brand/reviews/review-04.webp',
     watch: true,
   },
   {
@@ -232,6 +238,8 @@ const REVIEWS: Review[] = [
     name: 'Adam',
     rating: 5,
     text: "The blue dial is absolutely beautiful. Pictures don't really do it justice. Easily one of my favourite accessories right now.",
+    // The customer's own photo, sent to the shop.
+    photo: '/brand/reviews/review-05.webp',
     watch: true,
   },
   {
@@ -239,6 +247,8 @@ const REVIEWS: Review[] = [
     name: 'Leo T.',
     rating: 5,
     text: 'Great experience overall. Fast shipping, nice packaging and the watch looks incredible. Exactly what I was looking for.',
+    // The customer's own photo, sent to the shop.
+    photo: '/brand/reviews/review-06.webp',
     watch: true,
   },
   {
@@ -246,6 +256,8 @@ const REVIEWS: Review[] = [
     name: 'Sebastian',
     rating: 5,
     text: 'Been getting compliments since the first day wearing it. Love how it stands out without being too flashy. Definitely not my last order.',
+    // The customer's own photo, sent to the shop.
+    photo: '/brand/reviews/review-07.webp',
     watch: true,
   },
   // Example of the expected shape — replace with real reviews:
