@@ -19,6 +19,7 @@ import {ProductGallery} from '~/components/reda/ProductGallery';
 import {ProductPurchase} from '~/components/reda/ProductPurchase';
 import {ProductDescription} from '~/components/reda/ProductDescription';
 import {
+  AsSeenOn,
   Craft,
   ExploreLines,
   OwnerReviews,
@@ -478,6 +479,11 @@ export default function Product() {
             </section>
           </div>
         </aside>
+      </div>
+
+      {/* Right under the product: the watches on TikTok, looping. */}
+      <div className="wx">
+        <AsSeenOn />
       </div>
 
       <Suspense fallback={null}>

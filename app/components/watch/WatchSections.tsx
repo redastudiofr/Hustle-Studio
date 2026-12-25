@@ -616,3 +616,64 @@ export function TagUs() {
     </section>
   );
 }
+
+/* ── "As seen on": the brand's TikTok videos of the watches, a slider of
+   portrait clips that play muted, in a loop (MatchVideo), on every product
+   page. Videos in public/brand/seen/ (H.264, no sound, 540x960). ── */
+const SEEN_VIDEOS = Array.from({length: 8}, (_, index) => {
+  const n = String(index + 1).padStart(2, '0');
+  return {
+    src: `/brand/seen/seen-${n}.mp4`,
+    poster: `/brand/seen/seen-${n}.webp`,
+  };
+});
+
+export function AsSeenOn() {
+  const t = useT();
+  const {ref, scrollByCard, atStart, atEnd} =
+    useHorizontalRail<HTMLDivElement>();
+  const tiktok = BRAND.social.tiktok;
+  const handle = tiktok ? handleFrom(tiktok) : '';
+  return (
+    <section className="wx-section wx-seen" aria-labelledby="wx-seen-title">
+      <div className="wx-seen__head">
+        <h2 className="wx-title" id="wx-seen-title">
+          {t('watch.seenTitle')}
+        </h2>
+        {tiktok && handle && (
+          <a
+            className="wx-seen__handle"
+            href={tiktok}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {`@${handle}`}
+          </a>
+        )}
+      </div>
+      <div className="rail-wrap wx-rail-wrap">
+        <div className="wx-seen__rail" ref={ref}>
+          {SEEN_VIDEOS.map((video) => (
+            <div key={video.src} className="wx-seen__item">
+              <MatchVideo
+                src={video.src}
+                poster={video.poster}
+                label={t('watch.seenVideo')}
+                width={540}
+                height={960}
+              />
+            </div>
+          ))}
+        </div>
+        <RailArrows
+          onPrev={() => scrollByCard(-1)}
+          onNext={() => scrollByCard(1)}
+          disablePrev={atStart}
+          disableNext={atEnd}
+          prevLabel={t('common.previous')}
+          nextLabel={t('watch.seenNext')}
+        />
+      </div>
+    </section>
+  );
+}
