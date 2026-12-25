@@ -63,7 +63,11 @@ export function Manifesto() {
         <span className="wx-manifesto__soft">{t('watch.manifesto3')}</span>
         <span className="wx-manifesto__strong">{t('watch.manifesto4')}</span>
       </p>
-      <Link to="/collections/all" prefetch="intent" className="wx-btn wx-btn--line">
+      <Link
+        to="/collections/all"
+        prefetch="intent"
+        className="wx-btn wx-btn--line"
+      >
         {t('watch.manifestoCta')}
       </Link>
     </section>
@@ -72,9 +76,7 @@ export function Manifesto() {
 
 /* ── From the cart to the wrist: the three things the shop really does ── */
 const STEP_ICONS = {
-  lock: (
-    <path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" />
-  ),
+  lock: <path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z" />,
   box: (
     <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 0v18M4 7.5l8 4.5 8-4.5" />
   ),
@@ -85,13 +87,21 @@ export function Steps() {
   const t = useT();
   const {ref, inView} = useInView<HTMLElement>();
   const steps = [
-    {icon: STEP_ICONS.lock, title: t('product.trust.payment'), text: t('watch.stepPayment')},
+    {
+      icon: STEP_ICONS.lock,
+      title: t('product.trust.payment'),
+      text: t('watch.stepPayment'),
+    },
     {
       icon: STEP_ICONS.box,
       title: t('product.trust.delivery'),
       text: t('watch.stepDelivery', {time: LEGAL.shipping.preparation.en}),
     },
-    {icon: STEP_ICONS.swap, title: t('product.trust.exchange'), text: t('watch.stepExchange')},
+    {
+      icon: STEP_ICONS.swap,
+      title: t('product.trust.exchange'),
+      text: t('watch.stepExchange'),
+    },
   ];
   return (
     <section
@@ -128,22 +138,32 @@ export function Steps() {
 
 /* ── Made by hand in France: the build video + three steps ── */
 const CRAFT_ICONS = {
-  open: <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />,
-  dial: (
-    <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-14v5l3 2" />
+  open: (
+    <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />
   ),
-  hand: (
-    <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" />
-  ),
+  dial: <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-14v5l3 2" />,
+  hand: <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0" />,
 };
 
 export function Craft() {
   const t = useT();
   const {ref, inView} = useInView<HTMLElement>();
   const steps = [
-    {icon: CRAFT_ICONS.open, title: t('watch.craftStep1'), text: t('watch.craftStep1Text')},
-    {icon: CRAFT_ICONS.dial, title: t('watch.craftStep2'), text: t('watch.craftStep2Text')},
-    {icon: CRAFT_ICONS.hand, title: t('watch.craftStep3'), text: t('watch.craftStep3Text')},
+    {
+      icon: CRAFT_ICONS.open,
+      title: t('watch.craftStep1'),
+      text: t('watch.craftStep1Text'),
+    },
+    {
+      icon: CRAFT_ICONS.dial,
+      title: t('watch.craftStep2'),
+      text: t('watch.craftStep2Text'),
+    },
+    {
+      icon: CRAFT_ICONS.hand,
+      title: t('watch.craftStep3'),
+      text: t('watch.craftStep3Text'),
+    },
   ];
   return (
     <section
@@ -258,12 +278,21 @@ export function ExploreLines({
 }) {
   const t = useT();
   const tabs = [
-    {slug: 'bestsellers', name: t('watch.bestsellers'), products: lines.flatMap((l) => l.products)},
-    ...lines.map((line) => ({slug: line.slug, name: line.name, products: line.products})),
-  ].map((tab) => ({
-    ...tab,
-    products: tab.products.filter((p) => p.handle !== excludeHandle),
-  }))
+    {
+      slug: 'bestsellers',
+      name: t('watch.bestsellers'),
+      products: lines.flatMap((l) => l.products),
+    },
+    ...lines.map((line) => ({
+      slug: line.slug,
+      name: line.name,
+      products: line.products,
+    })),
+  ]
+    .map((tab) => ({
+      ...tab,
+      products: tab.products.filter((p) => p.handle !== excludeHandle),
+    }))
     .filter((tab) => tab.products.length > 0);
   const [active, setActive] = useState(tabs[0]?.slug);
   const {ref, scrollByCard, atStart, atEnd} =
@@ -275,7 +304,10 @@ export function ExploreLines({
       ? [...current.products].slice(0, 12)
       : current.products;
   return (
-    <section className="wx-section wx-explore" aria-labelledby="wx-explore-title">
+    <section
+      className="wx-section wx-explore"
+      aria-labelledby="wx-explore-title"
+    >
       <h2 className="wx-title wx-title--center" id="wx-explore-title">
         {t('watch.explore')}
       </h2>
@@ -297,7 +329,11 @@ export function ExploreLines({
         ))}
       </div>
       <div className="rail-wrap wx-rail-wrap">
-        <div className="wx-rail wx-rail--products wx-rail--fade" ref={ref} key={current.slug}>
+        <div
+          className="wx-rail wx-rail--products wx-rail--fade"
+          ref={ref}
+          key={current.slug}
+        >
           {products.map((product) => (
             <div className="wx-card" key={product.id}>
               <ProductItem product={product} loading="lazy" />
@@ -379,12 +415,7 @@ export function OwnerReviews({reviews}: {reviews: Review[]}) {
       </h2>
       <p className="wx-owners__score">
         <Stars rating={average} size={16} />
-        <span>
-          {average.toFixed(1)} ·{' '}
-          {reviews.length === 1
-            ? t('watch.ownersOne')
-            : t('watch.ownersCount', {count: String(reviews.length)})}
-        </span>
+        <span>{average.toFixed(1)}</span>
       </p>
 
       <div className="rail-wrap wx-rail-wrap">
@@ -404,7 +435,12 @@ export function OwnerReviews({reviews}: {reviews: Review[]}) {
                     {review.verified && (
                       <p className="wx-review__verified">
                         {t('watch.ownersVerified')}
-                        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="14"
+                          height="14"
+                          aria-hidden="true"
+                        >
                           <circle cx="12" cy="12" r="11" />
                           <path d="M7 12.5l3.2 3L17 9" />
                         </svg>
@@ -414,7 +450,11 @@ export function OwnerReviews({reviews}: {reviews: Review[]}) {
                   {photo && (
                     <img
                       className="wx-review__photo"
-                      src={photo.includes('cdn.shopify.com') ? `${photo}${photo.includes('?') ? '&' : '?'}width=200` : photo}
+                      src={
+                        photo.includes('cdn.shopify.com')
+                          ? `${photo}${photo.includes('?') ? '&' : '?'}width=200`
+                          : photo
+                      }
                       alt={review.product?.title ?? ''}
                       width={96}
                       height={96}
@@ -453,7 +493,9 @@ export function OwnerReviews({reviews}: {reviews: Review[]}) {
           {reviews.map((review, index) => (
             <span
               key={review.id}
-              className={index === Math.min(active, reviews.length - 1) ? 'is-on' : ''}
+              className={
+                index === Math.min(active, reviews.length - 1) ? 'is-on' : ''
+              }
             />
           ))}
         </div>
@@ -521,7 +563,8 @@ export function ShopByCollection({lines}: {lines: WatchLine[]}) {
    Instagram. Photos in public/brand/featured/. ── */
 const FEATURED_PHOTOS = Array.from(
   {length: 14},
-  (_, index) => `/brand/featured/featured-${String(index + 1).padStart(2, '0')}.webp`,
+  (_, index) =>
+    `/brand/featured/featured-${String(index + 1).padStart(2, '0')}.webp`,
 );
 
 function handleFrom(url: string) {
@@ -558,7 +601,14 @@ export function TagUs() {
                 <span className="sr-only">{`${index + 1}`}</span>
               </a>
             ) : (
-              <img src={src} alt={t('watch.tagAlt')} width={800} height={800} loading="lazy" decoding="async" />
+              <img
+                src={src}
+                alt={t('watch.tagAlt')}
+                width={800}
+                height={800}
+                loading="lazy"
+                decoding="async"
+              />
             )}
           </li>
         ))}

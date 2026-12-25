@@ -16,6 +16,9 @@ const LEGACY_SIGNUP_STORAGE_KEY = 'hs-newsletter-subscribed';
 
 /** Closed with the X: left alone for the rest of the visit (this tab session), offered again on the next one. */
 const DISMISS_SESSION_KEY = 'hs-promo-dismissed-session';
+/** Shown once already: it never opens by itself again on this browser. */
+const SEEN_STORAGE_KEY = 'hs-promo-seen';
+const SEEN_COOKIE = 'hs_promo_seen';
 
 const DAY_SECONDS = 60 * 60 * 24;
 const SIGNUP_MAX_AGE_SECONDS = DAY_SECONDS * 365;
@@ -79,6 +82,15 @@ function recentlyDismissed(): boolean {
   } catch {
     return false;
   }
+}
+
+function alreadySeen(): boolean {
+  return hasCookie(SEEN_COOKIE) || readStorage(SEEN_STORAGE_KEY) !== null;
+}
+
+function rememberSeen() {
+  writeStorage(SEEN_STORAGE_KEY, String(Date.now()));
+  setCookie(SEEN_COOKIE, SIGNUP_MAX_AGE_SECONDS);
 }
 
 function rememberSignup() {
@@ -169,8 +181,15 @@ export function NewsletterPopup({enabled}: {enabled: boolean}) {
   statusRef.current = status;
 
   useEffect(() => {
-    if (!enabled || hasSignedUp() || recentlyDismissed()) return;
-    const timer = setTimeout(() => setOpen(true), OPEN_DELAY_MS);
+    // Opens by itself once per browser: after that only the "-10%" links
+    // (OPEN_WELCOME_EVENT) bring it back.
+    if (!enabled || hasSignedUp() || recentlyDismissed() || alreadySeen()) {
+      return;
+    }
+    const timer = setTimeout(() => {
+      rememberSeen();
+      setOpen(true);
+    }, OPEN_DELAY_MS);
     return () => clearTimeout(timer);
   }, [enabled]);
 
