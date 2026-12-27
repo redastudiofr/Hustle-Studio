@@ -17,7 +17,6 @@ import type {ProductRating} from '~/lib/reda/rating';
 import {useT} from '~/lib/i18n';
 import {stockState} from '~/lib/reda/stock';
 import {TierNote} from '~/components/reda/TierNote';
-import {LEGAL} from '~/config/legal';
 import {StickyAddToCart} from '~/components/reda/StickyAddToCart';
 
 /**
@@ -130,15 +129,10 @@ export function ProductPurchase({
               <span className="buybox__stock-dot" />
               {stock.label}
             </li>
-            {available && (
-              <li className="buybox__ship">
-                <span className="buybox__stock-dot" />
-                {t('product.shipsWithin', {
-                  time: LEGAL.shipping.preparation.en,
-                })}
-              </li>
-            )}
           </ul>
+
+          {/* Ordered today, shipped tomorrow, delivered the day after. */}
+          {available && <DeliveryTimeline />}
 
           <QuantitySelector
             value={quantity}
@@ -160,8 +154,6 @@ export function ProductPurchase({
               {t('product.buyNow')}
             </BuyNowButton>
           </div>
-
-          {available && <DeliveryTimeline />}
 
           <StickyAddToCart
             title={title}

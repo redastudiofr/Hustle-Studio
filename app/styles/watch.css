@@ -1618,3 +1618,14 @@ html .delivery-steps__date {
   font-size: 0.85rem;
   color: #555;
 }
+
+/* The delivery dates now sit between the stock line and the quantity. */
+html .buybox .delivery-steps {
+  margin: 0.25rem 0 1.25rem;
+  padding: 0.25rem 0 0;
+  border-top: 0;
+}
+
+html .buybox .delivery-steps::before {
+  top: calc(0.25rem + 5px);
+}
