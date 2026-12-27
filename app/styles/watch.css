@@ -1562,3 +1562,59 @@ html .home-shop .home-shop__more--toggle:not(.home-shop__more--phone) {
     scroll-padding: 0 3rem;
   }
 }
+
+/* ── Product page: delivery dates (DeliveryTimeline) — ordered today,
+   shipped tomorrow, delivered the day after; three steps on one line. ── */
+html .delivery-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 1.25rem 0 0;
+  padding: 1rem 0 0;
+  list-style: none;
+  border-top: 1px solid #e6e6e6;
+}
+
+html .delivery-steps::before {
+  content: '';
+  position: absolute;
+  top: calc(1rem + 5px);
+  left: 16.66%;
+  right: 16.66%;
+  height: 1px;
+  background: #111;
+}
+
+html .delivery-steps__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+html .delivery-steps__dot {
+  width: 11px;
+  height: 11px;
+  margin-bottom: 0.35rem;
+  border: 2px solid #111;
+  border-radius: 50%;
+  background: #fff;
+}
+
+html .delivery-steps__item:first-child .delivery-steps__dot {
+  background: #111;
+}
+
+html .delivery-steps__name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html .delivery-steps__date {
+  font-size: 0.85rem;
+  color: #555;
+}

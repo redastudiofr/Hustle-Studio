@@ -6,6 +6,7 @@ import {ProductForm} from '~/components/ProductForm';
 import {AddToCartButton} from '~/components/reda/AddToCartButton';
 import {BuyNowButton} from '~/components/reda/BuyNowButton';
 import {QuantitySelector} from '~/components/QuantitySelector';
+import {DeliveryTimeline} from '~/components/reda/DeliveryTimeline';
 import {
   ProductSizeGuide,
   type SizeEntry,
@@ -159,6 +160,8 @@ export function ProductPurchase({
               {t('product.buyNow')}
             </BuyNowButton>
           </div>
+
+          {available && <DeliveryTimeline />}
 
           <StickyAddToCart
             title={title}
