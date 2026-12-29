@@ -182,7 +182,7 @@ function TrustBanner() {
           ))}
         </span>
         <span className="tp-banner__score">
-          <strong>4.8/5</strong> <span>from 253 reviews</span>
+          <strong>4.8/5</strong> <span>from 254 reviews</span>
         </span>
       </div>
       <span className="tp-banner__sep" aria-hidden="true" />
