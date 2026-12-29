@@ -1629,3 +1629,31 @@ html .buybox .delivery-steps {
 html .buybox .delivery-steps::before {
   top: calc(0.25rem + 5px);
 }
+
+/* Review banner stars, redone: bigger tiles on phones, stars on their own
+   line above the score, no stray divider. */
+@media (max-width: 47.99em) {
+  html .tp-banner__rating {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  html .tp-banner__stars {
+    gap: 3px;
+  }
+
+  html .tp-banner__tile {
+    width: 22px;
+    height: 22px;
+  }
+
+  html .tp-banner__sep--mobile {
+    display: none;
+  }
+}
+
+html .tp-banner__tile,
+html .review-carousel__stars svg {
+  border-radius: 2px;
+}
