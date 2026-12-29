@@ -10,7 +10,6 @@ import {CollectionShell} from '~/components/shop/CollectionShell';
 import {
   Craft,
   Manifesto,
-  OwnerReviews,
   Pillars,
   ShopByCollection,
   Steps,
@@ -21,6 +20,8 @@ import {loadWatchCatalog} from '~/lib/watchLines';
 import {Newsletter} from '~/components/Newsletter';
 import {Reveal} from '~/components/Reveal';
 import {loadReviews} from '~/lib/reviews';
+import {ReviewCarousel} from '~/components/reviews/ReviewCarousel';
+import {TrustBanner} from '~/components/reviews/TrustBanner';
 import {seoMeta, originFromMatches} from '~/lib/seo';
 import {BRAND} from '~/config/brand';
 import {useT} from '~/lib/i18n';
@@ -187,7 +188,14 @@ export default function Homepage() {
         {/* Real reviews of the watches only; hidden while there are none. */}
         <Suspense fallback={null}>
           <Await resolve={reviews}>
-            {(items: Review[]) => <OwnerReviews reviews={items} />}
+            {(items: Review[]) => (
+              <ReviewCarousel
+                heading={t('reviews.carouselTitle')}
+                subheading={t('reviews.carouselSubtitle')}
+                reviews={items}
+                summarySlot={<TrustBanner reviews={items} />}
+              />
+            )}
           </Await>
         </Suspense>
 
