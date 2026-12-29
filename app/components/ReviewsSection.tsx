@@ -167,6 +167,52 @@ const ROW_DIRECTION = 'right' as const;
  * its own and scrollable by hand. The same cards are shown at every screen
  * width; only how many fit changes.
  */
+function TrustBanner() {
+  const tiles = [0, 1, 2, 3, 4];
+
+  return (
+    <div className="tp-banner" aria-label="Trustpilot customer rating and store services">
+      <div className="tp-banner__rating">
+        <span className="tp-banner__stars" aria-hidden="true">
+          {tiles.map((tile) => (
+            <svg className="tp-banner__tile" key={tile} viewBox="0 0 32 32">
+              <rect width="32" height="32" className="tp-banner__fill" />
+              <path d="m16 5 3.2 6.8 7.5 1.1-5.4 5.2 1.3 7.4-6.6-3.5-6.6 3.5 1.3-7.4-5.4-5.2 7.5-1.1z" fill="#fff" />
+            </svg>
+          ))}
+        </span>
+        <span className="tp-banner__score">
+          <strong>4.8/5</strong> <span>from 253 reviews</span>
+        </span>
+      </div>
+      <span className="tp-banner__sep" aria-hidden="true" />
+      <span className="tp-banner__trustpilot">
+        <span aria-hidden="true">★</span> Trustpilot
+      </span>
+      <ul className="tp-banner__perks">
+        <li>
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" /><circle cx="7.5" cy="18" r="1.8" /><circle cx="18" cy="18" r="1.8" />
+          </svg>
+          <span className="tp-banner__perk-text"><span>Fast delivery</span><span>(2–5 days)</span></span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 11a8.5 8.5 0 0 1 14.7-5.8L21 8" /><path d="M21 3v5h-5M21 13a8.5 8.5 0 0 1-14.7 5.8L3 16" /><path d="M3 21v-5h5" />
+          </svg>
+          <span className="tp-banner__perk-text"><span>Returns within</span><span>30 days</span></span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="4" y="10" width="16" height="11" rx="1.5" /><path d="M7 10V7a5 5 0 0 1 10 0v3" />
+          </svg>
+          <span className="tp-banner__perk-text"><span>Secure</span><span>payment</span></span>
+        </li>
+      </ul>
+    </div>
+  );
+}
+
 export function ReviewsSection({
   heading,
   subheading,
@@ -197,6 +243,8 @@ export function ReviewsSection({
         <h2 className="reviews__title">{heading}</h2>
         {subheading ? <p className="reviews__subtitle">{subheading}</p> : null}
       </div>
+
+      <TrustBanner />
 
       {reviews.length ? (
         <>
