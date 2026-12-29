@@ -1,51 +1,24 @@
 import type {ReactNode} from 'react';
-import {TRUSTPILOT} from '~/config/trustpilot';
 import {LEGAL} from '~/config/legal';
+import type {Review} from '~/data/reviews';
 import {useI18n} from '~/lib/i18n';
 
 /**
- * Product page banner above the customer reviews: the shop's Trustpilot
- * score (app/config/trustpilot.ts), then delivery, returns and payment.
+ * Product page banner above the customer reviews: the average and the number
+ * of the reviews shown right below, then delivery, returns and payment. The
+ * figures are always worked out from those reviews, never typed in. A
+ * Trustpilot score belongs here only with a link to the shop's public
+ * Trustpilot page showing the same figures.
  * One pill-shaped row on computers; on phones the score sits on top and the
  * three reassurances on a second row, each on two lines.
  */
-export function TrustBanner() {
-  const {t, locale} = useI18n();
-  // 1,234 in English, 1 234 in French (no-break space so it never splits).
-  const count = String(TRUSTPILOT.reviewCount).replace(
-    /\B(?=(\d{3})+(?!\d))/g,
-    locale === 'fr' ? '\u00a0' : ',',
-  );
-  const rating = TRUSTPILOT.rating.toFixed(1);
-
-  const score = (
-    <>
-      <span
-        className="tp-banner__stars"
-        role="img"
-        aria-label={t('trustBanner.starsLabel', {rating})}
-      >
-        {[0, 1, 2, 3, 4].map((index) => (
-          <TileStar key={index} fill={starFill(TRUSTPILOT.rating, index)} />
-        ))}
-      </span>
-      <span
-        className="tp-banner__sep tp-banner__sep--mobile"
-        aria-hidden="true"
-      />
-      <span className="tp-banner__score">
-        <strong>{rating}/5</strong>{' '}
-        <span>{t('trustBanner.count', {count})}</span>
-      </span>
-      <span className="tp-banner__sep" aria-hidden="true" />
-      <span className="tp-banner__brand">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-          <path d={STAR} fill="#00b67a" />
-        </svg>
-        Trustpilot
-      </span>
-    </>
-  );
+export function TrustBanner({reviews}: {reviews: Review[]}) {
+  const {t} = useI18n();
+  const rated = reviews.filter((review) => review.rating > 0);
+  const average = rated.length
+    ? rated.reduce((sum, review) => sum + review.rating, 0) / rated.length
+    : 0;
+  const rating = average.toFixed(1);
 
   const items: Array<{
     key: string;
@@ -79,17 +52,26 @@ export function TrustBanner() {
 
   return (
     <div className="tp-banner">
-      {TRUSTPILOT.url ? (
-        <a
-          className="tp-banner__rating"
-          href={TRUSTPILOT.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {score}
-        </a>
-      ) : (
-        <div className="tp-banner__rating">{score}</div>
+      {rated.length > 0 && (
+        <div className="tp-banner__rating">
+          <span
+            className="tp-banner__stars"
+            role="img"
+            aria-label={t('trustBanner.starsLabel', {rating})}
+          >
+            {[0, 1, 2, 3, 4].map((index) => (
+              <TileStar key={index} fill={starFill(average, index)} />
+            ))}
+          </span>
+          <span
+            className="tp-banner__sep tp-banner__sep--mobile"
+            aria-hidden="true"
+          />
+          <span className="tp-banner__score">
+            <strong>{rating}/5</strong>{' '}
+            <span>{t('trustBanner.count', {count: String(rated.length)})}</span>
+          </span>
+        </div>
       )}
       <ul className="tp-banner__perks">
         {items.map((item) => (
@@ -125,12 +107,12 @@ function starFill(rating: number, index: number) {
   return Math.max(0, Math.min(1, rating - index));
 }
 
-/** A green tile with a white star; partially filled tiles show grey. */
+/** A tile in the shop's star colour with a white star; partially filled tiles show grey. */
 function TileStar({fill}: {fill: number}) {
   return (
     <svg viewBox="0 0 24 24" className="tp-banner__tile" aria-hidden="true">
       <rect width="24" height="24" fill="#dcdce6" />
-      <rect width={24 * fill} height="24" fill="#00b67a" />
+      <rect width={24 * fill} height="24" className="tp-banner__fill" />
       <path d={STAR} fill="#fff" transform="translate(2.4 2.4) scale(0.8)" />
     </svg>
   );

@@ -76,7 +76,7 @@ export function MatchYourPerson() {
  * not write `muted` into the server HTML, and browsers only autoplay muted
  * videos, so it is set again and playback started once the page is live.
  */
-function MatchVideo({
+export function MatchVideo({
   src,
   poster,
   label,

@@ -54,7 +54,7 @@ same app on Mini Oxygen through `server.ts`; keep the two entries in step.
   before "need help?" (route handle `communityInPage`). "Need help?" (HelpFaq) answers real
   questions from app/config/legal.ts and brand.ts.
 - Welcome pop-up (-10%, HUSTLE10, e-mail and/or phone; Reda Studio's layout,
-  photo public/brand/popup-hoodie-grey.webp), on (`welcomePopup` in
+  photo public/brand/popup-watch.webp), on (`welcomePopup` in
   promotions.ts), shown only when Resend or the Sheet is configured; sign-ups go to a Google Sheet (GOOGLE_SHEET_WEBHOOK_URL),
   by e-mail (Resend) and to Shopify customers — docs/POPUP.md. Header: logo
   centred, every page in the menu panel opened from the button on the right
@@ -84,11 +84,11 @@ same app on Mini Oxygen through `server.ts`; keep the two entries in step.
   fabric or a country. Stars by the title: review-app metafields, else the
   average of the real reviews shown on the page. Reviews: three rows
   (right, left, right).
-- Product page Trustpilot banner (components/reviews/TrustBanner.tsx, figures in
-  app/config/trustpilot.ts — real, given by the owner; styles at the end of
-  reda-pdp.css: one centred pill on computers, a small two-row card on
-  phones). It replaces the review average above the product page reviews:
-  keep it, and keep the mobile card small.
+- Product page reviews: ReviewCarousel with the banner on top
+  (components/reviews/TrustBanner.tsx; styles in reda-pdp.css: one centred
+  pill on computers, a small two-row card on phones). Its score and count are
+  worked out from the reviews shown. No Trustpilot name or figures without a
+  public Trustpilot page to link to. Keep the mobile card small.
 - Secrets only in env vars (`.env.example` lists them). Never commit tokens.
 - Before pushing: `npm run typecheck`, `npm run lint`, `npm run build:vercel`.
 - Vercel build: keep server and client CSS identical (no `build.target` on the

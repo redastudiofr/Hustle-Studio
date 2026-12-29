@@ -1,4 +1,5 @@
 import {Suspense} from 'react';
+import {isClothing} from '~/lib/catalog';
 import {Await, Link, useRouteLoaderData} from 'react-router';
 import {Image, type OptimisticCart} from '@shopify/hydrogen';
 import type {
@@ -50,6 +51,7 @@ export function CartSuggestions({
             .filter(
               (product) =>
                 product.availableForSale &&
+                !isClothing(product) &&
                 !inCart.has(product.id) &&
                 // Shopify "set 07" products: sold through the sets slider.
                 !product.handle.startsWith('set-'),

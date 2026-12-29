@@ -78,7 +78,11 @@ export function BundleOffer({
   }
 
   const sizes = selected.variants.filter((variant) => variant.availableForSale);
-  const chosen = sizes.find((variant) => variant.id === sizeId) ?? null;
+  // A piece sold in a single version (a watch) has nothing to choose: it is
+  // taken as is and no size row is shown.
+  const single = sizes.length === 1 ? sizes[0] : null;
+  const chosen =
+    single ?? sizes.find((variant) => variant.id === sizeId) ?? null;
   const second = chosen ? {id: chosen.id, price: chosen.price} : null;
   const pick = (choice: PairedProduct) => {
     setSelectedId(choice.id);
@@ -171,7 +175,7 @@ export function BundleOffer({
           thumbnails are what tell someone what they are choosing, and a native
           select would hide them behind a tap.
         */}
-        {sizes.length > 0 && (
+        {sizes.length > 1 && (
           <fieldset className="bundle__sizes">
             <legend className="bundle__choices-label">
               {t('offer.pickSize')}

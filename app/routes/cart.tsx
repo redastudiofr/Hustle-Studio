@@ -1,3 +1,4 @@
+import {checkoutHref} from '~/lib/checkout';
 import {
   useLoaderData,
   data,
@@ -333,7 +334,9 @@ export async function action({request, context}: Route.ActionArgs) {
     // than sending the shopper to pay for a cart without the item.
     headers.set(
       'Location',
-      errors?.length ? '/cart' : (cartResult?.checkoutUrl ?? '/cart'),
+      errors?.length || !cartResult?.checkoutUrl
+        ? '/cart'
+        : checkoutHref(cartResult.checkoutUrl),
     );
   }
 

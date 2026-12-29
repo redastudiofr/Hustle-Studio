@@ -56,6 +56,12 @@ async function fetchHandler(request: Request): Promise<Response> {
       );
     }
 
+    // Test versions (any *.vercel.app address, e.g. the "v2" one) stay out of
+    // search engines: only hustlestudio.store is indexed.
+    if (new URL(request.url).hostname.endsWith('.vercel.app')) {
+      response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    }
+
     if (response.status === 404) {
       return storefrontRedirect({
         request,

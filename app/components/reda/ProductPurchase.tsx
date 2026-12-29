@@ -6,6 +6,7 @@ import {ProductForm} from '~/components/ProductForm';
 import {AddToCartButton} from '~/components/reda/AddToCartButton';
 import {BuyNowButton} from '~/components/reda/BuyNowButton';
 import {QuantitySelector} from '~/components/QuantitySelector';
+import {DeliveryTimeline} from '~/components/reda/DeliveryTimeline';
 import {
   ProductSizeGuide,
   type SizeEntry,
@@ -16,7 +17,7 @@ import type {ProductRating} from '~/lib/reda/rating';
 import {useT} from '~/lib/i18n';
 import {stockState} from '~/lib/reda/stock';
 import {TierNote} from '~/components/reda/TierNote';
-import {LEGAL} from '~/config/legal';
+import {StickyAddToCart} from '~/components/reda/StickyAddToCart';
 
 /**
  * The buy box: everything the customer needs to pick a variant and add it to
@@ -39,6 +40,8 @@ export function ProductPurchase({
   productId,
   shortDescription,
   variantId,
+  variantLabel = '',
+  image = null,
   rating,
   preorder = false,
 }: {
@@ -53,6 +56,9 @@ export function ProductPurchase({
   productId: string;
   shortDescription: string;
   variantId?: string;
+  /** The selected options, e.g. "grey / M", shown in the bottom bar. */
+  variantLabel?: string;
+  image?: {url: string; altText?: string | null} | null;
   rating?: ProductRating | null;
   // Scoped to exactly one product (app/lib/preorder.ts) — every other
   // product renders exactly as before, this prop simply defaults to false.
@@ -123,15 +129,10 @@ export function ProductPurchase({
               <span className="buybox__stock-dot" />
               {stock.label}
             </li>
-            {available && (
-              <li className="buybox__ship">
-                <span className="buybox__stock-dot" />
-                {t('product.shipsWithin', {
-                  time: LEGAL.shipping.preparation.en,
-                })}
-              </li>
-            )}
           </ul>
+
+          {/* Ordered today, shipped tomorrow, delivered the day after. */}
+          {available && <DeliveryTimeline />}
 
           <QuantitySelector
             value={quantity}
@@ -153,6 +154,17 @@ export function ProductPurchase({
               {t('product.buyNow')}
             </BuyNowButton>
           </div>
+
+          <StickyAddToCart
+            title={title}
+            variantLabel={variantLabel}
+            image={image}
+            price={price}
+            compareAtPrice={compareAtPrice}
+            available={available}
+            lines={lines}
+            onAdded={() => openAside('cart')}
+          />
         </>
       )}
     </div>
@@ -180,6 +192,12 @@ function TrustList() {
     {
       key: 'exchange',
       icon: <path d="M4 8h14l-3-3M20 16H6l3 3" />,
+    },
+    {
+      key: 'handmade',
+      icon: (
+        <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" />
+      ),
     },
   ] as const;
   return (

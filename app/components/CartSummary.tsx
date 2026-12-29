@@ -1,7 +1,8 @@
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import type {CartLayout} from '~/components/CartMain';
 import {CartForm, type OptimisticCart} from '@shopify/hydrogen';
-import {useRef} from 'react';
+import {useEffect, useRef, useState} from 'react';
+import {checkoutHref} from '~/lib/checkout';
 import {useI18n, useT} from '~/lib/i18n';
 import {BRAND} from '~/config/brand';
 import {Price} from '~/components/Price';
@@ -143,14 +144,31 @@ function formatMoney(amount: number, currency: string, locale: string) {
  */
 function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
   const t = useT();
+  const [leaving, setLeaving] = useState(false);
+
+  // Coming back with the browser's back button restores the page from the
+  // cache: the button must not stay in its "loading" state.
+  useEffect(() => {
+    const reset = () => setLeaving(false);
+    window.addEventListener('pageshow', reset);
+    return () => window.removeEventListener('pageshow', reset);
+  }, []);
+
   if (!checkoutUrl) return null;
   return (
     <a
-      href={checkoutUrl}
+      href={checkoutHref(checkoutUrl)}
       target="_self"
-      className="btn btn--full cart-summary__checkout"
+      className={`btn btn--full cart-summary__checkout${
+        leaving ? ' is-leaving' : ''
+      }`}
+      aria-busy={leaving || undefined}
+      onClick={() => setLeaving(true)}
     >
-      {t('cart.checkout')}
+      <span className="cart-summary__checkout-label">
+        {t('cart.checkout')}
+      </span>
+      <span className="cart-summary__checkout-spinner" aria-hidden="true" />
     </a>
   );
 }

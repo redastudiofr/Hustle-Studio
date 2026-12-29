@@ -3,7 +3,8 @@
  * with Hustle Studio data: only real ratings and reviews, no offer without a
  * Hustle code, no pre-order. Components in app/components/reda/.
  */
-import {Await, Link, useLoaderData} from 'react-router';
+import {Await, Link, redirect, useLoaderData} from 'react-router';
+import {isClothing} from '~/lib/catalog';
 import {Suspense} from 'react';
 import type {Route} from './+types/products.$handle';
 import {
@@ -17,20 +18,29 @@ import {
 import {ProductGallery} from '~/components/reda/ProductGallery';
 import {ProductPurchase} from '~/components/reda/ProductPurchase';
 import {ProductDescription} from '~/components/reda/ProductDescription';
-import {VisionSection} from '~/components/reda/VisionSection';
-import {CollectionShowcase} from '~/components/reda/CollectionShowcase';
+import {
+  AsSeenOn,
+  Craft,
+  ExploreLines,
+  Pillars,
+} from '~/components/watch/WatchSections';
+import {HelpFaq} from '~/components/HelpFaq';
+import {Image} from '@shopify/hydrogen';
+import {
+  loadWatchCatalog,
+  loadWatchHandles,
+  type WatchLine,
+} from '~/lib/watchLines';
 import {BundleOffer} from '~/components/reda/BundleOffer';
 import type {SizeEntry} from '~/components/reda/ProductSizeGuide';
 import {Accordion} from '~/components/reda/Accordion';
 import {ReviewCarousel} from '~/components/reviews/ReviewCarousel';
 import {TrustBanner} from '~/components/reviews/TrustBanner';
-import {Breadcrumbs} from '~/components/Breadcrumbs';
 import {SETS} from '~/config/sets';
 import {RelatedProductsRail} from '~/components/reda/RelatedProductsRail';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import {getProductFaq} from '~/data/faq';
 import {buildProductDetails} from '~/lib/productDetails';
-import {ProductDetailsList} from '~/components/reda/ProductDetailsList';
 import {parseRating} from '~/lib/reda/rating';
 import {withoutAutoCollections} from '~/lib/collections';
 import {loadReviews, reviewsForProduct} from '~/lib/reviews';
@@ -62,14 +72,19 @@ export async function loader(args: Route.LoaderArgs) {
       return [];
     },
   );
-  const criticalData = await loadCriticalData(args);
+  const {watchHandles, ...criticalData} = await loadCriticalData(args);
   const deferredData = loadDeferredData(
     args,
     criticalData.product.id,
     criticalData.product.handle,
+    new Set(watchHandles),
   );
+  // Stars by the title: this watch's own reviews only. Reviews of the shop
+  // in general (shown further down) say nothing about this particular watch.
   const reviewRating = ratingFromReviews(
-    reviewsForProduct(await allReviews, criticalData.product.handle),
+    (await allReviews).filter(
+      (review) => review.productHandle === criticalData.product.handle,
+    ),
   );
   return {...deferredData, ...criticalData, reviewRating};
 }
@@ -95,19 +110,26 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
     throw new Error('Expected product handle to be defined');
   }
 
-  const [{product}] = await Promise.all([
+  const [{product}, watchHandles] = await Promise.all([
     storefront.query(PRODUCT_QUERY, {
       variables: {handle, selectedOptions: getSelectedProductOptions(request)},
     }),
+    loadWatchHandles(storefront),
   ]);
 
   if (!product?.id) {
     throw new Response(null, {status: 404});
   }
 
+  // V2 sells only the watches in the shop's collections: anything else
+  // (clothes, a watch in no collection) sends to the watches.
+  if (isClothing(product) || !watchHandles.has(product.handle)) {
+    throw redirect('/collections/all', 302);
+  }
+
   redirectIfHandleIsLocalized(request, {handle, data: product});
 
-  return {product};
+  return {product, watchHandles: [...watchHandles]};
 }
 
 const MAX_RECOMMENDATIONS = 16;
@@ -122,6 +144,7 @@ function loadDeferredData(
   {context, request}: Route.LoaderArgs,
   productId: string,
   handle: string,
+  watchHandles: Set<string>,
 ) {
   const recommended = Promise.all([
     context.storefront
@@ -150,7 +173,9 @@ function loadDeferredData(
         !item ||
         seen.has(item.id) ||
         item.handle === handle ||
-        !item.availableForSale
+        !item.availableForSale ||
+        isClothing(item) ||
+        !watchHandles.has(item.handle)
       ) {
         continue;
       }
@@ -189,7 +214,7 @@ function loadDeferredData(
    * catalogue, and the customer picks.
    */
   const pairChoices = context.storefront
-    .query(PAIR_CHOICES_QUERY, {variables: {first: 12}})
+    .query(PAIR_CHOICES_QUERY, {variables: {first: 60}})
     .then((data) =>
       (data?.products?.nodes ?? [])
         .filter(
@@ -200,6 +225,8 @@ function loadDeferredData(
             // pair-add goes through the same cart action a direct add-to-cart
             // would, so it's the same purchase, just one page removed.
             node.handle !== handle &&
+            // Only the watches in the shop's collections (no clothes).
+            watchHandles.has(node.handle) &&
             !isPreorderHandle(node.handle) &&
             node.availableForSale &&
             node.variants?.nodes?.some((variant) => variant.availableForSale),
@@ -223,15 +250,31 @@ function loadDeferredData(
       return [];
     });
 
-  // Real reviews only: this product's, then the shop's (app/lib/reviews.ts).
+  // Real reviews only: this watch's own first, then the reviews of Hustle
+  // watches in general (`watch: true`). The shop's older general reviews
+  // are about the clothes it sold and stay off.
   const reviews = loadReviews(context.storefront)
-    .then((all) => reviewsForProduct(all, handle))
+    .then((all) =>
+      reviewsForProduct(all, handle).filter(
+        (review) =>
+          review.productHandle === handle ||
+          (!review.productHandle && review.watch),
+      ),
+    )
     .catch((error: Error) => {
       console.error(error);
       return [];
     });
 
-  return {recommended, showcaseCollections, pairChoices, reviews};
+  // V2: "explore other collections", the watch lines in tabs.
+  const watchLines = loadWatchCatalog(context.storefront)
+    .then((catalog) => catalog.lines)
+    .catch((error: Error) => {
+      console.error(error);
+      return [] as WatchLine[];
+    });
+
+  return {recommended, showcaseCollections, pairChoices, reviews, watchLines};
 }
 
 /** A variant's size, as printed on the piece (S, M, L…); else its title. */
@@ -255,14 +298,8 @@ function shortenDescription(description: string): string {
 }
 
 export default function Product() {
-  const {
-    product,
-    recommended,
-    showcaseCollections,
-    pairChoices,
-    reviews,
-    reviewRating,
-  } = useLoaderData<typeof loader>();
+  const {product, recommended, pairChoices, reviews, reviewRating, watchLines} =
+    useLoaderData<typeof loader>();
 
   const selectedVariant = useOptimisticVariant(
     product.selectedOrFirstAvailableVariant,
@@ -324,11 +361,24 @@ export default function Product() {
           CONTAINER's box (not to its own grid area), so every section that
           comes after the gallery must stay OUTSIDE this wrapper — otherwise
           the sticky panel can travel down over them. */}
-      <Breadcrumbs current={title} />
 
       <div className="pdp__main">
         <div className="pdp__gallery">
           <ProductGallery images={galleryImages} title={title} />
+          {/* Computers: every photo, two a row, as Shopify has them. */}
+          {galleryImages.length > 0 && (
+            <div className="pdp__photo-grid">
+              {galleryImages.map((image, index) => (
+                <Image
+                  key={image.id ?? image.url}
+                  data={image}
+                  alt={image.altText || title}
+                  sizes="(min-width: 64em) 30vw, 100vw"
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                />
+              ))}
+            </div>
+          )}
         </div>
 
         <aside className="pdp__buy">
@@ -343,6 +393,12 @@ export default function Product() {
             productId={product.id}
             shortDescription={shortenDescription(description ?? '')}
             variantId={selectedVariant?.id}
+            variantLabel={
+              selectedVariant?.selectedOptions
+                ?.map((option) => option.value)
+                .join(' / ') ?? ''
+            }
+            image={selectedVariant?.image ?? product.images.nodes[0] ?? null}
             preorder={preorder}
             // Only a real review app's score (Shopify metafields): no
             // review app, no stars.
@@ -410,8 +466,6 @@ export default function Product() {
               </section>
             )}
 
-            <ProductDetailsList details={details} />
-
             <section className="pdp__section">
               <h2 className="pdp__section-title">{t('product.faqTitle')}</h2>
               <div className="pdp__accordions">
@@ -428,6 +482,11 @@ export default function Product() {
         </aside>
       </div>
 
+      {/* Right under the product: the watches on TikTok, looping. */}
+      <div className="wx">
+        <AsSeenOn />
+      </div>
+
       <Suspense fallback={null}>
         <Await resolve={recommended}>
           {(items) =>
@@ -436,9 +495,11 @@ export default function Product() {
         </Await>
       </Suspense>
 
-      <VisionSection />
-
-      <div className="pdp__reviews">
+      {/* Like the homepage: how the watches are made, the three things never
+          skipped, the real reviews, then the questions. */}
+      <div className="wx pdp__story">
+        <Craft />
+        <Pillars />
         <Suspense fallback={null}>
           <Await resolve={reviews}>
             {(items) => (
@@ -446,21 +507,21 @@ export default function Product() {
                 heading={t('reviews.carouselTitle')}
                 subheading={t('reviews.carouselSubtitle')}
                 reviews={items}
-                summarySlot={<TrustBanner />}
+                summarySlot={<TrustBanner reviews={items} />}
               />
             )}
           </Await>
         </Suspense>
+        <HelpFaq />
       </div>
 
-      {/* Closing the page: full-bleed collection tiles. */}
+      {/* Closing the page (V2): the other watch lines, in tabs. */}
       <Suspense fallback={null}>
-        <Await resolve={showcaseCollections}>
-          {(collections) => (
-            <CollectionShowcase
-              collections={collections}
-              heading={t('product.collectionsTitle')}
-            />
+        <Await resolve={watchLines}>
+          {(lines) => (
+            <div className="wx">
+              <ExploreLines lines={lines} excludeHandle={product.handle} />
+            </div>
           )}
         </Await>
       </Suspense>

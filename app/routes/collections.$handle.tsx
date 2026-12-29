@@ -1,4 +1,5 @@
 import {redirect, useLoaderData} from 'react-router';
+import {watchesConnection} from '~/lib/catalog';
 import type {Route} from './+types/collections.$handle';
 import {getPaginationVariables, Analytics} from '@shopify/hydrogen';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
@@ -58,7 +59,15 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
 
   redirectIfHandleIsLocalized(request, {handle, data: collection});
 
-  return {collection, sort, filters};
+  // V2: watches only (app/lib/catalog.ts).
+  return {
+    collection: {
+      ...collection,
+      products: watchesConnection(collection.products),
+    },
+    sort,
+    filters,
+  };
 }
 
 export default function Collection() {

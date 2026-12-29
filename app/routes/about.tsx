@@ -12,6 +12,22 @@ export const meta: Route.MetaFunction = ({matches}) =>
     origin: originFromMatches(matches),
   });
 
+/** Three photos of the pieces, side by side under the quote. */
+const STRIP = [
+  {
+    src: '/brand/about-v2-strip-1.webp',
+    alt: 'A black jacket with white sleeves laid on a table',
+  },
+  {
+    src: '/brand/about-v2-strip-2.webp',
+    alt: 'Long-sleeve tops of the collection laid out on a sofa',
+  },
+  {
+    src: '/brand/about-v2-strip-3.webp',
+    alt: 'Zip hoodies in black and brown laid on a sofa',
+  },
+];
+
 /**
  * Our story, laid out like Reda Studio's (the same sections, in the same
  * order): a title and an intro, a large photo, "the design", a pull quote,
@@ -37,8 +53,10 @@ export default function About() {
 
         <Reveal as="figure" className="about-rd__split-photo">
           <img
-            src="/brand/about-story-1.webp"
-            alt="A streetwear look worn in front of a building, a white long-sleeve top and dark wide-leg jeans"
+            src="/brand/about-v2-hero.webp"
+            alt="Seen from the back, a white long-sleeve top with the brand's flowers in colour, pieces of the collection on the sofa"
+            width={1000}
+            height={1778}
             loading="lazy"
             decoding="async"
           />
@@ -48,8 +66,10 @@ export default function About() {
       <div className="about-rd__split" data-side="image-left">
         <Reveal as="figure" className="about-rd__split-photo">
           <img
-            src="/brand/about-story-2.webp"
-            alt="A look in a grey denim jacket and jeans, in a Parisian apartment"
+            src="/brand/about-v2-design.webp"
+            alt="Holding up a black long-sleeve top with flowers in colour on the sleeve"
+            width={1000}
+            height={1779}
             loading="lazy"
             decoding="async"
           />
@@ -63,6 +83,21 @@ export default function About() {
 
       <Reveal as="section" className="about-rd__quote">
         <p>&ldquo;{t('story.manifesto')}&rdquo;</p>
+      </Reveal>
+
+      <Reveal as="section" className="about-rd__strip" aria-label="The pieces">
+        {STRIP.map((photo) => (
+          <figure key={photo.src}>
+            <img
+              src={photo.src}
+              alt={photo.alt}
+              width={1000}
+              height={1779}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        ))}
       </Reveal>
 
       <Reveal as="section" className="about-rd__pillars">
@@ -85,8 +120,10 @@ export default function About() {
         </Reveal>
         <Reveal as="figure" className="about-rd__split-photo">
           <img
-            src="/brand/about-story-3.webp"
-            alt="A look in a black hoodie and grey jeans, seated in a room with wooden door and curtains"
+            src="/brand/about-v2-detail.webp"
+            alt="A grey hoodie and grey jogging with the brand's flowers on the sleeve and the leg"
+            width={1000}
+            height={1779}
             loading="lazy"
             decoding="async"
           />

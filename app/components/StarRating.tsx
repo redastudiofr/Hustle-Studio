@@ -39,6 +39,7 @@ export function StarRating({
             key={position}
             fill={Math.max(0, Math.min(1, clamped - position))}
             size={size}
+            position={position}
           />
         ))}
       </span>
@@ -59,7 +60,15 @@ export function StarRating({
 const STAR_PATH =
   'M8 1.3l2.06 4.18 4.61.67-3.34 3.25.79 4.6L8 11.8l-4.12 2.2.79-4.6L1.33 6.15l4.61-.67L8 1.3z';
 
-function Star({fill, size}: {fill: number; size: number}) {
+function Star({
+  fill,
+  size,
+  position,
+}: {
+  fill: number;
+  size: number;
+  position: number;
+}) {
   return (
     <svg
       width={size}
@@ -68,6 +77,7 @@ function Star({fill, size}: {fill: number; size: number}) {
       aria-hidden="true"
       focusable="false"
       className="stars__star"
+      style={{'--star-i': position} as React.CSSProperties}
     >
       <rect width="16" height="16" className="stars__tile" />
       {fill > 0 && (

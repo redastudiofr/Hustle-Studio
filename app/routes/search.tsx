@@ -1,4 +1,6 @@
 import {useLoaderData} from 'react-router';
+import {onlyWatches, watchesConnection} from '~/lib/catalog';
+import {loadWatchHandles} from '~/lib/watchLines';
 import type {Route} from './+types/search';
 import {getPaginationVariables, Analytics} from '@shopify/hydrogen';
 import {SearchForm} from '~/components/SearchForm';
@@ -239,6 +241,15 @@ async function regularSearch({
   if (!items) {
     throw new Error('No search data returned from Shopify API');
   }
+  // V2: watches only (app/lib/catalog.ts).
+  if (items.products) {
+    const handles = await loadWatchHandles(storefront);
+    const watches = watchesConnection(items.products);
+    items.products = {
+      ...watches,
+      nodes: watches.nodes.filter((product) => handles.has(product.handle)),
+    };
+  }
 
   const total = Object.values(items).reduce(
     (acc: number, {nodes}: {nodes: Array<unknown>}) => acc + nodes.length,
@@ -307,6 +318,9 @@ const PREDICTIVE_SEARCH_PRODUCT_FRAGMENT = `#graphql
     id
     title
     handle
+    options(first: 3) {
+      name
+    }
     trackingParameters
     selectedOrFirstAvailableVariant(
       selectedOptions: []
@@ -417,6 +431,13 @@ async function predictiveSearch({
 
   if (!items) {
     throw new Error('No predictive search data returned from Shopify API');
+  }
+  // V2: watches only (app/lib/catalog.ts).
+  if (items.products) {
+    const handles = await loadWatchHandles(storefront);
+    items.products = onlyWatches(items.products).filter((product) =>
+      handles.has(product.handle),
+    );
   }
 
   const total = Object.values(items).reduce(

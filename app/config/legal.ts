@@ -45,8 +45,8 @@ export const LEGAL = {
   shipping: {
     /** How long orders take to be prepared before they ship. */
     preparation: {
-      en: 'one to three business days',
-      fr: 'un à trois jours ouvrés',
+      en: 'one business day',
+      fr: 'un jour ouvré',
     },
     /** Delivery times once shipped, one line per zone. */
     zones: {

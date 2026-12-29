@@ -1,0 +1,1631 @@
+/*
+ * The watch shop (V2): homepage sections, line pages and the "explore other
+ * collections" tabs (components/watch/WatchSections.tsx). Everything is
+ * scoped under .wx. Loaded last (root.tsx).
+ *
+ * Look: heavy uppercase titles (Archivo 800), rounded photo tiles, grey
+ * product tiles, a manifesto and the lines on black, thin rules elsewhere.
+ * Animations move transform/opacity only.
+ */
+.wx {
+  --wx-ink: #0d0d0d;
+  --wx-grey: #ececec;
+  --wx-soft: #6b6b6b;
+  --wx-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --wx-radius: 18px;
+  --wx-head: 'Archivo', 'Inter Tight', Arial, sans-serif;
+  color: var(--wx-ink);
+  background: #fff;
+  font-weight: 400;
+}
+
+.wx .wx-eyebrow {
+  display: inline-block;
+  margin: 0 0 0.9rem;
+  font-family: var(--wx-head);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #7a7a7a;
+  text-decoration: none;
+}
+
+.wx .wx-eyebrow--dark {
+  color: #9a9a9a;
+}
+
+html .wx .wx-title {
+  margin: 0 0 1.75rem;
+  font-family: var(--wx-head);
+  font-size: clamp(1.6rem, 5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+html .wx .wx-title--center {
+  text-align: center;
+}
+
+html .wx .wx-title--big {
+  font-size: clamp(2.2rem, 8vw, 4rem);
+}
+
+.wx .wx-section {
+  padding: 3.5rem 0 1rem;
+}
+
+/* ── Buttons ── */
+.wx .wx-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: 0 1.6rem;
+  border: 1.5px solid var(--wx-ink);
+  border-radius: 8px;
+  background: var(--wx-ink);
+  color: #fff;
+  font-family: var(--wx-head);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    transform 240ms var(--wx-ease),
+    background-color 240ms var(--wx-ease),
+    color 240ms var(--wx-ease);
+}
+
+.wx .wx-btn:hover {
+  transform: translateY(-2px);
+}
+
+.wx .wx-btn--ghost {
+  background: transparent;
+  color: var(--wx-ink);
+}
+
+.wx .wx-btn--line {
+  border-color: #fff;
+  background: transparent;
+  color: #fff;
+  min-width: min(100%, 22rem);
+}
+
+.wx .wx-btn--line:hover {
+  background: #fff;
+  color: var(--wx-ink);
+}
+
+/* ── Hero ── */
+.wx .wx-hero {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2.5rem 1rem 1rem;
+  background: linear-gradient(180deg, #f4f4f4 0%, #fff 100%);
+}
+
+.wx .wx-hero__text {
+  animation: wx-rise 800ms var(--wx-ease) both;
+}
+
+html .wx .wx-hero__title {
+  margin: 0;
+  font-family: var(--wx-head);
+  font-size: clamp(2.6rem, 11vw, 5.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.wx .wx-hero__lead {
+  max-width: 28rem;
+  margin: 1.1rem 0 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--wx-soft);
+}
+
+.wx .wx-hero__lead::first-letter {
+  text-transform: uppercase;
+}
+
+.wx .wx-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+}
+
+.wx .wx-hero__media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--wx-radius);
+  background: var(--wx-grey);
+  animation: wx-rise 900ms var(--wx-ease) 150ms both;
+}
+
+.wx .wx-hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 1200ms var(--wx-ease);
+}
+
+.wx .wx-hero__media:hover img {
+  transform: scale(1.04);
+}
+
+.wx .wx-hero__tag {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--wx-ink);
+}
+
+/* ── Rails ── */
+.wx .wx-rail-wrap {
+  position: relative;
+}
+
+.wx .wx-rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 78%;
+  gap: 1rem;
+  padding: 0 1rem 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 1rem;
+  scrollbar-width: none;
+}
+
+.wx .wx-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.wx .wx-rail > * {
+  scroll-snap-align: start;
+}
+
+.wx .wx-rail--products {
+  grid-auto-columns: 62%;
+}
+
+/* ── Shop by collection ── */
+.wx .wx-line {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.wx .wx-line__media {
+  overflow: hidden;
+  border-radius: var(--wx-radius);
+  background: var(--wx-grey);
+  aspect-ratio: 3 / 4;
+}
+
+.wx .wx-line__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--wx-ease);
+}
+
+.wx .wx-line:hover .wx-line__media img {
+  transform: scale(1.05);
+}
+
+html .wx .wx-line__name {
+  margin: 1.1rem 0 0.35rem;
+  font-family: var(--wx-head);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.wx .wx-line__meta {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--wx-soft);
+}
+
+/* ── Product cards in rails ── */
+.wx .wx-card {
+  position: relative;
+}
+
+.wx .wx-card .product-item,
+.wx .wx-card > * {
+  margin: 0;
+}
+
+.wx .wx-card img {
+  border-radius: 14px;
+}
+
+.wx .wx-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 3;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  background: #fff;
+  font-family: var(--wx-head);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* ── Manifesto ── */
+.wx .wx-manifesto {
+  display: grid;
+  justify-items: center;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+  padding: 4.5rem 1.5rem;
+  background: var(--wx-ink);
+  color: #fff;
+  text-align: center;
+}
+
+.wx .wx-manifesto__lines {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0;
+  font-family: var(--wx-head);
+  font-size: clamp(1.7rem, 6.5vw, 3.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.wx .wx-manifesto__lines span {
+  display: block;
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.wx .wx-manifesto.is-in .wx-manifesto__lines span {
+  animation: wx-rise 800ms var(--wx-ease) both;
+}
+
+.wx .wx-manifesto.is-in .wx-manifesto__lines span:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.wx .wx-manifesto.is-in .wx-manifesto__lines span:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+.wx .wx-manifesto.is-in .wx-manifesto__lines span:nth-child(4) {
+  animation-delay: 420ms;
+}
+
+.wx .wx-manifesto__strong {
+  font-weight: 800;
+}
+
+.wx .wx-manifesto__soft {
+  font-weight: 300;
+  color: #a8a8a8;
+}
+
+/* ── Steps ── */
+.wx .wx-steps {
+  padding: 4rem 1.25rem 3rem;
+}
+
+.wx .wx-steps__list {
+  display: grid;
+  gap: 2.2rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wx .wx-step {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.wx .wx-steps.is-in .wx-step {
+  animation: wx-rise 700ms var(--wx-ease) both;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+
+.wx .wx-step__icon {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: #f1f1f1;
+}
+
+.wx .wx-step__icon svg {
+  fill: none;
+  stroke: var(--wx-ink);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+html .wx .wx-step__title {
+  margin: 0.3rem 0 0.3rem;
+  font-family: var(--wx-head);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.wx .wx-step__title::first-letter,
+.wx .wx-step__text::first-letter {
+  text-transform: uppercase;
+}
+
+.wx .wx-step__text {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--wx-soft);
+}
+
+/* ── The lines on black ── */
+.wx .wx-dark {
+  padding: 4rem 0 3.5rem;
+  background: #111;
+  color: #fff;
+}
+
+.wx .wx-dark > .wx-eyebrow,
+.wx .wx-dark > .wx-title,
+.wx .wx-dark > .wx-dark__lead {
+  margin-left: 1.25rem;
+  margin-right: 1.25rem;
+}
+
+.wx .wx-dark__lead {
+  max-width: 34rem;
+  margin-top: 0;
+  margin-bottom: 2.25rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: #9a9a9a;
+}
+
+.wx .wx-dark__lead::first-letter {
+  text-transform: uppercase;
+}
+
+.wx .wx-pillar {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+}
+
+.wx .wx-pillar__media {
+  overflow: hidden;
+  aspect-ratio: 1 / 0.85;
+  background: #1c1c1c;
+}
+
+.wx .wx-pillar__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--wx-ease);
+}
+
+.wx .wx-pillar:hover .wx-pillar__media img {
+  transform: scale(1.05);
+}
+
+.wx .wx-pillar__num {
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  margin-top: 1.5rem;
+  border-radius: 50%;
+  background: #262626;
+  font-family: var(--wx-head);
+  font-size: 1rem;
+  font-weight: 800;
+  transition: background-color 300ms var(--wx-ease), color 300ms var(--wx-ease);
+}
+
+.wx .wx-pillar:hover .wx-pillar__num {
+  background: #fff;
+  color: var(--wx-ink);
+}
+
+html .wx .wx-pillar__name {
+  margin: 1.1rem 0 0.4rem;
+  font-family: var(--wx-head);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.wx .wx-pillar__meta {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #9a9a9a;
+}
+
+/* ── Explore other collections: tabs ── */
+.wx .wx-tabs {
+  display: flex;
+  gap: 1.75rem;
+  margin: -0.75rem 1rem 1.5rem;
+  padding: 0 0.25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid #e6e6e6;
+  scrollbar-width: none;
+}
+
+.wx .wx-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.wx .wx-tab {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0.6rem 0 0.8rem;
+  border: 0;
+  background: none;
+  font-family: var(--wx-head);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+  cursor: pointer;
+  transition: color 240ms var(--wx-ease);
+}
+
+.wx .wx-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--wx-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 320ms var(--wx-ease);
+}
+
+.wx .wx-tab[aria-selected='true'] {
+  color: var(--wx-ink);
+}
+
+.wx .wx-tab[aria-selected='true']::after {
+  transform: scaleX(1);
+}
+
+.wx .wx-rail--fade {
+  animation: wx-fade 420ms var(--wx-ease) both;
+}
+
+/* ── A line's own page ── */
+.wx.wx-linepage {
+  padding-bottom: 2rem;
+}
+
+.wx .wx-linepage__head {
+  padding: 2.5rem 1rem 1.5rem;
+}
+
+.wx .wx-linepage__head .wx-title {
+  margin-bottom: 0.5rem;
+}
+
+.wx.wx-linepage .wx-explore {
+  margin-top: 2rem;
+  border-top: 1px solid #ececec;
+}
+
+/* ── Made by hand in France: video + steps ── */
+.wx .wx-craft {
+  display: grid;
+  gap: 2rem;
+  padding: 4rem 1.25rem 3.5rem;
+}
+
+.wx .wx-craft__media {
+  overflow: hidden;
+  border-radius: var(--wx-radius);
+  background: #111;
+  box-shadow: 0 0 0 6px #f3f3f3;
+  aspect-ratio: 4 / 5;
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.wx .wx-craft.is-in .wx-craft__media {
+  animation: wx-rise 900ms var(--wx-ease) both;
+}
+
+.wx .wx-craft__media video,
+.wx .wx-craft__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wx .wx-craft__lead {
+  max-width: 34rem;
+  margin: -0.5rem 0 2rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--wx-soft);
+}
+
+.wx .wx-steps__list--stack {
+  grid-template-columns: 1fr !important;
+  gap: 1.5rem;
+}
+
+.wx .wx-craft.is-in .wx-step {
+  animation: wx-rise 700ms var(--wx-ease) both;
+  animation-delay: calc(200ms + var(--i, 0) * 120ms);
+}
+
+.wx .wx-pillar__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--wx-ease);
+}
+
+@media (min-width: 48em) {
+  .wx .wx-craft {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+}
+
+@keyframes wx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes wx-fade {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Computers ── */
+@media (min-width: 48em) {
+  .wx .wx-hero {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+    padding: 4rem 3rem 2rem;
+  }
+
+  .wx .wx-hero__media img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .wx .wx-rail {
+    grid-auto-columns: calc((100% - 2rem) / 2.4);
+    padding: 0 2rem 0.5rem;
+    scroll-padding: 0 2rem;
+  }
+
+  .wx .wx-rail--products {
+    grid-auto-columns: calc((100% - 4rem - 3rem) / 4);
+  }
+
+  .wx .wx-steps {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5.5rem 2rem 4rem;
+  }
+
+  .wx .wx-steps__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .wx .wx-dark > .wx-eyebrow,
+  .wx .wx-dark > .wx-title,
+  .wx .wx-dark > .wx-dark__lead {
+    margin-left: 2rem;
+    margin-right: 2rem;
+  }
+
+  .wx .wx-tabs {
+    justify-content: center;
+    margin-left: 2rem;
+    margin-right: 2rem;
+  }
+
+  .wx .wx-linepage__head {
+    padding: 3.5rem 2rem 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wx *,
+  .wx *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .wx .wx-manifesto__lines span,
+  .wx .wx-craft__media,
+  .wx .wx-step {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Product page: the four promises as a 2x2 grid, icon in a grey circle,
+   label beside it. */
+html .rpdp .buybox__trust {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 1.25rem 0 0.75rem;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+html .rpdp .buybox__trust li {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 0.9rem;
+  border-radius: 0;
+  background: #fff;
+  font: 600 0.8rem/1.3 'Archivo', 'Inter Tight', Arial, sans-serif;
+  text-align: left;
+}
+
+html .rpdp .buybox__trust li:nth-child(odd) {
+  border-right: 1px solid #e6e6e6;
+}
+
+html .rpdp .buybox__trust li:nth-child(-n + 2) {
+  border-bottom: 1px solid #e6e6e6;
+}
+
+html .rpdp .buybox__trust svg {
+  flex-shrink: 0;
+  box-sizing: content-box;
+  padding: 0.6rem;
+  border-radius: 50%;
+  background: #f1f1f1;
+}
+
+/* ── Product page, "you might also like": smaller cards that stay inside
+   the page (no bleed past the left edge), each watch shown whole with air
+   around it. ── */
+html .rpdp .pdp__related .related-rail {
+  gap: 1rem;
+  margin-inline: 0;
+  padding-inline: 1rem;
+  scroll-padding-inline: 1rem;
+}
+
+html .rpdp .pdp__related .related-rail__item {
+  flex: 0 0 46%;
+}
+
+html .rpdp .pdp__related .hs-card__media {
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  background: none;
+}
+
+html .rpdp .pdp__related .hs-card__media img {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+@media (min-width: 40em) {
+  html .rpdp .pdp__related .related-rail__item {
+    flex-basis: calc((100% - 3rem) / 4);
+  }
+}
+
+@media (min-width: 64em) {
+  html .rpdp .pdp__related .related-rail {
+    padding-inline: 1.5rem;
+    scroll-padding-inline: 1.5rem;
+  }
+
+  html .rpdp .pdp__related .related-rail__item {
+    flex-basis: calc((100% - 4rem) / 5);
+  }
+}
+
+/* ── "take two": the watch thumbnails shown whole, not cropped ── */
+html .rpdp .bundle__choice-thumb {
+  background: #ececec;
+}
+
+html .rpdp .bundle__choice-thumb img {
+  box-sizing: border-box;
+  padding: 8%;
+  object-fit: contain;
+}
+
+html .rpdp .bundle__thumb img {
+  box-sizing: border-box;
+  padding: 6%;
+  object-fit: contain;
+}
+
+.home-shop__more {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1rem 1rem;
+}
+
+.home-shop__more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.1rem;
+  padding: 0 2rem;
+  border: 1.5px solid #0d0d0d;
+  border-radius: 8px;
+  background: #fff;
+  color: #0d0d0d;
+  font: 700 0.78rem/1 'Archivo', 'Inter Tight', Arial, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease;
+}
+
+.home-shop__more-btn:hover {
+  background: #0d0d0d;
+  color: #fff;
+}
+
+/* ── Real owners, real wrists: review cards (homepage) ── */
+.wx .wx-owners {
+  padding: 4rem 0 3rem;
+}
+
+.wx .wx-owners > .wx-eyebrow,
+.wx .wx-owners > .wx-title,
+.wx .wx-owners > .wx-owners__score {
+  margin-left: 1.25rem;
+  margin-right: 1.25rem;
+}
+
+.wx .wx-owners .wx-title {
+  margin-bottom: 0.9rem;
+}
+
+.wx .wx-owners__score {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0;
+  margin-bottom: 2rem;
+  font: 600 0.72rem/1 'Inter Tight', Arial, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #3a3a3a;
+}
+
+.wx .wx-stars {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.wx .wx-stars svg.is-on {
+  fill: #2fa56b;
+}
+
+.wx .wx-stars svg.is-off {
+  fill: #d6d6d6;
+}
+
+.wx .wx-owners__rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;
+  gap: 1rem;
+  padding: 0 1.25rem 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 1.25rem;
+  scrollbar-width: none;
+}
+
+.wx .wx-owners__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.wx .wx-review {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.4rem;
+  background: #f4f4f4;
+  scroll-snap-align: start;
+}
+
+.wx .wx-review__head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.wx .wx-review__avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: #e8e8e8;
+  font: 500 1rem/1 'Inter Tight', Arial, sans-serif;
+  color: #3a3a3a;
+}
+
+.wx .wx-review__who {
+  flex: 1;
+  min-width: 0;
+}
+
+.wx .wx-review__name {
+  margin: 0;
+  font: 700 1.05rem/1.2 'Archivo', 'Inter Tight', Arial, sans-serif;
+}
+
+.wx .wx-review__verified {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.35rem 0 0;
+  font: 600 0.68rem/1 'Inter Tight', Arial, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+
+.wx .wx-review__verified svg circle {
+  fill: #0d0d0d;
+}
+
+.wx .wx-review__verified svg path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wx .wx-review__photo {
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-left: auto;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.wx .wx-review__text {
+  margin: 0;
+  font: 400 1rem/1.6 'Inter Tight', Arial, sans-serif;
+  color: #3a3a3a;
+}
+
+.wx .wx-review__meta {
+  margin: auto 0 0;
+  font-size: 0.8rem;
+  color: #8a8a8a;
+}
+
+.wx .wx-owners__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.75rem;
+}
+
+.wx .wx-owners__dots span {
+  width: 0.6rem;
+  height: 3px;
+  background: #d6d6d6;
+  transition:
+    width 300ms var(--wx-ease),
+    background-color 300ms var(--wx-ease);
+}
+
+.wx .wx-owners__dots span.is-on {
+  width: 2rem;
+  background: #0d0d0d;
+}
+
+@media (min-width: 48em) {
+  .wx .wx-owners {
+    padding: 5.5rem 0 4rem;
+  }
+
+  .wx .wx-owners > .wx-eyebrow,
+  .wx .wx-owners > .wx-title,
+  .wx .wx-owners > .wx-owners__score {
+    margin-left: 3rem;
+    margin-right: 3rem;
+  }
+
+  .wx .wx-owners__rail {
+    grid-auto-columns: calc((100% - 6rem - 2rem) / 3);
+    padding: 0 3rem 0.5rem;
+    scroll-padding: 0 3rem;
+  }
+
+  .wx .wx-review {
+    padding: 1.6rem;
+  }
+
+  .wx .wx-review__photo {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .wx .wx-review__text {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 47.99em) {
+  .wx .wx-review {
+    padding: 1.15rem;
+  }
+
+  .wx .wx-review__head {
+    gap: 0.7rem;
+  }
+
+  .wx .wx-review__avatar {
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 0.85rem;
+  }
+
+  .wx .wx-review__photo {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .wx .wx-review__name {
+    font-size: 0.98rem;
+  }
+
+  .wx .wx-review__verified {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+}
+
+/* ── Homepage, "shop by collection": portrait tiles, rounded, name in bold
+   capitals and the collection's description under it. Five a row on
+   computers, the rest by swipe or arrows. ── */
+.wx .wx-shopby {
+  padding-top: 3.5rem;
+}
+
+.wx .wx-shopby__rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 74%;
+  gap: 1rem;
+  padding: 0 1rem 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 1rem;
+  scrollbar-width: none;
+}
+
+.wx .wx-shopby__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.wx .wx-shopby__tile {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+
+.wx .wx-shopby__media {
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  background: #ececec;
+}
+
+.wx .wx-shopby__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 900ms var(--wx-ease);
+}
+
+.wx .wx-shopby__tile:hover .wx-shopby__media img {
+  transform: scale(1.04);
+}
+
+html .wx .wx-shopby__name {
+  margin: 0.9rem 0 0.25rem;
+  font-family: var(--wx-head);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.wx .wx-shopby__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--wx-soft);
+}
+
+@media (min-width: 40em) {
+  .wx .wx-shopby__rail {
+    grid-auto-columns: calc((100% - 2rem - 2rem) / 3);
+  }
+}
+
+@media (min-width: 64em) {
+  .wx .wx-shopby__rail {
+    grid-auto-columns: calc((100% - 3 * 1.5rem) / 4);
+    gap: 1.5rem;
+    padding: 0 3rem 0.5rem;
+    scroll-padding: 0 3rem;
+  }
+}
+
+/* ── Homepage product grid: rounded grey tiles, no grid lines, name in
+   bold capitals with the price under it. Two a row on phones, three on
+   tablets, six on computers. ── */
+html .home-shop .sx-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 0.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+}
+
+html .home-shop .sx-grid > .hs-card {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+
+html .home-shop .sx-grid .hs-card__media {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #e4e4e4;
+}
+
+html .home-shop .sx-grid .hs-card__media img {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+}
+
+html .home-shop .sx-grid .hs-card__info {
+  margin: 0;
+  padding: 0;
+}
+
+html .home-shop .sx-grid .st-card__line {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.75rem 0 0;
+}
+
+html .home-shop .sx-grid .st-card__title {
+  font-family: 'Archivo', 'Inter Tight', Arial, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+html .home-shop .sx-grid .st-card__price {
+  justify-content: flex-start;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+@media (min-width: 40em) {
+  html .home-shop .sx-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+    padding: 0 1.5rem;
+  }
+}
+
+@media (min-width: 64em) {
+  html .home-shop .sx-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2.25rem 1.5rem;
+    padding: 0 3rem;
+  }
+
+  html .home-shop .sx-grid .st-card__title {
+    font-size: 1rem;
+  }
+}
+
+/* The watch photos are 3:4 with their own grey studio background: shown
+   edge to edge in a 3:4 tile (no inner frame), on the homepage grid and in
+   "you might also like". Beats on.css's padded "contain" rule. */
+html
+  .home-shop
+  .sx-grid
+  .hs-card.hs-card
+  .hs-card__media
+  :is(.hs-card__img, .product-card__img--main, .product-card__img--alt) {
+  padding: 0;
+  object-fit: cover;
+}
+
+
+
+/* Every product grid and rail (homepage, collections, search, "you might
+   also like"): the Shopify photo as it is, 3:4 like the photos themselves,
+   edge to edge — no added frame, colour or padding around it. */
+html .hs-card .hs-card__media,
+html .sx-grid .hs-card .hs-card__media,
+html .pdp__related .hs-card .hs-card__media {
+  aspect-ratio: 3 / 4;
+  background: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+html
+  .hs-card.hs-card
+  .hs-card__media
+  :is(.hs-card__img, .product-card__img--main, .product-card__img--alt, img) {
+  padding: 0;
+  object-fit: cover;
+}
+
+/* ── "Tag us to get featured": square photos, four a row on computers. ── */
+.wx .wx-tagus {
+  padding-inline: 0.75rem;
+}
+
+.wx .wx-tagus__handle {
+  margin: 0.5rem 0 1.75rem;
+  text-align: center;
+  font-size: 1.05rem;
+  color: var(--wx-soft);
+}
+
+.wx .wx-tagus__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.wx .wx-tagus__item {
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  background: #111;
+}
+
+.wx .wx-tagus__item a {
+  display: block;
+  height: 100%;
+}
+
+.wx .wx-tagus__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--wx-ease), opacity 700ms var(--wx-ease);
+}
+
+.wx .wx-tagus__item a:hover img {
+  transform: scale(1.04);
+  opacity: 0.9;
+}
+
+@media (min-width: 48em) {
+  .wx .wx-tagus__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+}
+
+/* ── Product page, laid out like a watch shop: on computers every photo in a
+   two-column grid on the left (the slider stays on phones), the buy box on
+   the right with the name in bold capitals and the price under it. ── */
+.rpdp .pdp__photo-grid {
+  display: none;
+}
+
+@media (min-width: 64em) {
+  html .rpdp .pdp__main {
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    max-width: 1560px;
+    margin-inline: auto;
+    padding: 1.5rem 3rem 0;
+  }
+
+  html .rpdp .pdp__gallery .gallery {
+    display: none;
+  }
+
+  html .rpdp .pdp__photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  html .rpdp .pdp__photo-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    background: #e8e8e8;
+  }
+}
+
+html .rpdp .buybox__head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+html .rpdp .buybox__title {
+  font-family: 'Archivo', 'Inter Tight', Arial, sans-serif;
+  font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+html .rpdp .buybox__head-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  text-align: left;
+}
+
+html .rpdp .buybox__price {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+html .rpdp .buybox__vat {
+  margin: 0;
+}
+
+/* The story sections under the product, spaced like on the homepage. */
+html .rpdp .pdp__story {
+  margin-top: 2rem;
+}
+
+/* Welcome pop-up photo (public/brand/popup-watch.webp): on phones, where it
+   is cropped wide, keep the face and the watch on the wrist in frame. */
+html .popup__media img {
+  object-position: 50% 16%;
+}
+
+/* Welcome pop-up on phones: the photo fills the whole card and the black
+   panel is gone — the form sits on the photo, over a soft dark fade at the
+   bottom only, so the text stays readable. */
+@media (max-width: 39.99em) {
+  html .popup:not(.popup--compact) {
+    background: transparent;
+    overflow: hidden;
+  }
+
+  html .popup:not(.popup--compact) .popup__media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    background: #111;
+  }
+
+  html .popup:not(.popup--compact) .popup__media img {
+    object-position: 50% 20%;
+  }
+
+  html .popup:not(.popup--compact) .popup__body {
+    position: relative;
+    z-index: 1;
+    min-height: 0;
+    justify-content: flex-end;
+    padding: 15rem 1.25rem 1.5rem;
+    background: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0) 0%,
+      rgb(0 0 0 / 0) 30%,
+      rgb(0 0 0 / 0.45) 55%,
+      rgb(0 0 0 / 0.72) 100%
+    );
+  }
+
+  html .popup:not(.popup--compact) .popup__body h2,
+  html .popup:not(.popup--compact) .popup__text {
+    text-shadow: 0 1px 8px rgb(0 0 0 / 0.55);
+  }
+
+  html .popup:not(.popup--compact) .popup__text {
+    color: rgb(255 255 255 / 0.88);
+  }
+
+  html .popup:not(.popup--compact) .popup__form input {
+    background: rgb(0 0 0 / 0.35);
+    border-color: rgb(255 255 255 / 0.35);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  html .popup:not(.popup--compact) .popup__fineprint {
+    color: rgb(255 255 255 / 0.7);
+  }
+}
+
+/* Homepage grid: five rows at every width before "view all" — 10 watches
+   on phones, 15 on tablets, 30 on computers (see _index.tsx). */
+html .home-shop .sx-grid--limited > :nth-child(n + 11) {
+  display: none;
+}
+
+html .home-shop .home-shop__more--toggle:not(.home-shop__more--phone) {
+  display: none;
+}
+
+@media (min-width: 40em) {
+  html .home-shop .sx-grid--limited > :nth-child(n + 11) {
+    display: flex;
+  }
+
+  html .home-shop .sx-grid--limited > :nth-child(n + 16) {
+    display: none;
+  }
+
+  html .home-shop .home-shop__more--toggle.home-shop__more--phone {
+    display: none;
+  }
+
+  html .home-shop .home-shop__more--toggle.home-shop__more--tablet {
+    display: flex;
+  }
+}
+
+@media (min-width: 64em) {
+  html .home-shop .sx-grid--limited > :nth-child(n + 16) {
+    display: flex;
+  }
+
+  html .home-shop .home-shop__more--toggle.home-shop__more--tablet {
+    display: none;
+  }
+
+  html .home-shop .home-shop__more--toggle.home-shop__more--desktop {
+    display: flex;
+  }
+}
+
+/* ── Product page, "As seen on TikTok": portrait clips in a slider, right
+   under the product. Two and a bit on phones, five on computers. ── */
+.wx .wx-seen {
+  padding-top: 3rem;
+}
+
+.wx .wx-seen__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1rem 1.25rem;
+}
+
+.wx .wx-seen__handle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.wx .wx-seen__rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 44%;
+  gap: 0.6rem;
+  padding: 0 1rem 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 1rem;
+  scrollbar-width: none;
+}
+
+.wx .wx-seen__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.wx .wx-seen__item {
+  overflow: hidden;
+  aspect-ratio: 9 / 16;
+  border-radius: 12px;
+  background: #111;
+  scroll-snap-align: start;
+}
+
+.wx .wx-seen__item video,
+.wx .wx-seen__item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 40em) {
+  .wx .wx-seen__rail {
+    grid-auto-columns: calc((100% - 3 * 0.75rem) / 3.4);
+    gap: 0.75rem;
+  }
+}
+
+@media (min-width: 64em) {
+  .wx .wx-seen__head {
+    padding: 0 3rem 1.5rem;
+  }
+
+  .wx .wx-seen__rail {
+    grid-auto-columns: calc((100% - 4 * 1rem) / 5);
+    gap: 1rem;
+    padding: 0 3rem 0.5rem;
+    scroll-padding: 0 3rem;
+  }
+}
+
+/* ── Product page: delivery dates (DeliveryTimeline) — ordered today,
+   shipped tomorrow, delivered the day after; three steps on one line. ── */
+html .delivery-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 1.25rem 0 0;
+  padding: 1rem 0 0;
+  list-style: none;
+  border-top: 1px solid #e6e6e6;
+}
+
+html .delivery-steps::before {
+  content: '';
+  position: absolute;
+  top: calc(1rem + 5px);
+  left: 16.66%;
+  right: 16.66%;
+  height: 1px;
+  background: #111;
+}
+
+html .delivery-steps__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-align: center;
+}
+
+html .delivery-steps__dot {
+  width: 11px;
+  height: 11px;
+  margin-bottom: 0.35rem;
+  border: 2px solid #111;
+  border-radius: 50%;
+  background: #fff;
+}
+
+html .delivery-steps__item:first-child .delivery-steps__dot {
+  background: #111;
+}
+
+html .delivery-steps__name {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html .delivery-steps__date {
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* The delivery dates now sit between the stock line and the quantity. */
+html .buybox .delivery-steps {
+  margin: 0.25rem 0 1.25rem;
+  padding: 0.25rem 0 0;
+  border-top: 0;
+}
+
+html .buybox .delivery-steps::before {
+  top: calc(0.25rem + 5px);
+}
