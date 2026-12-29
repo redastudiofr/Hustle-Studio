@@ -123,21 +123,34 @@
 
 .rhome .hero--top > :last-child {
   position: absolute;
-  top: 13%;
-  left: 6%;
-  width: auto;
-  max-width: 88%;
+  top: auto;
+  bottom: 4.5%;
+  left: 5%;
+  width: 90%;
+  max-width: none;
   height: auto;
   padding: 0;
-  align-items: center;
+  align-items: flex-start;
+  justify-content: flex-end;
+  text-align: left;
+}
+
+.rhome .hero--top > :last-child > div {
   justify-content: flex-start;
-  text-align: center;
 }
 
 @media (min-width: 48em) {
   .rhome .hero--top > :last-child {
-    top: 20%;
-    left: 4.5%;
+    bottom: 7%;
+    left: 50%;
+    width: 90%;
+    transform: translateX(-50%);
+    align-items: center;
+    text-align: center;
+  }
+
+  .rhome .hero--top > :last-child > div {
+    justify-content: center;
   }
 }
 
