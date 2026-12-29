@@ -1,7 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="150" viewBox="0 0 520 150">
-  <g fill="#00b67a">
-    <path d="M37 9l9.1 18.5 20.4 3-14.8 14.4 3.5 20.3L37 55.6 18.8 65.2l3.5-20.3L7.5 30.5l20.4-3z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="333" viewBox="0 0 1000 333">
+  <g fill="#00a878">
+    <rect x="35" y="30" width="78" height="80"/>
+    <rect x="119" y="30" width="78" height="80"/>
+    <rect x="203" y="30" width="78" height="80"/>
+    <rect x="287" y="30" width="78" height="80"/>
+    <rect x="371" y="30" width="78" height="80"/>
   </g>
-  <text x="78" y="55" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="39" font-weight="700" letter-spacing="-1">Trustpilot</text>
-  <text x="8" y="112" fill="#fff" font-family="Georgia, serif" font-size="20" letter-spacing="5.2">HUSTLE STUDIO · MARQUE STREETWEAR</text>
+  <g fill="#fff">
+    <path d="M74 47l8 17 19 3-14 13 3 19-16-9-17 9 4-19-14-13 19-3z"/>
+    <path d="M158 47l8 17 19 3-14 13 3 19-16-9-17 9 4-19-14-13 19-3z"/>
+    <path d="M242 47l8 17 19 3-14 13 3 19-16-9-17 9 4-19-14-13 19-3z"/>
+    <path d="M326 47l8 17 19 3-14 13 3 19-16-9-17 9 4-19-14-13 19-3z"/>
+    <path d="M410 47l8 17 19 3-14 13 3 19-16-9-17 9 4-19-14-13 19-3z"/>
+  </g>
+  <text x="35" y="176" fill="#050505" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" letter-spacing="-1">4,7 /5 avec + de 10 000 commandes</text>
+  <path d="M64 211l11 24 27 4-20 19 5 27-23-13-24 13 5-27-20-19 27-4z" fill="#00a878"/>
+  <text x="108" y="266" fill="#050505" font-family="Arial, Helvetica, sans-serif" font-size="43" font-weight="700" letter-spacing="-1">Trustpilot</text>
+  <text x="35" y="323" fill="#050505" font-family="Georgia, 'Times New Roman', serif" font-size="29" letter-spacing="7">HUSTLE STUDIO · MARQUE STREETWEAR</text>
 </svg>
