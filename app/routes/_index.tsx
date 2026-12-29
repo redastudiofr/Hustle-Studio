@@ -120,11 +120,9 @@ export default function Homepage() {
           layout="top"
           imageMobile={HERO_IMAGE_MOBILE}
           imageDesktop={HERO_IMAGE_DESKTOP}
-          badge={{
-            mobile: '/brand/trustpilot-hero-mobile.svg',
-            desktop: '/brand/trustpilot-hero-desktop.svg',
-            alt: 'Trustpilot — Hustle Studio, marque streetwear',
-          }}
+          /* Trustpilot hero badge (public/brand/trustpilot-hero-*.svg) kept
+             off: its "4,7/5, 10 000+ orders" has no public Trustpilot page
+             behind it yet. Turn it back on with figures from that page. */
           eyebrow={t('watch.craftEyebrow')}
           title={BRAND.name}
           hideTitle
