@@ -167,6 +167,7 @@ const ROW_DIRECTION = 'right' as const;
  * its own and scrollable by hand. The same cards are shown at every screen
  * width; only how many fit changes.
  */
+// Trustpilot banner: rating and review count maintained in the component.
 function TrustBanner() {
   const tiles = [0, 1, 2, 3, 4];
 
