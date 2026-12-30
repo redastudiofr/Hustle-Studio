@@ -362,15 +362,17 @@
 }
 .rhome .hero__badge {
   display: block;
+  width: min(68vw, 36rem);
   margin-bottom: 0.875rem;
 }
 .rhome .hero__badge img {
   display: block;
-  width: min(68vw, 36rem);
+  width: 100%;
   height: auto;
+  object-fit: contain;
 }
 @media (min-width: 48em) {
-  .rhome .hero__badge img {
+  .rhome .hero__badge {
     width: min(36rem, 34vw);
   }
 }
