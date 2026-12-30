@@ -69,8 +69,7 @@ export function TrustBanner({reviews}: {reviews: Review[]}) {
           />
           <span className="tp-banner__score">
             <strong>{rating}/5</strong>{' '}
-            <span>{t('trustBanner.count', {count: String(rated.length)})}</span>
-          </span>
+           </span>
         </div>
       )}
       <ul className="tp-banner__perks">
