@@ -216,8 +216,6 @@ export function ReviewsSection({
             <StarRating rating={average} className="reviews__score-stars" />
             <p>
               <strong>{average.toFixed(1)}/5</strong>
-              {' · '}
-              {t('reviews.scoreCount', {count: rated.length})}
             </p>
           </div>
         )}
