@@ -366,12 +366,12 @@
 }
 .rhome .hero__badge img {
   display: block;
-  width: 18rem;
+  width: min(68vw, 36rem);
   height: auto;
 }
 @media (min-width: 48em) {
   .rhome .hero__badge img {
-    width: 32rem;
+    width: min(36rem, 34vw);
   }
 }
 
