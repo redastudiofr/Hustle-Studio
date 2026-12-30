@@ -57,8 +57,8 @@ export default function Homepage() {
           imageMobile={HERO_IMAGE_MOBILE}
           imageDesktop={HERO_IMAGE_DESKTOP}
           badge={{
-            mobile: '/brand/trustpilot-hero-mobile.svg',
-            desktop: '/brand/trustpilot-hero-desktop.svg',
+            mobile: '/brand/reviews/Bannière noire Trustpilot de Hustle Studio-Photoroom.png',
+            desktop: '/brand/reviews/Bannière noire Trustpilot de Hustle Studio-Photoroom.png',
             alt: 'Trustpilot — Hustle Studio, marque streetwear',
           }}
           eyebrow={t('watch.craftEyebrow')}
